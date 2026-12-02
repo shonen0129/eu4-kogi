@@ -48,17 +48,28 @@ country_decisions = {
         major = yes
         potential = { kgi_court = yes }
         allow = {
-            treasury = 15
-            any_subject_country = { kgi_domestic = yes }
-            1020 = {
+            kgi_council_due = yes
+            custom_trigger_tooltip = {
+                tooltip = kgi_council_funds_tt
                 OR = {
-                    NOT = { has_province_flag = kgi_council_date }
-                    had_province_flag = { flag = kgi_council_date days = 1825 }
+                    treasury = 30
+                    AND = {
+                        treasury = 15
+                        any_subject_country = { kgi_domestic = yes }
+                    }
                 }
             }
         }
         effect = {
-            country_event = { id = kogi.10 }
+            if = {
+                limit = {
+                    any_subject_country = { kgi_domestic = yes }
+                }
+                country_event = { id = kogi.10 }
+            }
+            else = {
+                country_event = { id = kogi.80 }
+            }
         }
         ai_will_do = { factor = 1 }
     }

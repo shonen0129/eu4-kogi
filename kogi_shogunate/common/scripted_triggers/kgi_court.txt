@@ -7,6 +7,24 @@ kgi_domestic = {
     any_owned_province = { region = japan_region }
 }
 
+kgi_council_due = {
+    1020 = {
+        OR = {
+            NOT = { has_province_flag = kgi_council_date }
+            had_province_flag = { flag = kgi_council_date days = 1825 }
+        }
+    }
+}
+
+kgi_can_appoint_retainer = {
+    kgi_court = yes
+    kgi_council_due = yes
+    NOT = {
+        any_subject_country = { kgi_domestic = yes }
+    }
+    treasury = 30
+}
+
 # Current country = daimyo. $LORD$ is the shogun.
 kgi_willing_to_swear = {
     has_opinion = { who = $LORD$ value = 100 }

@@ -122,6 +122,7 @@ country_event = {
         name = kogi.11.a
         trigger = {
             kgi_court = yes
+            kgi_council_due = yes
             event_target:kgi_host = { is_subject_of = ROOT }
             treasury = 30
         }
@@ -130,7 +131,6 @@ country_event = {
         event_target:kgi_host = {
             add_opinion = { who = ROOT modifier = kgi_favour }
         }
-        1020 = { set_province_flag = kgi_council_date }
         if = {
             limit = {
                 event_target:kgi_host = { has_country_flag = kgi_last_host }
@@ -149,12 +149,14 @@ country_event = {
             clr_country_flag = kgi_nominee
             clr_country_flag = kgi_volunteer_flag
         }
+        1020 = { clr_province_flag = kgi_council_date set_province_flag = kgi_council_date }
         country_event = { id = kogi.14 days = 730 }
     }
     option = {
         name = kogi.11.b
         trigger = {
             kgi_court = yes
+            kgi_council_due = yes
             event_target:kgi_host = { is_subject_of = ROOT }
             treasury = 15
             event_target:kgi_host = { treasury = 15 }
@@ -162,7 +164,6 @@ country_event = {
         ai_chance = { factor = 1 }
         add_treasury = -15
         event_target:kgi_host = { add_treasury = -15 }
-        1020 = { set_province_flag = kgi_council_date }
         if = {
             limit = {
                 event_target:kgi_host = { has_country_flag = kgi_last_host }
@@ -181,6 +182,7 @@ country_event = {
             clr_country_flag = kgi_nominee
             clr_country_flag = kgi_volunteer_flag
         }
+        1020 = { clr_province_flag = kgi_council_date set_province_flag = kgi_council_date }
         country_event = { id = kogi.14 days = 730 }
     }
     option = {
@@ -199,15 +201,20 @@ country_event = {
         name = kogi.14.a
         trigger = {
             kgi_court = yes
-            event_target:kgi_host = { is_subject_of = ROOT }
+            event_target:kgi_host = {
+                OR = { tag = ROOT is_subject_of = ROOT }
+            }
             event_target:kgi_worksite = { owned_by = event_target:kgi_host }
             treasury = 10
         }
         ai_chance = { factor = 10 }
         add_treasury = -10
         event_target:kgi_host = {
-            add_treasury = 10
-            add_country_modifier = { name = kgi_honoured duration = 1825 }
+            if = {
+                limit = { is_subject_of = ROOT }
+                add_treasury = 10
+                add_country_modifier = { name = kgi_honoured duration = 1825 }
+            }
         }
         event_target:kgi_worksite = {
             add_province_modifier = { name = kgi_port duration = 5475 }
@@ -223,7 +230,9 @@ country_event = {
         name = kogi.14.b
         trigger = {
             kgi_court = yes
-            event_target:kgi_host = { is_subject_of = ROOT }
+            event_target:kgi_host = {
+                OR = { tag = ROOT is_subject_of = ROOT }
+            }
             event_target:kgi_worksite = { owned_by = event_target:kgi_host }
         }
         ai_chance = { factor = 0 }
@@ -234,7 +243,10 @@ country_event = {
             change_variable = { which = kgi_projects value = 1 }
         }
         event_target:kgi_host = {
-            add_opinion = { who = ROOT modifier = kgi_resent }
+            if = {
+                limit = { is_subject_of = ROOT }
+                add_opinion = { who = ROOT modifier = kgi_resent }
+            }
         }
         1020 = {
             kgi_change_authority = { AMOUNT = -5 }
@@ -246,7 +258,9 @@ country_event = {
             NOT = {
                 AND = {
                     kgi_court = yes
-                    event_target:kgi_host = { is_subject_of = ROOT }
+                    event_target:kgi_host = {
+                        OR = { tag = ROOT is_subject_of = ROOT }
+                    }
                     event_target:kgi_worksite = { owned_by = event_target:kgi_host }
                 }
             }
@@ -265,6 +279,7 @@ country_event = {
         name = kogi.12.a
         trigger = {
             kgi_court = yes
+            kgi_council_due = yes
             event_target:kgi_host = { is_subject_of = ROOT }
             treasury = 30
         }
@@ -273,7 +288,6 @@ country_event = {
         event_target:kgi_host = {
             add_opinion = { who = ROOT modifier = kgi_favour }
         }
-        1020 = { set_province_flag = kgi_council_date }
         if = {
             limit = {
                 event_target:kgi_host = { has_country_flag = kgi_last_host }
@@ -292,12 +306,14 @@ country_event = {
             clr_country_flag = kgi_nominee
             clr_country_flag = kgi_volunteer_flag
         }
+        1020 = { clr_province_flag = kgi_council_date set_province_flag = kgi_council_date }
         country_event = { id = kogi.15 days = 730 }
     }
     option = {
         name = kogi.12.b
         trigger = {
             kgi_court = yes
+            kgi_council_due = yes
             event_target:kgi_host = { is_subject_of = ROOT }
             treasury = 15
             event_target:kgi_host = { treasury = 15 }
@@ -305,7 +321,6 @@ country_event = {
         ai_chance = { factor = 1 }
         add_treasury = -15
         event_target:kgi_host = { add_treasury = -15 }
-        1020 = { set_province_flag = kgi_council_date }
         if = {
             limit = {
                 event_target:kgi_host = { has_country_flag = kgi_last_host }
@@ -324,6 +339,7 @@ country_event = {
             clr_country_flag = kgi_nominee
             clr_country_flag = kgi_volunteer_flag
         }
+        1020 = { clr_province_flag = kgi_council_date set_province_flag = kgi_council_date }
         country_event = { id = kogi.15 days = 730 }
     }
     option = {
@@ -342,15 +358,20 @@ country_event = {
         name = kogi.15.a
         trigger = {
             kgi_court = yes
-            event_target:kgi_host = { is_subject_of = ROOT }
+            event_target:kgi_host = {
+                OR = { tag = ROOT is_subject_of = ROOT }
+            }
             event_target:kgi_worksite = { owned_by = event_target:kgi_host }
             treasury = 10
         }
         ai_chance = { factor = 10 }
         add_treasury = -10
         event_target:kgi_host = {
-            add_treasury = 10
-            add_country_modifier = { name = kgi_honoured duration = 1825 }
+            if = {
+                limit = { is_subject_of = ROOT }
+                add_treasury = 10
+                add_country_modifier = { name = kgi_honoured duration = 1825 }
+            }
         }
         event_target:kgi_worksite = {
             add_province_modifier = { name = kgi_store duration = 5475 }
@@ -366,7 +387,9 @@ country_event = {
         name = kogi.15.b
         trigger = {
             kgi_court = yes
-            event_target:kgi_host = { is_subject_of = ROOT }
+            event_target:kgi_host = {
+                OR = { tag = ROOT is_subject_of = ROOT }
+            }
             event_target:kgi_worksite = { owned_by = event_target:kgi_host }
         }
         ai_chance = { factor = 0 }
@@ -377,7 +400,10 @@ country_event = {
             change_variable = { which = kgi_projects value = 1 }
         }
         event_target:kgi_host = {
-            add_opinion = { who = ROOT modifier = kgi_resent }
+            if = {
+                limit = { is_subject_of = ROOT }
+                add_opinion = { who = ROOT modifier = kgi_resent }
+            }
         }
         1020 = {
             kgi_change_authority = { AMOUNT = -5 }
@@ -389,7 +415,9 @@ country_event = {
             NOT = {
                 AND = {
                     kgi_court = yes
-                    event_target:kgi_host = { is_subject_of = ROOT }
+                    event_target:kgi_host = {
+                        OR = { tag = ROOT is_subject_of = ROOT }
+                    }
                     event_target:kgi_worksite = { owned_by = event_target:kgi_host }
                 }
             }
@@ -408,6 +436,7 @@ country_event = {
         name = kogi.13.a
         trigger = {
             kgi_court = yes
+            kgi_council_due = yes
             event_target:kgi_host = { is_subject_of = ROOT }
             treasury = 30
         }
@@ -416,7 +445,6 @@ country_event = {
         event_target:kgi_host = {
             add_opinion = { who = ROOT modifier = kgi_favour }
         }
-        1020 = { set_province_flag = kgi_council_date }
         if = {
             limit = {
                 event_target:kgi_host = { has_country_flag = kgi_last_host }
@@ -435,12 +463,14 @@ country_event = {
             clr_country_flag = kgi_nominee
             clr_country_flag = kgi_volunteer_flag
         }
+        1020 = { clr_province_flag = kgi_council_date set_province_flag = kgi_council_date }
         country_event = { id = kogi.16 days = 730 }
     }
     option = {
         name = kogi.13.b
         trigger = {
             kgi_court = yes
+            kgi_council_due = yes
             event_target:kgi_host = { is_subject_of = ROOT }
             treasury = 15
             event_target:kgi_host = { treasury = 15 }
@@ -448,7 +478,6 @@ country_event = {
         ai_chance = { factor = 1 }
         add_treasury = -15
         event_target:kgi_host = { add_treasury = -15 }
-        1020 = { set_province_flag = kgi_council_date }
         if = {
             limit = {
                 event_target:kgi_host = { has_country_flag = kgi_last_host }
@@ -467,6 +496,7 @@ country_event = {
             clr_country_flag = kgi_nominee
             clr_country_flag = kgi_volunteer_flag
         }
+        1020 = { clr_province_flag = kgi_council_date set_province_flag = kgi_council_date }
         country_event = { id = kogi.16 days = 730 }
     }
     option = {
@@ -485,15 +515,20 @@ country_event = {
         name = kogi.16.a
         trigger = {
             kgi_court = yes
-            event_target:kgi_host = { is_subject_of = ROOT }
+            event_target:kgi_host = {
+                OR = { tag = ROOT is_subject_of = ROOT }
+            }
             event_target:kgi_worksite = { owned_by = event_target:kgi_host }
             treasury = 10
         }
         ai_chance = { factor = 10 }
         add_treasury = -10
         event_target:kgi_host = {
-            add_treasury = 10
-            add_country_modifier = { name = kgi_honoured duration = 1825 }
+            if = {
+                limit = { is_subject_of = ROOT }
+                add_treasury = 10
+                add_country_modifier = { name = kgi_honoured duration = 1825 }
+            }
         }
         event_target:kgi_worksite = {
             add_province_modifier = { name = kgi_road duration = 5475 }
@@ -509,7 +544,9 @@ country_event = {
         name = kogi.16.b
         trigger = {
             kgi_court = yes
-            event_target:kgi_host = { is_subject_of = ROOT }
+            event_target:kgi_host = {
+                OR = { tag = ROOT is_subject_of = ROOT }
+            }
             event_target:kgi_worksite = { owned_by = event_target:kgi_host }
         }
         ai_chance = { factor = 0 }
@@ -520,7 +557,10 @@ country_event = {
             change_variable = { which = kgi_projects value = 1 }
         }
         event_target:kgi_host = {
-            add_opinion = { who = ROOT modifier = kgi_resent }
+            if = {
+                limit = { is_subject_of = ROOT }
+                add_opinion = { who = ROOT modifier = kgi_resent }
+            }
         }
         1020 = {
             kgi_change_authority = { AMOUNT = -5 }
@@ -532,12 +572,98 @@ country_event = {
             NOT = {
                 AND = {
                     kgi_court = yes
-                    event_target:kgi_host = { is_subject_of = ROOT }
+                    event_target:kgi_host = {
+                        OR = { tag = ROOT is_subject_of = ROOT }
+                    }
                     event_target:kgi_worksite = { owned_by = event_target:kgi_host }
                 }
             }
         }
         ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.80
+    title = kogi.80.t
+    desc = kogi.80.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    trigger = { kgi_can_appoint_retainer = yes }
+    immediate = {
+        save_event_target_as = kgi_host
+        random_owned_province = {
+            limit = { region = japan_region }
+            save_event_target_as = kgi_site
+        }
+        random_owned_province = {
+            limit = { region = japan_region has_port = yes }
+            save_event_target_as = kgi_port_site
+        }
+    }
+    option = {
+        name = kogi.80.a
+        trigger = {
+            kgi_can_appoint_retainer = yes
+            exists = event_target:kgi_port_site
+            event_target:kgi_port_site = { owned_by = ROOT region = japan_region }
+        }
+        ai_chance = { factor = 1 }
+        if = {
+            limit = {
+                kgi_can_appoint_retainer = yes
+                exists = event_target:kgi_port_site
+                event_target:kgi_port_site = { owned_by = ROOT region = japan_region }
+            }
+            event_target:kgi_port_site = { save_event_target_as = kgi_worksite }
+            add_treasury = -30
+            1020 = { clr_province_flag = kgi_council_date set_province_flag = kgi_council_date }
+            country_event = { id = kogi.14 days = 730 }
+        }
+    }
+    option = {
+        name = kogi.80.b
+        trigger = {
+            kgi_can_appoint_retainer = yes
+            exists = event_target:kgi_site
+            event_target:kgi_site = { owned_by = ROOT region = japan_region }
+        }
+        ai_chance = { factor = 1 }
+        if = {
+            limit = {
+                kgi_can_appoint_retainer = yes
+                exists = event_target:kgi_site
+                event_target:kgi_site = { owned_by = ROOT region = japan_region }
+            }
+            event_target:kgi_site = { save_event_target_as = kgi_worksite }
+            add_treasury = -30
+            1020 = { clr_province_flag = kgi_council_date set_province_flag = kgi_council_date }
+            country_event = { id = kogi.15 days = 730 }
+        }
+    }
+    option = {
+        name = kogi.80.c
+        trigger = {
+            kgi_can_appoint_retainer = yes
+            exists = event_target:kgi_site
+            event_target:kgi_site = { owned_by = ROOT region = japan_region }
+        }
+        ai_chance = { factor = 1 }
+        if = {
+            limit = {
+                kgi_can_appoint_retainer = yes
+                exists = event_target:kgi_site
+                event_target:kgi_site = { owned_by = ROOT region = japan_region }
+            }
+            event_target:kgi_site = { save_event_target_as = kgi_worksite }
+            add_treasury = -30
+            1020 = { clr_province_flag = kgi_council_date set_province_flag = kgi_council_date }
+            country_event = { id = kogi.16 days = 730 }
+        }
+    }
+    option = {
+        name = kogi.80.d
+        ai_chance = { factor = 0 }
     }
 }
 
