@@ -12,6 +12,7 @@ loc = {}
 events = []
 decisions = []
 actions = []
+panel_actions = {}
 
 def write(rel, contents):
     dest = mod / rel
@@ -33,6 +34,15 @@ def decision(key, title, desc, potential, allow, effect, ai='0', major=False):
     effect = {{ {effect} }}
     ai_will_do = {{ factor = {ai} }}
 }}''')
+
+def panel_action(key, title, desc, potential, allow, effect, ai='0', major=False):
+    # The same gameplay rules drive the player's UI and the AI's existing decision evaluation.
+    panel_actions[key] = (potential, allow, effect)
+    if ai != '0':
+        decision(key, title, desc, 'ai = yes '+potential, allow, effect, ai, major)
+    else:
+        tr(key+'_title', title)
+        tr(key+'_desc', desc)
 
 def event(num, title, desc, options, immediate='', trigger='', hidden=False):
     eid = f'kogi.{num}'
@@ -67,11 +77,11 @@ def action(key,title,desc,visible,allow,effect):
 def authority(n):
     return '1020 = { kgi_change_authority = { AMOUNT = '+str(n)+' } }'
 
-descriptor = 'name="Kogi - Shogunate of Japan"\nversion="0.1.5"\nsupported_version="1.37.5.0"\ntags={ "Gameplay" "Events" }\n'
+descriptor = 'name="Kogi - Shogunate of Japan"\nversion="0.2.0"\nsupported_version="1.37.5.0"\ntags={ "Gameplay" "Events" }\n'
 write('descriptor.mod',descriptor)
 (out/'kogi_shogunate.mod').write_text(descriptor+'path="mod/kogi_shogunate"\n')
 
-for unit in ('court','politics','war','lifecycle'):
+for unit in ('court','politics','war','lifecycle','panel'):
     script = source_dir / (unit+'.py')
     exec(compile(script.read_text(), str(script), 'exec'))
 

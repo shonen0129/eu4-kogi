@@ -17,11 +17,11 @@ tr('kgi_favour','公儀による恩顧')
 tr('kgi_resent','公儀への不満')
 tr('kgi_favouritism','普請奉行の偏り')
 action('kgi_appoint','次の普請奉行に指名する','次の評定の事業をこの家に委ねる。評定前に指名し直せる。','kgi_court = yes FROM = { is_subject_of_type = daimyo_vassal is_subject_of = ROOT }','FROM = { NOT = { has_country_flag = kgi_nominee } }','every_subject_country = { clr_country_flag = kgi_nominee } FROM = { set_country_flag = kgi_nominee }')
-decision('kgi_volunteer','公儀の普請を願い出る','将軍に次の事業への参加を願い出る。将軍の指名がないときは志願した家が優先される。','is_subject_of_type = daimyo_vassal overlord = { kgi_court = yes }','NOT = { has_country_flag = kgi_volunteer_flag }','set_country_flag = kgi_volunteer_flag','1')
+panel_action('kgi_volunteer','公儀の普請を願い出る','将軍に次の事業への参加を願い出る。将軍の指名がないときは志願した家が優先される。','is_subject_of_type = daimyo_vassal overlord = { kgi_court = yes }','NOT = { has_country_flag = kgi_volunteer_flag }','set_country_flag = kgi_volunteer_flag','1')
 tr('kgi_council_funds_tt','幕府の資金が30ダカット以上、または直属大名がいて幕府の資金が15ダカット以上。')
 choose_house = 'kgi_choose_works_daimyo = yes country_event = { id = kogi.82 }'
 choose_retainer = 'save_event_target_as = kgi_host country_event = { id = kogi.82 }'
-decision('kgi_convene','五年の評定を開く',
+panel_action('kgi_convene','五年の評定を開く',
     '直属大名を奉行に指名し、その家の日本または海外の所領を整備できる。幕府の海外直轄領には直臣を派遣でき、国内大名が0家なら日本の直轄領も選べる。着手金は幕府が30ダカット、または大名と各15ダカット。二年後の恩賞は10ダカット。',
     'kgi_court = yes',
     """kgi_council_due = yes
@@ -107,7 +107,7 @@ retainer_options.append(('任命を見送る。','','',0))
 event(80,'五年の評定 ― 直臣を普請奉行に任じる',
     '幕府の直臣に委ねる普請を選ぶ。任命と同時に幕府の蔵から着手金30ダカットを出す。二年後の検分で支払う恩賞は10ダカット。港は選んだ地域に直轄の港があるときに選べる。', retainer_options,
     trigger='kgi_can_appoint_retainer = yes')
-decision('kgi_open_stores','備蓄蔵を開く','荒廃度5以上の自領にある公儀の蔵を開き、荒廃を10軽減する。備蓄を消費する。','OR = { kgi_court = yes AND = { is_subject_of_type = daimyo_vassal overlord = { kgi_court = yes } } } any_owned_province = { has_province_modifier = kgi_store }','any_owned_province = { has_province_modifier = kgi_store devastation = 5 }','random_owned_province = { limit = { has_province_modifier = kgi_store devastation = 5 } remove_province_modifier = kgi_store add_devastation = -10 }', '1')
+panel_action('kgi_open_stores','備蓄蔵を開く','荒廃度5以上の自領にある公儀の蔵を開き、荒廃を10軽減する。備蓄を消費する。','OR = { kgi_court = yes AND = { is_subject_of_type = daimyo_vassal overlord = { kgi_court = yes } } } any_owned_province = { has_province_modifier = kgi_store }','any_owned_province = { has_province_modifier = kgi_store devastation = 5 }','random_owned_province = { limit = { has_province_modifier = kgi_store devastation = 5 } remove_province_modifier = kgi_store add_devastation = -10 }', '1')
 # Reform votes reflect the proposal being considered.
 for i,(name,bonus) in enumerate([
     ('所領安堵帳を整える','現在の大名領を登録する。安堵を破る裁定には権威の代償が生じる。'),
@@ -121,7 +121,7 @@ for i,(name,bonus) in enumerate([
     if i==1: eff+=' every_subject_country = { limit = { kgi_domestic = yes } every_owned_province = { limit = { region = japan_region } set_province_flag = kgi_title_@ROOT } }'
     if i==2: eff+=' add_country_modifier = { name = kgi_service duration = -1 }'
     if i==4: eff+=' add_country_modifier = { name = kgi_compact duration = -1 }'
-    decision('kgi_reform_'+str(i),name,bonus+' 完了事業'+str(i)+'件、権威'+str(50+i*5)+'。賛成 [Root.kgi_votes.GetValue]／[Root.kgi_houses.GetValue] 家。過半数支持が必要。権威80で断行可能（反対家の独立欲求＋10）。施行に権威10を消費。','kgi_court = yes '+req,cond,'hidden_effect = { kgi_count_support = yes } if = { limit = { '+cond+' } '+eff+' }','1',True)
+    panel_action('kgi_reform_'+str(i),name,bonus+' 完了事業'+str(i)+'件、権威'+str(50+i*5)+'。賛成 [Root.kgi_votes.GetValue]／[Root.kgi_houses.GetValue] 家。過半数支持が必要。権威80で断行可能（反対家の独立欲求＋10）。施行に権威10を消費。','kgi_court = yes '+req,cond,'hidden_effect = { kgi_count_support = yes } if = { limit = { '+cond+' } '+eff+' kgi_count_support = yes }','1',True)
 
 # Boundary suits use a specific defendant and a real, eligible province. Recheck at execution.
 claim='region = japan_region is_capital = no OR = { is_core = ROOT is_claim = ROOT } any_neighbor_province = { owned_by = ROOT } NOT = { has_province_modifier = kgi_settlement }'

@@ -15,26 +15,10 @@ country_decisions = {
         }
         ai_will_do = { factor = 1 }
     }
-    kgi_accounts = {
-        major = no
-        potential = {
-            OR = {
-                kgi_court = yes
-                AND = {
-                    kgi_domestic = yes
-                    overlord = { kgi_court = yes }
-                }
-            }
-        }
-        allow = { always = yes }
-        effect = {
-            country_event = { id = kogi.4 }
-        }
-        ai_will_do = { factor = 0 }
-    }
     kgi_volunteer = {
         major = no
         potential = {
+            ai = yes
             is_subject_of_type = daimyo_vassal
             overlord = { kgi_court = yes }
         }
@@ -46,7 +30,7 @@ country_decisions = {
     }
     kgi_convene = {
         major = yes
-        potential = { kgi_court = yes }
+        potential = { ai = yes kgi_court = yes }
         allow = {
             kgi_council_due = yes
             custom_trigger_tooltip = {
@@ -84,6 +68,7 @@ country_decisions = {
     kgi_open_stores = {
         major = no
         potential = {
+            ai = yes
             OR = {
                 kgi_court = yes
                 AND = {
@@ -108,6 +93,7 @@ country_decisions = {
     kgi_reform_1 = {
         major = yes
         potential = {
+            ai = yes
             kgi_court = yes
             1020 = {
                 check_variable = { which = kgi_reforms value = 0 }
@@ -168,6 +154,7 @@ country_decisions = {
                         set_province_flag = kgi_title_@ROOT
                     }
                 }
+                kgi_count_support = yes
             }
         }
         ai_will_do = { factor = 1 }
@@ -175,6 +162,7 @@ country_decisions = {
     kgi_reform_2 = {
         major = yes
         potential = {
+            ai = yes
             kgi_court = yes
             1020 = {
                 check_variable = { which = kgi_reforms value = 1 }
@@ -229,6 +217,7 @@ country_decisions = {
                     kgi_change_authority = { AMOUNT = -10 }
                 }
                 add_country_modifier = { name = kgi_service duration = -1 }
+                kgi_count_support = yes
             }
         }
         ai_will_do = { factor = 1 }
@@ -236,6 +225,7 @@ country_decisions = {
     kgi_reform_3 = {
         major = yes
         potential = {
+            ai = yes
             kgi_court = yes
             1020 = {
                 check_variable = { which = kgi_reforms value = 2 }
@@ -289,6 +279,7 @@ country_decisions = {
                     change_variable = { which = kgi_reforms value = 1 }
                     kgi_change_authority = { AMOUNT = -10 }
                 }
+                kgi_count_support = yes
             }
         }
         ai_will_do = { factor = 1 }
@@ -296,6 +287,7 @@ country_decisions = {
     kgi_reform_4 = {
         major = yes
         potential = {
+            ai = yes
             kgi_court = yes
             1020 = {
                 check_variable = { which = kgi_reforms value = 3 }
@@ -350,6 +342,7 @@ country_decisions = {
                     kgi_change_authority = { AMOUNT = -10 }
                 }
                 add_country_modifier = { name = kgi_compact duration = -1 }
+                kgi_count_support = yes
             }
         }
         ai_will_do = { factor = 1 }

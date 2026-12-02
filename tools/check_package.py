@@ -19,19 +19,53 @@ definitions=re.findall(r'(?m)^    id = (kogi\.\d+)$',(mod/'events/kgi_court.txt'
 assert len(definitions)==len(set(definitions))
 references=set(re.findall(r'\bid\s*=\s*(kogi\.\d+)\b','\n'.join(texts.values())))
 assert references==set(definitions),references-set(definitions)
-for s in texts.values():
-    for key in re.findall(r'\b(?:name|title|desc|tooltip|custom_tooltip|alert_tooltip)\s*=\s*(kogi\.[A-Za-z0-9_.]+|kgi_[A-Za-z0-9_]+)\b',s):
+for f,s in texts.items():
+    fields = 'tooltip' if f.parent.name == 'custom_gui' else 'name|title|desc|tooltip|custom_tooltip|alert_tooltip'
+    for key in re.findall(r'\b(?:'+fields+r')\s*=\s*(kogi\.[A-Za-z0-9_.]+|kgi_[A-Za-z0-9_]+)\b',s):
         assert key in keys,key
-for name in re.findall(r'^    (kgi_\w+) = \{', (mod/'decisions/kgi_court.txt').read_text(),re.M):
+decision_file = (mod/'decisions/kgi_court.txt').read_text()
+player_decisions = []
+for name,fields in dict(parse_all(TOKENS.findall(decision_file)))['country_decisions']:
     assert {name+'_title',name+'_desc'}<=set(keys),name
+    if ('ai','yes') not in dict(fields)['potential']:
+        player_decisions.append(name)
+assert player_decisions == ['kgi_issue_edict'], player_decisions
+# Each EU4 scripted widget has one layout node and one matching script binding.
+def widgets(entries):
+    for kind,fields in entries:
+        if not isinstance(fields,list):continue
+        props=dict(fields)
+        if props.get('name','').strip('"').startswith('kgi_'):
+            for field in ('text','buttonText'):
+                if field in props:assert props[field].strip('"') in keys,props[field]
+            if props.get('scripted')=='yes':yield props['name'].strip('"'),kind
+        yield from widgets(fields)
+
+layout = parse_all(TOKENS.findall((mod/'interface/topbar.gui').read_text()))
+layout_widgets = list(widgets(layout))
+bindings = parse_all(TOKENS.findall((mod/'common/custom_gui/kgi_panel.txt').read_text()))
+gui_types = {'custom_window':'windowType','custom_button':'guiButtonType','custom_text_box':'instantTextBoxType'}
+assert sorted(layout_widgets) == sorted((dict(fields)['name'],gui_types[kind]) for kind,fields in bindings)
+assert len(dict(layout_widgets)) == len(layout_widgets)
+for key,kind in layout_widgets:
+    if kind=='instantTextBoxType':assert key in keys,key
 assert not any(bad in s for s in texts.values() for bad in ['kcheck.','COURT PASS','COURT TEST'])
 print(f'{len(texts)} script files, {len(definitions)} events, {len(keys)} localization keys verified')
 version=re.search(r'(?m)^version="([0-9.]+)"$',(mod/'descriptor.mod').read_text())[1]
-archive=out/f'Kogi-Shogunate-{version}.zip'
 files=[out/'kogi_shogunate.mod']+sorted(p for p in mod.rglob('*') if p.is_file() and not p.name.startswith('.'))
-with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
-    for f in files:z.write(f,f.relative_to(out).as_posix())
-with zipfile.ZipFile(archive) as z:
-    assert z.testzip() is None
-    assert all(z.read(f.relative_to(out).as_posix())==f.read_bytes() for f in files)
-print(f'{len(files)} files verified in {archive.name}')
+contents = {f.relative_to(out).as_posix(): f.read_bytes() for f in files}
+def package(suffix, entries):
+    archive = out/f'Kogi-Shogunate-{version}{suffix}.zip'
+    with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+        for name,data in entries.items():z.writestr(name,data)
+    with zipfile.ZipFile(archive) as z:
+        assert z.testzip() is None and set(z.namelist())==set(entries)
+        assert all(z.read(name)==data for name,data in entries.items())
+    print(f'{len(entries)} files verified in {archive.name}')
+
+package('', contents)
+# Only this build needs the Mac translation supplement's topbar to load first.
+jp_contents = contents.copy()
+for descriptor in ('kogi_shogunate.mod','kogi_shogunate/descriptor.mod'):
+    jp_contents[descriptor] += b'dependencies={ "JPMOD Mac: Translation Supplement" }\n'
+package('-JPMOD-Mac', jp_contents)
