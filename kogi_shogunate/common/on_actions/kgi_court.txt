@@ -1,0 +1,126 @@
+on_startup = {
+    if = {
+        limit = { kgi_shogun = yes }
+        kgi_count_support = yes
+    }
+}
+
+on_monthly_pulse = {
+    if = {
+        limit = { kgi_shogun = yes }
+        kgi_count_support = yes
+    }
+    if = {
+        limit = { kgi_court = yes is_at_war = yes }
+        country_event = { id = kogi.49 }
+    }
+}
+
+on_yearly_pulse = {
+    if = {
+        limit = {
+            ai = yes
+            kgi_preparing_edict = yes
+            dip_power = 85
+            any_subject_country = { kgi_can_sign = yes }
+        }
+        random_subject_country = {
+            limit = { kgi_can_sign = yes }
+            kgi_record_oath = yes
+        }
+        kgi_count_support = yes
+    }
+    if = {
+        limit = { kgi_court = yes }
+        1020 = {
+            set_variable = { which = kgi_annual_cases value = 0 }
+        }
+        if = {
+            limit = {
+                NOT = { kgi_internal_conflict = yes }
+            }
+            1020 = {
+                kgi_change_authority = { AMOUNT = 2 }
+            }
+        }
+        if = {
+            limit = {
+                any_subject_country = { kgi_domestic = yes ai = yes }
+            }
+            random = {
+                chance = 20
+                random_subject_country = {
+                    limit = { kgi_domestic = yes ai = yes }
+                    country_event = { id = kogi.24 }
+                }
+            }
+        }
+    }
+}
+
+on_new_monarch = {
+    if = {
+        limit = { kgi_court = yes }
+        1020 = {
+            kgi_change_authority = { AMOUNT = -10 }
+        }
+    }
+}
+
+on_main_war_won = { kgi_note_result = yes }
+
+on_separate_war_lost = {
+    if = {
+        limit = {
+            kgi_court = yes
+            FROM = { has_country_flag = kgi_front has_country_flag = kgi_aux }
+        }
+        FROM = { set_country_flag = kgi_left }
+    }
+}
+
+on_separate_war_won = {
+    if = {
+        limit = {
+            kgi_court = yes
+            FROM = { has_country_flag = kgi_front has_country_flag = kgi_aux }
+        }
+        FROM = { set_country_flag = kgi_left }
+    }
+}
+
+on_province_owner_change = {
+    if = {
+        limit = { province_id = 1020 has_global_flag = kgi_edict }
+        clr_province_flag = kgi_kyoto_transfer_booked
+        FROM = { save_event_target_as = kgi_previous_lord }
+        owner = {
+            if = {
+                limit = { has_country_flag = kgi_front }
+                country_event = { id = kogi.78 }
+            }
+        }
+        if = {
+            limit = {
+                NOT = { has_province_flag = kgi_kyoto_transfer_booked }
+            }
+            every_country = {
+                limit = { has_country_flag = kgi_front }
+                country_event = { id = kogi.78 }
+            }
+        }
+        FROM = {
+            if = {
+                limit = { has_country_modifier = kgi_service }
+                remove_country_modifier = kgi_service
+            }
+            if = {
+                limit = { has_country_modifier = kgi_compact }
+                remove_country_modifier = kgi_compact
+            }
+        }
+        owner = {
+            country_event = { id = kogi.31 days = 1 }
+        }
+    }
+}

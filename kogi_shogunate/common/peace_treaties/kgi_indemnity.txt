@@ -1,0 +1,27 @@
+po_kgi_indemnity = {
+    category = 6
+    power_cost_base = 0
+    prestige_base = 0
+    ae_base = 0
+    warscore_cost = { no_provinces = 15 }
+    warscore_cap = 15
+    requires_demand_independence = no
+    is_make_subject = no
+    requires_is_allowed = no
+    is_visible = {
+        kgi_court = yes
+        FROM = { has_country_flag = kgi_front has_country_flag = kgi_cash_goal }
+    }
+    is_allowed = { always = yes }
+    effect = {
+        add_treasury = 25
+        FROM = {
+            add_treasury = -25
+            set_country_flag = kgi_paid
+            country_event = { id = kogi.75 }
+        }
+    }
+    ai_weight = {
+        export_to_variable = { variable_name = ai_value value = 70 }
+    }
+}

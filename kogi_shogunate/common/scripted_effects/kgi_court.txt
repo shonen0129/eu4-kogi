@@ -1,0 +1,122 @@
+# Kyoto stores the institution so its authority and reforms survive a change of dynasty.
+kgi_change_authority = {
+    change_variable = { which = kgi_authority value = $AMOUNT$ }
+    if = {
+        limit = {
+            check_variable = { which = kgi_authority value = 100 }
+        }
+        set_variable = { which = kgi_authority value = 100 }
+    }
+    else_if = {
+        limit = {
+            NOT = {
+                check_variable = { which = kgi_authority value = 0 }
+            }
+        }
+        set_variable = { which = kgi_authority value = 0 }
+    }
+}
+
+kgi_accept_ruling = {
+    if = {
+        limit = {
+            NOT = {
+                check_variable = { which = kgi_annual_cases value = 2 }
+            }
+        }
+        change_variable = { which = kgi_annual_cases value = 1 }
+        kgi_change_authority = { AMOUNT = 3 }
+    }
+}
+
+kgi_count_support = {
+    set_variable = { which = kgi_houses value = 0 }
+    set_variable = { which = kgi_support value = 0 }
+    set_variable = { which = kgi_sworn_margin value = 0 }
+    set_variable = { which = kgi_reach value = 0 }
+    set_variable = { which = kgi_votes value = 0 }
+    set_variable = { which = kgi_balance value = 0 }
+    every_subject_country = {
+        limit = { kgi_domestic = yes }
+        if = {
+            limit = { kgi_votes_for_reform = yes }
+            ROOT = {
+                change_variable = { which = kgi_votes value = 1 }
+                change_variable = { which = kgi_balance value = 1 }
+            }
+        }
+        else = {
+            ROOT = {
+                change_variable = { which = kgi_balance value = -1 }
+            }
+        }
+        ROOT = {
+            change_variable = { which = kgi_houses value = 1 }
+        }
+        if = {
+            limit = {
+                kgi_sworn_house = { LORD = ROOT }
+            }
+            ROOT = {
+                change_variable = { which = kgi_support value = 1 }
+                change_variable = { which = kgi_sworn_margin value = 1 }
+            }
+        }
+        # signed - 2 * unsigned >= 0 means at least two thirds have signed.
+        else = {
+            ROOT = {
+                change_variable = { which = kgi_sworn_margin value = -2 }
+            }
+        }
+    }
+    if = {
+        limit = { kgi_preparing_edict = yes }
+        japan_region = {
+            limit = {
+                NOT = { area = hokkaido_area }
+                controlled_by = owner
+                is_core = owner
+                owner = {
+                    OR = {
+                        tag = ROOT
+                        kgi_sworn_house = { LORD = ROOT }
+                    }
+                }
+            }
+            ROOT = {
+                change_variable = { which = kgi_reach value = 1 }
+            }
+        }
+    }
+}
+
+kgi_record_oath = {
+    # Current country = daimyo, ROOT = shogun.
+    set_country_flag = kgi_guaranteed_@ROOT
+    every_owned_province = {
+        limit = { region = japan_region }
+        set_province_flag = kgi_title_@ROOT
+    }
+    ROOT = { add_dip_power = -10 }
+}
+
+kgi_enact = {
+    set_global_flag = kgi_edict
+    add_prestige = -20
+    add_dip_power = -75
+    1020 = {
+        set_variable = { which = kgi_authority value = 50 }
+        set_variable = { which = kgi_projects value = 0 }
+        set_variable = { which = kgi_reforms value = 0 }
+    }
+    every_subject_country = {
+        limit = { kgi_domestic = yes }
+        country_event = { id = kogi.2 }
+    }
+    save_event_target_as = kgi_judge
+    every_subject_country = {
+        limit = { kgi_domestic = yes is_at_war = yes }
+        country_event = { id = kogi.25 }
+    }
+    country_event = { id = kogi.3 }
+}

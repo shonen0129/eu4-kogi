@@ -1,0 +1,233 @@
+write('common/scripted_triggers/kgi_court.txt', '''
+kgi_shogun = {
+    has_reform = shogunate
+    owns = 1020
+}
+kgi_court = {
+    kgi_shogun = yes
+    has_global_flag = kgi_edict
+}
+kgi_domestic = {
+    is_subject_of_type = daimyo_vassal
+    capital_scope = { region = japan_region }
+}
+# Current country = daimyo. $LORD$ is the shogun.
+kgi_willing_to_swear = {
+    has_opinion = { who = $LORD$ value = 100 }
+    NOT = { liberty_desire = 25 }
+}
+# Current country = potential signatory, ROOT = shogun.
+kgi_can_sign = {
+    kgi_domestic = yes
+    is_subject_of = ROOT
+    kgi_willing_to_swear = { LORD = ROOT }
+    NOT = { has_country_flag = kgi_guaranteed_@ROOT }
+}
+kgi_sworn_house = {
+    kgi_domestic = yes
+    is_subject_of = $LORD$
+    has_country_flag = kgi_guaranteed_@$LORD$
+    kgi_willing_to_swear = { LORD = $LORD$ }
+}
+kgi_preparing_edict = {
+    kgi_shogun = yes
+    NOT = { has_global_flag = kgi_edict }
+}
+kgi_supporter = {
+    kgi_domestic = yes
+    is_subject_of = $LORD$
+    OR = {
+        has_country_flag = kgi_guaranteed_@$LORD$
+        AND = {
+            NOT = { liberty_desire = 50 }
+            has_opinion = { who = $LORD$ value = 75 }
+        }
+    }
+}
+# Support for the next reform depends on what that house stands to gain.
+kgi_votes_for_reform = {
+    NOT = { has_country_modifier = kgi_defiance }
+    OR = {
+        AND = { 1020 = { NOT = { check_variable = { which = kgi_reforms value = 1 } } }
+            OR = { NOT = { num_of_cities = 4 } kgi_supporter = { LORD = ROOT } } }
+        AND = { 1020 = { is_variable_equal = { which = kgi_reforms value = 1 } }
+            NOT = { liberty_desire = 40 }
+            OR = { treasury = 30 has_country_modifier = kgi_honoured } }
+        AND = { 1020 = { is_variable_equal = { which = kgi_reforms value = 2 } }
+            OR = { has_country_modifier = kgi_honoured NOT = { num_of_cities = 4 } has_opinion = { who = ROOT value = 100 } } }
+        AND = { 1020 = { is_variable_equal = { which = kgi_reforms value = 3 } }
+            NOT = { liberty_desire = 35 }
+            OR = { has_country_modifier = kgi_honoured has_opinion = { who = ROOT value = 85 } } }
+    }
+}
+# Diplomatic action scopes: ROOT = actor, FROM = recipient.
+kgi_private_war = {
+    kgi_domestic = yes
+    FROM = { kgi_domestic = yes }
+    overlord = {
+        kgi_court = yes
+        FROM = { is_subject_of = PREV }
+    }
+}
+kgi_proclamation_ready = {
+    kgi_preparing_edict = yes
+    owns_core_province = 1020
+    owns_core_province = 1021
+    controls = 1020
+    controls = 1021
+    stability = 1
+    legitimacy = 70
+    is_at_war = no
+    prestige = 20
+    dip_power = 75
+    custom_trigger_tooltip = {
+        tooltip = kgi_corecost_tt
+        num_of_owned_provinces_with = {
+            value = 12 region = japan_region NOT = { area = hokkaido_area }
+            is_core = ROOT controlled_by = ROOT
+        }
+    }
+    custom_trigger_tooltip = {
+        tooltip = kgi_reach_tt
+        check_variable = { which = kgi_reach value = 29 }
+    }
+    custom_trigger_tooltip = {
+        tooltip = kgi_majority_tt
+        check_variable = { which = kgi_support value = 3 }
+        check_variable = { which = kgi_sworn_margin value = 0 }
+    }
+}
+kgi_internal_conflict = {
+    any_subject_country = {
+        kgi_domestic = yes
+        OR = {
+            has_country_modifier = kgi_defiance
+            any_war_enemy_country = { kgi_domestic = yes is_subject_of = ROOT }
+        }
+    }
+}
+''')
+tr('kgi_majority_tt','起請文による支持が3家以上、かつ国内直属大名の3分の2以上（現在 [Root.kgi_support.GetValue]／[Root.kgi_houses.GetValue] 家）。')
+tr('kgi_reach_tt','幕府と起請文を守る大名が、北海道エリアを除く日本地方43州のうち29州以上を中核州として所有・支配（現在 [Root.kgi_reach.GetValue] 州）。')
+tr('kgi_ban_tt','天下惣無事令により私戦は禁止されています。領土の要求は将軍に提訴できます。')
+tr('kgi_corecost_tt','北海道エリアを除く日本地方に直轄の中核州を12州以上所有し、自ら支配している。')
+tr('kgi_authority_label','公儀の権威')
+write('common/scripted_effects/kgi_court.txt','''
+# Kyoto stores the institution so its authority and reforms survive a change of dynasty.
+kgi_change_authority = {
+    change_variable = { which = kgi_authority value = $AMOUNT$ }
+    if = {
+        limit = { check_variable = { which = kgi_authority value = 100 } }
+        set_variable = { which = kgi_authority value = 100 }
+    }
+    else_if = {
+        limit = { NOT = { check_variable = { which = kgi_authority value = 0 } } }
+        set_variable = { which = kgi_authority value = 0 }
+    }
+}
+kgi_accept_ruling = {
+    if = { limit = { NOT = { check_variable = { which = kgi_annual_cases value = 2 } } }
+        change_variable = { which = kgi_annual_cases value = 1 }
+        kgi_change_authority = { AMOUNT = 3 }
+    }
+}
+kgi_count_support = {
+    set_variable = { which = kgi_houses value = 0 }
+    set_variable = { which = kgi_support value = 0 }
+    set_variable = { which = kgi_sworn_margin value = 0 }
+    set_variable = { which = kgi_reach value = 0 }
+    set_variable = { which = kgi_votes value = 0 }
+    set_variable = { which = kgi_balance value = 0 }
+    every_subject_country = {
+        limit = { kgi_domestic = yes }
+        if = { limit = { kgi_votes_for_reform = yes }
+            ROOT = { change_variable = { which = kgi_votes value = 1 } change_variable = { which = kgi_balance value = 1 } }
+        }
+        else = { ROOT = { change_variable = { which = kgi_balance value = -1 } } }
+        ROOT = { change_variable = { which = kgi_houses value = 1 } }
+        if = {
+            limit = { kgi_sworn_house = { LORD = ROOT } }
+            ROOT = {
+                change_variable = { which = kgi_support value = 1 }
+                change_variable = { which = kgi_sworn_margin value = 1 }
+            }
+        }
+        # signed - 2 * unsigned >= 0 means at least two thirds have signed.
+        else = { ROOT = { change_variable = { which = kgi_sworn_margin value = -2 } } }
+    }
+    if = {
+        limit = { kgi_preparing_edict = yes }
+        japan_region = {
+            limit = {
+                NOT = { area = hokkaido_area }
+                controlled_by = owner
+                is_core = owner
+                owner = { OR = { tag = ROOT kgi_sworn_house = { LORD = ROOT } } }
+            }
+            ROOT = { change_variable = { which = kgi_reach value = 1 } }
+        }
+    }
+}
+kgi_record_oath = {
+    # Current country = daimyo, ROOT = shogun.
+    set_country_flag = kgi_guaranteed_@ROOT
+    every_owned_province = { limit = { region = japan_region } set_province_flag = kgi_title_@ROOT }
+    ROOT = { add_dip_power = -10 }
+}
+kgi_enact = {
+    set_global_flag = kgi_edict
+    add_prestige = -20
+    add_dip_power = -75
+    1020 = {
+        set_variable = { which = kgi_authority value = 50 }
+        set_variable = { which = kgi_projects value = 0 }
+        set_variable = { which = kgi_reforms value = 0 }
+    }
+    every_subject_country = {
+        limit = { kgi_domestic = yes }
+        country_event = { id = kogi.2 }
+    }
+    country_event = { id = kogi.3 }
+}
+''')
+tr('kgi_peace_notice','国内大名間の新規宣戦を禁止。既存の私戦の主戦国には停戦を勧告し、評定と公儀の権威を解禁する。')
+decision('kgi_issue_edict','天下惣無事令を発する','畿内を押さえ、全国に停戦を命じるだけの実力を得た将軍が発布できる。起請文による支持は [Root.kgi_support.GetValue]／[Root.kgi_houses.GetValue] 家。幕府と署名家が支配する中核州は [Root.kgi_reach.GetValue]／43 州。大名の外交画面で所領を安堵し、起請文を求められる。','kgi_preparing_edict = yes','kgi_proclamation_ready = yes','custom_tooltip = kgi_peace_notice hidden_effect = { kgi_count_support = yes if = { limit = { kgi_proclamation_ready = yes } kgi_enact = yes } }','1',True)
+action('kgi_guarantee','所領を安堵し、起請文を求める','外交点10でこの家の所領を安堵し、惣無事令への支持を取り付ける。幕府への意見が＋100以上、独立欲求が25%未満の間、その家と支配する国内中核州を発布条件に算入する。','kgi_preparing_edict = yes FROM = { kgi_domestic = yes is_subject_of = ROOT }','dip_power = 10 FROM = { kgi_can_sign = yes }','FROM = { kgi_record_oath = yes } kgi_count_support = yes')
+event(2,'幕府より天下惣無事の布令','同じ幕府に仕える家への宣戦は以後禁じられる。境目の争いは将軍に訴え、平時には公儀の事業への参加を願い出られる。',[('布令を領内に伝えよ。','','',1)])
+event(3,'天下惣無事令','諸大名に布令を届けた。公儀の権威は50。最初の評定を開くことができる。',[('評定の準備にかかれ。','','',1)])
+decision('kgi_accounts','公儀の帳面を開く','公儀の権威 [1020.kgi_authority.GetValue]／100。完了した事業 [1020.kgi_projects.GetValue] 件、公布済みの改革 [1020.kgi_reforms.GetValue] 段階。','OR = { kgi_court = yes AND = { kgi_domestic = yes overlord = { kgi_court = yes } } }','always = yes','country_event = { id = kogi.4 }')
+event(4,'公儀の帳面','権威　[1020.kgi_authority.GetValue]／100\\n完了した事業　[1020.kgi_projects.GetValue] 件\\n公布済みの改革　[1020.kgi_reforms.GetValue]／4\\n\\n私戦・裁定拒否のない年は権威＋2。外敵との交戦中でも国内の平穏は評価する。事業の完遂は＋4、将軍の代替わりは－10。',[('帳面を閉じる。','','',1)])
+# Preserve vanilla diplomatic hooks and effects; these two conditions use the same rule.
+path = 'common/diplomatic_actions/00_diplomatic_actions.txt'
+upstream = (base/path).read_text(encoding='cp1252')
+ban = '\n\tcondition = {\n\t\ttooltip = kgi_ban_tt\n\t\tpotential = { kgi_private_war = yes }\n\t\tallow = { always = no }\n\t}\n'
+for name in ['declarewar','threaten_war']:
+    token='\n'+name+' = {'
+    if token in upstream: upstream=upstream.replace(token,token+ban,1)
+    else: upstream+='\n'+name+' = {'+ban+'}\n'
+upstream=upstream.replace('on_war_declaration_effect = yes','on_war_declaration_effect = yes\n\t\tkgi_declaration = yes',1)
+write(path,upstream)
+# End the institution on conventional formation and explain the choice in the existing decisions.
+path='decisions/JapaneseNation.txt'
+upstream=(base/path).read_text(encoding='cp1252')
+for key in ['unite_japan','united_japan']:
+    pos=upstream.index('\n\t'+key+' = {')
+    p=upstream.index('effect = {',pos)+len('effect = {')
+    upstream=upstream[:p]+'''
+            if = {
+                limit = { has_global_flag = kgi_edict }
+                custom_tooltip = kgi_end_tt
+                clr_global_flag = kgi_edict
+                if = { limit = { has_country_modifier = kgi_compact } remove_country_modifier = kgi_compact }
+                if = { limit = { has_country_modifier = kgi_service } remove_country_modifier = kgi_service }
+                1020 = { clr_province_flag = kgi_council_date }
+            }
+'''+upstream[p:]
+write(path,upstream)
+tr('kgi_end_tt','日本建国により公儀の評定・私戦禁止・幕府改革は終了する。')
+
+path='common/cb_types/00_cb_types.txt'
+vanilla=(base/path).read_text(encoding='cp1252')
+cb=vanilla.index('\ncb_sengoku = {')
+where=vanilla.index('prerequisites = {',cb)+len('prerequisites = {')
+write(path,vanilla[:where]+'\n\t\tNOT = { kgi_private_war = yes }'+vanilla[where:])

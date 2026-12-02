@@ -1,0 +1,5 @@
+kgi_favour = { opinion = 20 yearly_decay = 2 }
+
+kgi_resent = { opinion = -25 yearly_decay = 2 }
+
+kgi_favouritism = { opinion = -10 yearly_decay = 2 }

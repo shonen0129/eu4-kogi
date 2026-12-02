@@ -1,0 +1,143 @@
+kgi_shogun = { has_reform = shogunate owns = 1020 }
+
+kgi_court = { kgi_shogun = yes has_global_flag = kgi_edict }
+
+kgi_domestic = {
+    is_subject_of_type = daimyo_vassal
+    capital_scope = { region = japan_region }
+}
+
+# Current country = daimyo. $LORD$ is the shogun.
+kgi_willing_to_swear = {
+    has_opinion = { who = $LORD$ value = 100 }
+    NOT = { liberty_desire = 25 }
+}
+
+# Current country = potential signatory, ROOT = shogun.
+kgi_can_sign = {
+    kgi_domestic = yes
+    is_subject_of = ROOT
+    kgi_willing_to_swear = { LORD = ROOT }
+    NOT = { has_country_flag = kgi_guaranteed_@ROOT }
+}
+
+kgi_sworn_house = {
+    kgi_domestic = yes
+    is_subject_of = $LORD$
+    has_country_flag = kgi_guaranteed_@$LORD$
+    kgi_willing_to_swear = { LORD = $LORD$ }
+}
+
+kgi_preparing_edict = {
+    kgi_shogun = yes
+    NOT = { has_global_flag = kgi_edict }
+}
+
+kgi_supporter = {
+    kgi_domestic = yes
+    is_subject_of = $LORD$
+    OR = {
+        has_country_flag = kgi_guaranteed_@$LORD$
+        AND = {
+            NOT = { liberty_desire = 50 }
+            has_opinion = { who = $LORD$ value = 75 }
+        }
+    }
+}
+
+# Support for the next reform depends on what that house stands to gain.
+kgi_votes_for_reform = {
+    NOT = { has_country_modifier = kgi_defiance }
+    OR = {
+        AND = {
+            1020 = {
+                NOT = {
+                    check_variable = { which = kgi_reforms value = 1 }
+                }
+            }
+            OR = {
+                NOT = { num_of_cities = 4 }
+                kgi_supporter = { LORD = ROOT }
+            }
+        }
+        AND = {
+            1020 = {
+                is_variable_equal = { which = kgi_reforms value = 1 }
+            }
+            NOT = { liberty_desire = 40 }
+            OR = { treasury = 30 has_country_modifier = kgi_honoured }
+        }
+        AND = {
+            1020 = {
+                is_variable_equal = { which = kgi_reforms value = 2 }
+            }
+            OR = {
+                has_country_modifier = kgi_honoured
+                NOT = { num_of_cities = 4 }
+                has_opinion = { who = ROOT value = 100 }
+            }
+        }
+        AND = {
+            1020 = {
+                is_variable_equal = { which = kgi_reforms value = 3 }
+            }
+            NOT = { liberty_desire = 35 }
+            OR = {
+                has_country_modifier = kgi_honoured
+                has_opinion = { who = ROOT value = 85 }
+            }
+        }
+    }
+}
+
+# Diplomatic action scopes: ROOT = actor, FROM = recipient.
+kgi_private_war = {
+    kgi_domestic = yes
+    FROM = { kgi_domestic = yes }
+    overlord = {
+        kgi_court = yes
+        FROM = { is_subject_of = PREV }
+    }
+}
+
+kgi_proclamation_ready = {
+    kgi_preparing_edict = yes
+    owns_core_province = 1020
+    owns_core_province = 1021
+    controls = 1020
+    controls = 1021
+    stability = 1
+    legitimacy = 70
+    is_at_war = no
+    prestige = 20
+    dip_power = 75
+    custom_trigger_tooltip = {
+        tooltip = kgi_corecost_tt
+        num_of_owned_provinces_with = {
+            value = 12
+            region = japan_region
+            NOT = { area = hokkaido_area }
+            is_core = ROOT
+            controlled_by = ROOT
+        }
+    }
+    custom_trigger_tooltip = {
+        tooltip = kgi_reach_tt
+        check_variable = { which = kgi_reach value = 29 }
+    }
+    custom_trigger_tooltip = {
+        tooltip = kgi_majority_tt
+        check_variable = { which = kgi_support value = 3 }
+        check_variable = { which = kgi_sworn_margin value = 0 }
+    }
+}
+
+kgi_internal_conflict = {
+    any_subject_country = {
+        kgi_domestic = yes
+        OR = {
+            has_country_modifier = kgi_defiance
+            any_war_enemy_country = { kgi_domestic = yes is_subject_of = ROOT }
+        }
+    }
+}

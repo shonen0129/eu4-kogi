@@ -1,0 +1,105 @@
+kgi_guarantee = {
+    category = influence
+    alert_index = 14
+    alert_tooltip = kgi_guarantee_alert_tooltip
+    require_acceptance = no
+    is_visible = {
+        kgi_preparing_edict = yes
+        FROM = { kgi_domestic = yes is_subject_of = ROOT }
+    }
+    is_allowed = {
+        dip_power = 10
+        FROM = { kgi_can_sign = yes }
+    }
+    on_accept = {
+        FROM = { kgi_record_oath = yes }
+        kgi_count_support = yes
+    }
+}
+
+kgi_appoint = {
+    category = influence
+    alert_index = 14
+    alert_tooltip = kgi_appoint_alert_tooltip
+    require_acceptance = no
+    is_visible = {
+        kgi_court = yes
+        FROM = { kgi_domestic = yes is_subject_of = ROOT }
+    }
+    is_allowed = {
+        FROM = {
+            NOT = { has_country_flag = kgi_nominee }
+        }
+    }
+    on_accept = {
+        every_subject_country = { clr_country_flag = kgi_nominee }
+        FROM = { set_country_flag = kgi_nominee }
+    }
+}
+
+kgi_petition = {
+    category = influence
+    alert_index = 14
+    alert_tooltip = kgi_petition_alert_tooltip
+    require_acceptance = no
+    is_visible = { kgi_private_war = yes }
+    is_allowed = {
+        NOT = { has_country_modifier = kgi_petition_timer }
+        FROM = {
+            any_owned_province = {
+                region = japan_region
+                is_capital = no
+                OR = { is_core = ROOT is_claim = ROOT }
+                any_neighbor_province = { owned_by = ROOT }
+                NOT = { has_province_modifier = kgi_settlement }
+            }
+        }
+    }
+    on_accept = {
+        save_event_target_as = kgi_claimant
+        FROM = {
+            save_event_target_as = kgi_holder
+            random_owned_province = {
+                limit = {
+                    region = japan_region
+                    is_capital = no
+                    OR = { is_core = ROOT is_claim = ROOT }
+                    any_neighbor_province = { owned_by = ROOT }
+                    NOT = { has_province_modifier = kgi_settlement }
+                }
+                save_event_target_as = kgi_dispute
+                add_province_modifier = { name = kgi_settlement duration = 3650 }
+            }
+        }
+        add_country_modifier = { name = kgi_petition_timer duration = 730 }
+        overlord = {
+            save_event_target_as = kgi_judge
+            country_event = { id = kogi.20 }
+        }
+    }
+}
+
+kgi_censure = {
+    category = influence
+    alert_index = 14
+    alert_tooltip = kgi_censure_alert_tooltip
+    require_acceptance = no
+    is_visible = {
+        kgi_court = yes
+        FROM = { kgi_domestic = yes is_subject_of = ROOT has_country_modifier = kgi_defiance }
+    }
+    is_allowed = {
+        1020 = {
+            check_variable = { which = kgi_reforms value = 3 }
+        }
+        FROM = { treasury = 10 }
+    }
+    on_accept = {
+        FROM = {
+            remove_country_modifier = kgi_defiance
+            add_treasury = -10
+            add_opinion = { who = ROOT modifier = kgi_resent }
+        }
+        add_treasury = 10
+    }
+}

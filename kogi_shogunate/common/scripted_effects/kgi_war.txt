@@ -1,0 +1,68 @@
+kgi_declaration = {
+    if = {
+        limit = { has_global_flag = kgi_edict }
+        1020 = {
+            owner = {
+                if = {
+                    limit = { kgi_court = yes is_at_war = yes }
+                    country_event = { id = kogi.49 }
+                }
+            }
+        }
+    }
+}
+
+# Invoked in an event rooted in the shogun. Two different wars keep separate event chains.
+kgi_scan_fronts = {
+    save_event_target_as = kgi_lord
+    every_war_enemy_country = {
+        limit = {
+            NOT = {
+                capital_scope = { region = japan_region }
+            }
+            NOT = { has_country_flag = kgi_front }
+            OR = {
+                is_in_war = { attacker_leader = THIS defenders = event_target:kgi_lord }
+                is_in_war = { defender_leader = THIS attackers = event_target:kgi_lord }
+            }
+        }
+        country_event = { id = kogi.50 }
+    }
+}
+
+kgi_clear_front = {
+    clr_country_flag = kgi_front
+    clr_country_flag = kgi_attack
+    clr_country_flag = kgi_defend
+    clr_country_flag = kgi_aux
+    clr_country_flag = kgi_aux_pledged
+    clr_country_flag = kgi_goal_land
+    clr_country_flag = kgi_cash_goal
+    clr_country_flag = kgi_paid
+    clr_country_flag = kgi_levy
+    clr_country_flag = kgi_outcome_win
+    clr_country_flag = kgi_outcome_loss
+    clr_country_flag = kgi_left
+    clr_country_flag = kgi_kyoto_scored
+}
+
+# On peace hooks ROOT is the winner and FROM is the loser. Separate peace is never a main victory.
+kgi_note_result = {
+    if = {
+        limit = { has_global_flag = kgi_edict }
+        if = {
+            limit = {
+                has_country_flag = kgi_front
+                FROM = { has_country_flag = kgi_friend_@ROOT }
+            }
+            set_country_flag = kgi_outcome_loss
+        }
+        if = {
+            limit = {
+                FROM = { has_country_flag = kgi_front }
+                has_country_flag = kgi_friend_@FROM
+            }
+            FROM = { set_country_flag = kgi_outcome_win }
+        }
+    }
+}

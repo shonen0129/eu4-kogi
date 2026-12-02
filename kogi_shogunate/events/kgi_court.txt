@@ -1,0 +1,1959 @@
+namespace = kogi
+country_event = {
+    id = kogi.2
+    title = kogi.2.t
+    desc = kogi.2.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = kogi.2.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.3
+    title = kogi.3.t
+    desc = kogi.3.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = kogi.3.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.4
+    title = kogi.4.t
+    desc = kogi.4.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = kogi.4.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.10
+    title = kogi.10.t
+    desc = kogi.10.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    trigger = { kgi_court = yes }
+    immediate = {
+        save_event_target_as = kgi_lord
+        if = {
+            limit = {
+                any_subject_country = { kgi_domestic = yes has_country_flag = kgi_nominee }
+            }
+            random_subject_country = {
+                limit = { kgi_domestic = yes has_country_flag = kgi_nominee }
+                save_event_target_as = kgi_host
+            }
+        }
+        else_if = {
+            limit = {
+                any_subject_country = { kgi_domestic = yes has_country_flag = kgi_volunteer_flag }
+            }
+            random_subject_country = {
+                limit = { kgi_domestic = yes has_country_flag = kgi_volunteer_flag }
+                save_event_target_as = kgi_host
+            }
+        }
+        else = {
+            random_subject_country = {
+                limit = { kgi_domestic = yes }
+                save_event_target_as = kgi_host
+            }
+        }
+        event_target:kgi_host = {
+            capital_scope = { save_event_target_as = kgi_site }
+            random_owned_province = {
+                limit = { region = japan_region has_port = yes }
+                save_event_target_as = kgi_port_site
+            }
+        }
+    }
+    option = {
+        name = kogi.10.a
+        trigger = { exists = event_target:kgi_port_site }
+        ai_chance = { factor = 1 }
+        event_target:kgi_port_site = { save_event_target_as = kgi_worksite }
+        country_event = { id = kogi.11 }
+    }
+    option = {
+        name = kogi.10.b
+        ai_chance = { factor = 1 }
+        event_target:kgi_site = { save_event_target_as = kgi_worksite }
+        country_event = { id = kogi.12 }
+    }
+    option = {
+        name = kogi.10.c
+        ai_chance = { factor = 1 }
+        event_target:kgi_site = { save_event_target_as = kgi_worksite }
+        country_event = { id = kogi.13 }
+    }
+    option = {
+        name = kogi.10.d
+        ai_chance = { factor = 0 }
+    }
+}
+
+country_event = {
+    id = kogi.11
+    title = kogi.11.t
+    desc = kogi.11.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = kogi.11.a
+        trigger = {
+            kgi_court = yes
+            event_target:kgi_host = { is_subject_of = ROOT }
+            treasury = 30
+        }
+        ai_chance = { factor = 2 }
+        add_treasury = -30
+        event_target:kgi_host = {
+            add_opinion = { who = ROOT modifier = kgi_favour }
+        }
+        1020 = { set_province_flag = kgi_council_date }
+        if = {
+            limit = {
+                event_target:kgi_host = { has_country_flag = kgi_last_host }
+            }
+            every_subject_country = {
+                limit = {
+                    kgi_domestic = yes
+                    NOT = { tag = event_target:kgi_host }
+                }
+                add_opinion = { who = ROOT modifier = kgi_favouritism }
+            }
+        }
+        every_subject_country = { clr_country_flag = kgi_last_host }
+        event_target:kgi_host = {
+            set_country_flag = kgi_last_host
+            clr_country_flag = kgi_nominee
+            clr_country_flag = kgi_volunteer_flag
+        }
+        country_event = { id = kogi.14 days = 730 }
+    }
+    option = {
+        name = kogi.11.b
+        trigger = {
+            kgi_court = yes
+            event_target:kgi_host = { is_subject_of = ROOT }
+            treasury = 15
+            event_target:kgi_host = { treasury = 15 }
+        }
+        ai_chance = { factor = 1 }
+        add_treasury = -15
+        event_target:kgi_host = { add_treasury = -15 }
+        1020 = { set_province_flag = kgi_council_date }
+        if = {
+            limit = {
+                event_target:kgi_host = { has_country_flag = kgi_last_host }
+            }
+            every_subject_country = {
+                limit = {
+                    kgi_domestic = yes
+                    NOT = { tag = event_target:kgi_host }
+                }
+                add_opinion = { who = ROOT modifier = kgi_favouritism }
+            }
+        }
+        every_subject_country = { clr_country_flag = kgi_last_host }
+        event_target:kgi_host = {
+            set_country_flag = kgi_last_host
+            clr_country_flag = kgi_nominee
+            clr_country_flag = kgi_volunteer_flag
+        }
+        country_event = { id = kogi.14 days = 730 }
+    }
+    option = {
+        name = kogi.11.c
+        ai_chance = { factor = 0 }
+    }
+}
+
+country_event = {
+    id = kogi.14
+    title = kogi.14.t
+    desc = kogi.14.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = kogi.14.a
+        trigger = {
+            kgi_court = yes
+            event_target:kgi_host = { is_subject_of = ROOT }
+            event_target:kgi_worksite = { owned_by = event_target:kgi_host }
+            treasury = 10
+        }
+        ai_chance = { factor = 10 }
+        add_treasury = -10
+        event_target:kgi_host = {
+            add_treasury = 10
+            add_country_modifier = { name = kgi_honoured duration = 1825 }
+        }
+        event_target:kgi_worksite = {
+            add_province_modifier = { name = kgi_port duration = 5475 }
+        }
+        1020 = {
+            change_variable = { which = kgi_projects value = 1 }
+        }
+        1020 = {
+            kgi_change_authority = { AMOUNT = 4 }
+        }
+    }
+    option = {
+        name = kogi.14.b
+        trigger = {
+            kgi_court = yes
+            event_target:kgi_host = { is_subject_of = ROOT }
+            event_target:kgi_worksite = { owned_by = event_target:kgi_host }
+        }
+        ai_chance = { factor = 0 }
+        event_target:kgi_worksite = {
+            add_province_modifier = { name = kgi_port duration = 5475 }
+        }
+        1020 = {
+            change_variable = { which = kgi_projects value = 1 }
+        }
+        event_target:kgi_host = {
+            add_opinion = { who = ROOT modifier = kgi_resent }
+        }
+        1020 = {
+            kgi_change_authority = { AMOUNT = -5 }
+        }
+    }
+    option = {
+        name = kogi.14.c
+        trigger = {
+            NOT = {
+                AND = {
+                    kgi_court = yes
+                    event_target:kgi_host = { is_subject_of = ROOT }
+                    event_target:kgi_worksite = { owned_by = event_target:kgi_host }
+                }
+            }
+        }
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.12
+    title = kogi.12.t
+    desc = kogi.12.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = kogi.12.a
+        trigger = {
+            kgi_court = yes
+            event_target:kgi_host = { is_subject_of = ROOT }
+            treasury = 30
+        }
+        ai_chance = { factor = 2 }
+        add_treasury = -30
+        event_target:kgi_host = {
+            add_opinion = { who = ROOT modifier = kgi_favour }
+        }
+        1020 = { set_province_flag = kgi_council_date }
+        if = {
+            limit = {
+                event_target:kgi_host = { has_country_flag = kgi_last_host }
+            }
+            every_subject_country = {
+                limit = {
+                    kgi_domestic = yes
+                    NOT = { tag = event_target:kgi_host }
+                }
+                add_opinion = { who = ROOT modifier = kgi_favouritism }
+            }
+        }
+        every_subject_country = { clr_country_flag = kgi_last_host }
+        event_target:kgi_host = {
+            set_country_flag = kgi_last_host
+            clr_country_flag = kgi_nominee
+            clr_country_flag = kgi_volunteer_flag
+        }
+        country_event = { id = kogi.15 days = 730 }
+    }
+    option = {
+        name = kogi.12.b
+        trigger = {
+            kgi_court = yes
+            event_target:kgi_host = { is_subject_of = ROOT }
+            treasury = 15
+            event_target:kgi_host = { treasury = 15 }
+        }
+        ai_chance = { factor = 1 }
+        add_treasury = -15
+        event_target:kgi_host = { add_treasury = -15 }
+        1020 = { set_province_flag = kgi_council_date }
+        if = {
+            limit = {
+                event_target:kgi_host = { has_country_flag = kgi_last_host }
+            }
+            every_subject_country = {
+                limit = {
+                    kgi_domestic = yes
+                    NOT = { tag = event_target:kgi_host }
+                }
+                add_opinion = { who = ROOT modifier = kgi_favouritism }
+            }
+        }
+        every_subject_country = { clr_country_flag = kgi_last_host }
+        event_target:kgi_host = {
+            set_country_flag = kgi_last_host
+            clr_country_flag = kgi_nominee
+            clr_country_flag = kgi_volunteer_flag
+        }
+        country_event = { id = kogi.15 days = 730 }
+    }
+    option = {
+        name = kogi.12.c
+        ai_chance = { factor = 0 }
+    }
+}
+
+country_event = {
+    id = kogi.15
+    title = kogi.15.t
+    desc = kogi.15.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = kogi.15.a
+        trigger = {
+            kgi_court = yes
+            event_target:kgi_host = { is_subject_of = ROOT }
+            event_target:kgi_worksite = { owned_by = event_target:kgi_host }
+            treasury = 10
+        }
+        ai_chance = { factor = 10 }
+        add_treasury = -10
+        event_target:kgi_host = {
+            add_treasury = 10
+            add_country_modifier = { name = kgi_honoured duration = 1825 }
+        }
+        event_target:kgi_worksite = {
+            add_province_modifier = { name = kgi_store duration = 5475 }
+        }
+        1020 = {
+            change_variable = { which = kgi_projects value = 1 }
+        }
+        1020 = {
+            kgi_change_authority = { AMOUNT = 4 }
+        }
+    }
+    option = {
+        name = kogi.15.b
+        trigger = {
+            kgi_court = yes
+            event_target:kgi_host = { is_subject_of = ROOT }
+            event_target:kgi_worksite = { owned_by = event_target:kgi_host }
+        }
+        ai_chance = { factor = 0 }
+        event_target:kgi_worksite = {
+            add_province_modifier = { name = kgi_store duration = 5475 }
+        }
+        1020 = {
+            change_variable = { which = kgi_projects value = 1 }
+        }
+        event_target:kgi_host = {
+            add_opinion = { who = ROOT modifier = kgi_resent }
+        }
+        1020 = {
+            kgi_change_authority = { AMOUNT = -5 }
+        }
+    }
+    option = {
+        name = kogi.15.c
+        trigger = {
+            NOT = {
+                AND = {
+                    kgi_court = yes
+                    event_target:kgi_host = { is_subject_of = ROOT }
+                    event_target:kgi_worksite = { owned_by = event_target:kgi_host }
+                }
+            }
+        }
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.13
+    title = kogi.13.t
+    desc = kogi.13.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = kogi.13.a
+        trigger = {
+            kgi_court = yes
+            event_target:kgi_host = { is_subject_of = ROOT }
+            treasury = 30
+        }
+        ai_chance = { factor = 2 }
+        add_treasury = -30
+        event_target:kgi_host = {
+            add_opinion = { who = ROOT modifier = kgi_favour }
+        }
+        1020 = { set_province_flag = kgi_council_date }
+        if = {
+            limit = {
+                event_target:kgi_host = { has_country_flag = kgi_last_host }
+            }
+            every_subject_country = {
+                limit = {
+                    kgi_domestic = yes
+                    NOT = { tag = event_target:kgi_host }
+                }
+                add_opinion = { who = ROOT modifier = kgi_favouritism }
+            }
+        }
+        every_subject_country = { clr_country_flag = kgi_last_host }
+        event_target:kgi_host = {
+            set_country_flag = kgi_last_host
+            clr_country_flag = kgi_nominee
+            clr_country_flag = kgi_volunteer_flag
+        }
+        country_event = { id = kogi.16 days = 730 }
+    }
+    option = {
+        name = kogi.13.b
+        trigger = {
+            kgi_court = yes
+            event_target:kgi_host = { is_subject_of = ROOT }
+            treasury = 15
+            event_target:kgi_host = { treasury = 15 }
+        }
+        ai_chance = { factor = 1 }
+        add_treasury = -15
+        event_target:kgi_host = { add_treasury = -15 }
+        1020 = { set_province_flag = kgi_council_date }
+        if = {
+            limit = {
+                event_target:kgi_host = { has_country_flag = kgi_last_host }
+            }
+            every_subject_country = {
+                limit = {
+                    kgi_domestic = yes
+                    NOT = { tag = event_target:kgi_host }
+                }
+                add_opinion = { who = ROOT modifier = kgi_favouritism }
+            }
+        }
+        every_subject_country = { clr_country_flag = kgi_last_host }
+        event_target:kgi_host = {
+            set_country_flag = kgi_last_host
+            clr_country_flag = kgi_nominee
+            clr_country_flag = kgi_volunteer_flag
+        }
+        country_event = { id = kogi.16 days = 730 }
+    }
+    option = {
+        name = kogi.13.c
+        ai_chance = { factor = 0 }
+    }
+}
+
+country_event = {
+    id = kogi.16
+    title = kogi.16.t
+    desc = kogi.16.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = kogi.16.a
+        trigger = {
+            kgi_court = yes
+            event_target:kgi_host = { is_subject_of = ROOT }
+            event_target:kgi_worksite = { owned_by = event_target:kgi_host }
+            treasury = 10
+        }
+        ai_chance = { factor = 10 }
+        add_treasury = -10
+        event_target:kgi_host = {
+            add_treasury = 10
+            add_country_modifier = { name = kgi_honoured duration = 1825 }
+        }
+        event_target:kgi_worksite = {
+            add_province_modifier = { name = kgi_road duration = 5475 }
+        }
+        1020 = {
+            change_variable = { which = kgi_projects value = 1 }
+        }
+        1020 = {
+            kgi_change_authority = { AMOUNT = 4 }
+        }
+    }
+    option = {
+        name = kogi.16.b
+        trigger = {
+            kgi_court = yes
+            event_target:kgi_host = { is_subject_of = ROOT }
+            event_target:kgi_worksite = { owned_by = event_target:kgi_host }
+        }
+        ai_chance = { factor = 0 }
+        event_target:kgi_worksite = {
+            add_province_modifier = { name = kgi_road duration = 5475 }
+        }
+        1020 = {
+            change_variable = { which = kgi_projects value = 1 }
+        }
+        event_target:kgi_host = {
+            add_opinion = { who = ROOT modifier = kgi_resent }
+        }
+        1020 = {
+            kgi_change_authority = { AMOUNT = -5 }
+        }
+    }
+    option = {
+        name = kogi.16.c
+        trigger = {
+            NOT = {
+                AND = {
+                    kgi_court = yes
+                    event_target:kgi_host = { is_subject_of = ROOT }
+                    event_target:kgi_worksite = { owned_by = event_target:kgi_host }
+                }
+            }
+        }
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.20
+    title = kogi.20.t
+    desc = kogi.20.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = kogi.20.a
+        trigger = {
+            kgi_court = yes
+            event_target:kgi_holder = { is_subject_of = ROOT }
+            event_target:kgi_claimant = { is_subject_of = ROOT }
+            event_target:kgi_dispute = { owned_by = event_target:kgi_holder is_capital = no }
+        }
+        ai_chance = { factor = 4 }
+        event_target:kgi_claimant = {
+            country_event = { id = kogi.21 }
+        }
+    }
+    option = {
+        name = kogi.20.b
+        trigger = {
+            kgi_court = yes
+            event_target:kgi_holder = { is_subject_of = ROOT }
+            event_target:kgi_claimant = { is_subject_of = ROOT }
+            event_target:kgi_dispute = { owned_by = event_target:kgi_holder is_capital = no }
+        }
+        ai_chance = { factor = 2 }
+        event_target:kgi_holder = {
+            country_event = { id = kogi.22 }
+        }
+    }
+    option = {
+        name = kogi.20.c
+        trigger = {
+            kgi_court = yes
+            event_target:kgi_holder = { is_subject_of = ROOT }
+            event_target:kgi_claimant = { is_subject_of = ROOT }
+            event_target:kgi_dispute = { owned_by = event_target:kgi_holder is_capital = no }
+            treasury = 20
+        }
+        ai_chance = { factor = 2 }
+        add_treasury = -20
+        event_target:kgi_claimant = { add_treasury = 20 }
+        1020 = { kgi_accept_ruling = yes }
+    }
+    option = {
+        name = kogi.20.d
+        trigger = {
+            NOT = {
+                AND = {
+                    kgi_court = yes
+                    event_target:kgi_holder = { is_subject_of = ROOT }
+                    event_target:kgi_claimant = { is_subject_of = ROOT }
+                    event_target:kgi_dispute = { owned_by = event_target:kgi_holder is_capital = no }
+                }
+            }
+        }
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.21
+    title = kogi.21.t
+    desc = kogi.21.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = kogi.21.a
+        trigger = {
+            event_target:kgi_judge = { kgi_court = yes }
+            event_target:kgi_holder = { is_subject_of = event_target:kgi_judge }
+            event_target:kgi_claimant = { is_subject_of = event_target:kgi_judge }
+            event_target:kgi_dispute = { owned_by = event_target:kgi_holder is_capital = no }
+        }
+        ai_chance = { factor = 5 }
+        1020 = { kgi_accept_ruling = yes }
+    }
+    option = {
+        name = kogi.21.b
+        trigger = {
+            event_target:kgi_judge = { kgi_court = yes }
+            event_target:kgi_holder = { is_subject_of = event_target:kgi_judge }
+            event_target:kgi_claimant = { is_subject_of = event_target:kgi_judge }
+            event_target:kgi_dispute = { owned_by = event_target:kgi_holder is_capital = no }
+        }
+        ai_chance = { factor = 1 }
+        add_country_modifier = { name = kgi_defiance duration = 1825 }
+        1020 = {
+            kgi_change_authority = { AMOUNT = -3 }
+        }
+    }
+    option = {
+        name = kogi.21.c
+        trigger = {
+            NOT = {
+                AND = {
+                    event_target:kgi_judge = { kgi_court = yes }
+                    event_target:kgi_holder = { is_subject_of = event_target:kgi_judge }
+                    event_target:kgi_claimant = { is_subject_of = event_target:kgi_judge }
+                    event_target:kgi_dispute = { owned_by = event_target:kgi_holder is_capital = no }
+                }
+            }
+        }
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.22
+    title = kogi.22.t
+    desc = kogi.22.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = kogi.22.a
+        trigger = {
+            event_target:kgi_judge = { kgi_court = yes }
+            event_target:kgi_holder = { is_subject_of = event_target:kgi_judge }
+            event_target:kgi_claimant = { is_subject_of = event_target:kgi_judge }
+            event_target:kgi_dispute = { owned_by = event_target:kgi_holder is_capital = no }
+        }
+        ai_chance = { factor = 5 }
+        event_target:kgi_judge = {
+            country_event = { id = kogi.23 }
+        }
+        1020 = { kgi_accept_ruling = yes }
+    }
+    option = {
+        name = kogi.22.b
+        trigger = {
+            event_target:kgi_judge = { kgi_court = yes }
+            event_target:kgi_holder = { is_subject_of = event_target:kgi_judge }
+            event_target:kgi_claimant = { is_subject_of = event_target:kgi_judge }
+            event_target:kgi_dispute = { owned_by = event_target:kgi_holder is_capital = no }
+        }
+        ai_chance = { factor = 1 }
+        add_country_modifier = { name = kgi_defiance duration = 1825 }
+        1020 = {
+            kgi_change_authority = { AMOUNT = -3 }
+        }
+    }
+    option = {
+        name = kogi.22.c
+        trigger = {
+            NOT = {
+                AND = {
+                    event_target:kgi_judge = { kgi_court = yes }
+                    event_target:kgi_holder = { is_subject_of = event_target:kgi_judge }
+                    event_target:kgi_claimant = { is_subject_of = event_target:kgi_judge }
+                    event_target:kgi_dispute = { owned_by = event_target:kgi_holder is_capital = no }
+                }
+            }
+        }
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.23
+    title = kogi.23.t
+    desc = kogi.23.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    hidden = yes
+    immediate = {
+        if = {
+            limit = {
+                kgi_court = yes
+                event_target:kgi_holder = { is_subject_of = ROOT }
+                event_target:kgi_claimant = { is_subject_of = ROOT }
+                event_target:kgi_dispute = { owned_by = event_target:kgi_holder is_capital = no }
+            }
+            event_target:kgi_dispute = {
+                if = {
+                    limit = { has_province_flag = kgi_title_@ROOT }
+                    1020 = {
+                        kgi_change_authority = { AMOUNT = -5 }
+                    }
+                }
+                cede_province = event_target:kgi_claimant
+            }
+        }
+    }
+    option = {
+        name = kogi.23.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.49
+    title = kogi.49.t
+    desc = kogi.49.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    hidden = yes
+    trigger = { kgi_court = yes is_at_war = yes }
+    immediate = { kgi_scan_fronts = yes }
+    option = {
+        name = kogi.49.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.50
+    title = kogi.50.t
+    desc = kogi.50.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    hidden = yes
+    trigger = {
+        NOT = { has_country_flag = kgi_front }
+    }
+    immediate = {
+        kgi_clear_front = yes
+        set_country_flag = kgi_front
+        save_event_target_as = kgi_foe
+        every_province = {
+            limit = { has_province_flag = kgi_docket_of_@ROOT }
+            clr_province_flag = kgi_docket_of_@ROOT
+        }
+        capital_scope = {
+            set_province_flag = kgi_docket_of_@ROOT
+            save_event_target_as = kgi_docket
+            clr_province_flag = kgi_docket_defend
+            clr_province_flag = kgi_docket_aux
+            clr_province_flag = kgi_docket_pledged
+            clr_province_flag = kgi_docket_land
+            clr_province_flag = kgi_docket_levy
+            clr_province_flag = kgi_docket_paid
+            clr_province_flag = kgi_docket_settled
+            clr_province_flag = kgi_kyoto_scored
+        }
+        if = {
+            limit = {
+                is_in_war = { attacker_leader = event_target:kgi_lord defender_leader = ROOT }
+            }
+            set_country_flag = kgi_attack
+        }
+        else_if = {
+            limit = {
+                is_in_war = { attacker_leader = ROOT defender_leader = event_target:kgi_lord }
+            }
+            set_country_flag = kgi_defend
+        }
+        else = { set_country_flag = kgi_aux }
+        if = {
+            limit = { has_country_flag = kgi_defend }
+            capital_scope = { set_province_flag = kgi_docket_defend }
+        }
+        if = {
+            limit = { has_country_flag = kgi_aux }
+            capital_scope = { set_province_flag = kgi_docket_aux }
+        }
+        event_target:kgi_lord = {
+            every_subject_country = {
+                country_event = { id = kogi.73 }
+            }
+        }
+        every_country = {
+            clr_country_flag = kgi_enemy_@ROOT
+            clr_country_flag = kgi_friend_@ROOT
+            if = {
+                limit = {
+                    OR = {
+                        is_in_war = { attacker_leader = ROOT attackers = THIS }
+                        is_in_war = { defender_leader = ROOT defenders = THIS }
+                    }
+                }
+                set_country_flag = kgi_enemy_@ROOT
+            }
+            if = {
+                limit = {
+                    OR = {
+                        is_in_war = { attacker_leader = ROOT defender_leader = THIS }
+                        is_in_war = { defender_leader = ROOT attacker_leader = THIS }
+                    }
+                }
+                set_country_flag = kgi_friend_@ROOT
+            }
+        }
+        japan_region = {
+            clr_province_flag = kgi_home_@ROOT
+            if = {
+                limit = {
+                    owner = {
+                        OR = {
+                            tag = event_target:kgi_lord
+                            AND = { kgi_domestic = yes is_subject_of = event_target:kgi_lord }
+                        }
+                    }
+                }
+                set_province_flag = kgi_home_@ROOT
+            }
+        }
+        if = {
+            limit = { has_country_flag = kgi_attack }
+            if = {
+                limit = {
+                    OR = {
+                        is_in_war = {
+                            attacker_leader = event_target:kgi_lord
+                            defender_leader = ROOT
+                            casus_belli = cb_conquest
+                        }
+                        is_in_war = {
+                            attacker_leader = event_target:kgi_lord
+                            defender_leader = ROOT
+                            casus_belli = cb_reconquest
+                        }
+                        is_in_war = {
+                            attacker_leader = event_target:kgi_lord
+                            defender_leader = ROOT
+                            casus_belli = cb_imperial
+                        }
+                    }
+                }
+                if = {
+                    limit = {
+                        any_owned_province = { is_core = event_target:kgi_lord }
+                    }
+                    random_owned_province = {
+                        limit = { is_core = event_target:kgi_lord }
+                        save_event_target_as = kgi_objective
+                    }
+                }
+                else_if = {
+                    limit = {
+                        any_owned_province = { has_port = yes }
+                    }
+                    random_owned_province = {
+                        limit = { has_port = yes }
+                        save_event_target_as = kgi_objective
+                    }
+                }
+            }
+            event_target:kgi_lord = {
+                country_event = { id = kogi.51 }
+            }
+        }
+        else_if = {
+            limit = { has_country_flag = kgi_aux }
+            event_target:kgi_lord = {
+                country_event = { id = kogi.53 }
+            }
+        }
+        event_target:kgi_lord = {
+            country_event = { id = kogi.54 days = 7 }
+        }
+    }
+    option = {
+        name = kogi.50.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.51
+    title = kogi.51.t
+    desc = kogi.51.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = kogi.51.a
+        trigger = {
+            kgi_court = yes
+            war_with = event_target:kgi_foe
+            event_target:kgi_foe = { has_country_flag = kgi_front }
+            exists = event_target:kgi_objective
+        }
+        ai_chance = { factor = 2 }
+        event_target:kgi_foe = { set_country_flag = kgi_goal_land }
+        event_target:kgi_docket = { set_province_flag = kgi_docket_land }
+        country_event = { id = kogi.52 }
+    }
+    option = {
+        name = kogi.51.b
+        trigger = {
+            kgi_court = yes
+            war_with = event_target:kgi_foe
+            event_target:kgi_foe = { has_country_flag = kgi_front }
+        }
+        ai_chance = { factor = 2 }
+        event_target:kgi_foe = { set_country_flag = kgi_cash_goal }
+        country_event = { id = kogi.52 }
+    }
+    option = {
+        name = kogi.51.c
+        trigger = {
+            NOT = {
+                AND = {
+                    kgi_court = yes
+                    war_with = event_target:kgi_foe
+                    event_target:kgi_foe = { has_country_flag = kgi_front }
+                }
+            }
+        }
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.52
+    title = kogi.52.t
+    desc = kogi.52.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = kogi.52.a
+        ai_chance = { factor = 3 }
+    }
+    option = {
+        name = kogi.52.b
+        trigger = {
+            kgi_court = yes
+            war_with = event_target:kgi_foe
+            event_target:kgi_foe = { has_country_flag = kgi_front }
+            any_subject_country = { kgi_domestic = yes }
+        }
+        ai_chance = { factor = 2 }
+        random_subject_country = {
+            limit = { kgi_domestic = yes }
+            save_event_target_as = kgi_muster
+        }
+        event_target:kgi_foe = { set_country_flag = kgi_levy }
+        event_target:kgi_muster = {
+            country_event = { id = kogi.59 }
+        }
+    }
+}
+
+country_event = {
+    id = kogi.59
+    title = kogi.59.t
+    desc = kogi.59.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = kogi.59.a
+        trigger = {
+            event_target:kgi_lord = { war_with = event_target:kgi_foe }
+            manpower = 1
+        }
+        ai_chance = { factor = 5 }
+        add_manpower = -1
+        event_target:kgi_lord = { add_manpower = 1 }
+        event_target:kgi_foe = {
+            country_event = { id = kogi.60 }
+        }
+    }
+    option = {
+        name = kogi.59.b
+        trigger = {
+            event_target:kgi_lord = { war_with = event_target:kgi_foe }
+            treasury = 15
+            1020 = {
+                check_variable = { which = kgi_reforms value = 2 }
+            }
+        }
+        ai_chance = { factor = 2 }
+        add_treasury = -15
+        event_target:kgi_lord = { add_treasury = 15 }
+        event_target:kgi_foe = {
+            country_event = { id = kogi.60 }
+        }
+    }
+    option = {
+        name = kogi.59.c
+        ai_chance = { factor = 1 }
+        event_target:kgi_foe = { clr_country_flag = kgi_levy }
+    }
+}
+
+country_event = {
+    id = kogi.53
+    title = kogi.53.t
+    desc = kogi.53.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = kogi.53.a
+        trigger = {
+            kgi_court = yes
+            war_with = event_target:kgi_foe
+            event_target:kgi_foe = { has_country_flag = kgi_front }
+        }
+        ai_chance = { factor = 2 }
+        event_target:kgi_foe = { set_country_flag = kgi_aux_pledged }
+        event_target:kgi_docket = { set_province_flag = kgi_docket_pledged }
+    }
+    option = {
+        name = kogi.53.b
+        ai_chance = { factor = 2 }
+    }
+}
+
+country_event = {
+    id = kogi.54
+    title = kogi.54.t
+    desc = kogi.54.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    hidden = yes
+    immediate = {
+        if = {
+            limit = {
+                event_target:kgi_docket = { has_province_flag = kgi_docket_settled }
+            }
+        }
+        else_if = {
+            limit = {
+                NOT = { has_global_flag = kgi_edict }
+            }
+            event_target:kgi_foe = { kgi_clear_front = yes }
+        }
+        else_if = {
+            limit = { exists = event_target:kgi_foe war_with = event_target:kgi_foe }
+            event_target:kgi_foe = {
+                country_event = { id = kogi.76 }
+            }
+            country_event = { id = kogi.54 days = 7 }
+        }
+        else_if = {
+            limit = { exists = event_target:kgi_foe }
+            event_target:kgi_docket = { set_province_flag = kgi_docket_settled }
+            event_target:kgi_foe = {
+                country_event = { id = kogi.55 }
+            }
+        }
+        else = {
+            event_target:kgi_docket = { set_province_flag = kgi_docket_settled }
+            if = {
+                limit = {
+                    OR = {
+                        NOT = { kgi_court = yes }
+                        event_target:kgi_docket = { has_province_flag = kgi_kyoto_scored }
+                    }
+                }
+            }
+            else_if = {
+                limit = {
+                    event_target:kgi_docket = { has_province_flag = kgi_docket_defend }
+                }
+                country_event = { id = kogi.61 }
+            }
+            else_if = {
+                limit = {
+                    event_target:kgi_docket = { has_province_flag = kgi_docket_aux }
+                }
+                if = {
+                    limit = {
+                        event_target:kgi_docket = { has_province_flag = kgi_docket_pledged }
+                    }
+                    country_event = { id = kogi.68 }
+                }
+            }
+            else_if = {
+                limit = {
+                    event_target:kgi_docket = { has_province_flag = kgi_docket_land }
+                    exists = event_target:kgi_objective
+                    event_target:kgi_objective = {
+                        owner = {
+                            OR = {
+                                tag = ROOT
+                                AND = { kgi_domestic = yes is_subject_of = ROOT }
+                            }
+                        }
+                    }
+                }
+                country_event = { id = kogi.62 }
+            }
+            else_if = {
+                limit = {
+                    event_target:kgi_docket = { has_province_flag = kgi_docket_paid }
+                }
+                country_event = { id = kogi.62 }
+            }
+            else = {
+                country_event = { id = kogi.63 }
+            }
+            if = {
+                limit = {
+                    event_target:kgi_docket = { has_province_flag = kgi_docket_levy }
+                }
+                country_event = { id = kogi.58 }
+            }
+        }
+    }
+    option = {
+        name = kogi.54.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.55
+    title = kogi.55.t
+    desc = kogi.55.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    hidden = yes
+    trigger = { has_country_flag = kgi_front has_global_flag = kgi_edict }
+    immediate = {
+        if = {
+            limit = { has_country_flag = kgi_kyoto_scored }
+        }
+        else = {
+            if = {
+                limit = {
+                    has_country_flag = kgi_aux_pledged
+                    any_war_enemy_country = { has_country_flag = kgi_friend_@ROOT }
+                }
+                set_country_flag = kgi_left
+            }
+            if = {
+                limit = {
+                    1020 = {
+                        has_province_flag = kgi_home_@ROOT
+                        owner = { has_country_flag = kgi_enemy_@ROOT }
+                    }
+                }
+                event_target:kgi_lord = {
+                    country_event = { id = kogi.66 }
+                }
+            }
+            else_if = {
+                limit = {
+                    japan_region = {
+                        has_province_flag = kgi_home_@ROOT
+                        owner = { has_country_flag = kgi_enemy_@ROOT }
+                    }
+                }
+                event_target:kgi_lord = {
+                    country_event = { id = kogi.65 }
+                }
+            }
+            else_if = {
+                limit = { has_country_flag = kgi_defend has_country_flag = kgi_outcome_loss }
+                event_target:kgi_lord = {
+                    country_event = { id = kogi.64 }
+                }
+            }
+            else_if = {
+                limit = { has_country_flag = kgi_defend }
+                event_target:kgi_lord = {
+                    country_event = { id = kogi.61 }
+                }
+            }
+            else_if = {
+                limit = { has_country_flag = kgi_attack has_country_flag = kgi_outcome_loss }
+                event_target:kgi_lord = {
+                    country_event = { id = kogi.67 }
+                }
+            }
+            else_if = {
+                limit = {
+                    has_country_flag = kgi_attack
+                    OR = {
+                        has_country_flag = kgi_paid
+                        AND = {
+                            has_country_flag = kgi_goal_land
+                            exists = event_target:kgi_objective
+                            event_target:kgi_objective = {
+                                owner = {
+                                    OR = {
+                                        tag = event_target:kgi_lord
+                                        AND = {
+                                            kgi_domestic = yes
+                                            is_subject_of = event_target:kgi_lord
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                event_target:kgi_lord = {
+                    country_event = { id = kogi.62 }
+                }
+            }
+            else_if = {
+                limit = { has_country_flag = kgi_attack }
+                event_target:kgi_lord = {
+                    country_event = { id = kogi.63 }
+                }
+            }
+            else_if = {
+                limit = {
+                    has_country_flag = kgi_aux_pledged
+                    NOT = { has_country_flag = kgi_left }
+                    has_country_flag = kgi_outcome_win
+                }
+                event_target:kgi_lord = {
+                    country_event = { id = kogi.68 }
+                }
+            }
+            else_if = {
+                limit = {
+                    has_country_flag = kgi_aux_pledged
+                    OR = { has_country_flag = kgi_outcome_loss has_country_flag = kgi_left }
+                }
+                event_target:kgi_lord = {
+                    country_event = { id = kogi.69 }
+                }
+            }
+        }
+        if = {
+            limit = { has_country_flag = kgi_levy }
+            event_target:kgi_lord = {
+                country_event = { id = kogi.58 }
+            }
+        }
+        kgi_clear_front = yes
+    }
+    option = {
+        name = kogi.55.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.74
+    title = kogi.74.t
+    desc = kogi.74.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    hidden = yes
+    immediate = {
+        if = {
+            limit = {
+                event_target:kgi_docket = { has_province_flag = kgi_contributor_@ROOT }
+            }
+            set_country_flag = kgi_reward_lookup
+        }
+    }
+    option = {
+        name = kogi.74.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.58
+    title = kogi.58.t
+    desc = kogi.58.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    immediate = {
+        every_subject_country = {
+            clr_country_flag = kgi_reward_lookup
+            country_event = { id = kogi.74 }
+        }
+        random_subject_country = {
+            limit = { has_country_flag = kgi_reward_lookup }
+            save_event_target_as = kgi_creditor
+            clr_country_flag = kgi_reward_lookup
+        }
+    }
+    option = {
+        name = kogi.58.a
+        trigger = {
+            treasury = 20
+            exists = event_target:kgi_creditor
+            event_target:kgi_creditor = { is_subject_of = ROOT }
+        }
+        ai_chance = { factor = 10 }
+        event_target:kgi_creditor = {
+            add_treasury = 20
+            add_opinion = { who = ROOT modifier = kgi_favour }
+        }
+        add_treasury = -20
+    }
+    option = {
+        name = kogi.58.b
+        trigger = {
+            exists = event_target:kgi_creditor
+            event_target:kgi_creditor = { is_subject_of = ROOT }
+        }
+        ai_chance = { factor = 0 }
+        event_target:kgi_creditor = {
+            add_opinion = { who = ROOT modifier = kgi_resent }
+        }
+        1020 = {
+            kgi_change_authority = { AMOUNT = -5 }
+        }
+    }
+    option = {
+        name = kogi.58.c
+        trigger = {
+            OR = {
+                NOT = { exists = event_target:kgi_creditor }
+                event_target:kgi_creditor = {
+                    NOT = { is_subject_of = ROOT }
+                }
+            }
+        }
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.71
+    title = kogi.71.t
+    desc = kogi.71.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    hidden = yes
+    immediate = {
+        event_target:kgi_docket = {
+            set_province_flag = kgi_docket_levy
+            set_province_flag = kgi_contributor_@ROOT
+        }
+    }
+    option = {
+        name = kogi.71.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.73
+    title = kogi.73.t
+    desc = kogi.73.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    hidden = yes
+    immediate = {
+        event_target:kgi_docket = { clr_province_flag = kgi_contributor_@ROOT }
+    }
+    option = {
+        name = kogi.73.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.75
+    title = kogi.75.t
+    desc = kogi.75.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    hidden = yes
+    immediate = {
+        every_province = {
+            limit = { has_province_flag = kgi_docket_of_@ROOT }
+            set_province_flag = kgi_docket_paid
+        }
+    }
+    option = {
+        name = kogi.75.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.76
+    title = kogi.76.t
+    desc = kogi.76.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    hidden = yes
+    immediate = {
+        event_target:kgi_lord = {
+            every_war_enemy_country = {
+                limit = {
+                    OR = {
+                        is_in_war = { attacker_leader = ROOT attackers = THIS }
+                        is_in_war = { defender_leader = ROOT defenders = THIS }
+                    }
+                }
+                set_country_flag = kgi_enemy_@ROOT
+            }
+        }
+    }
+    option = {
+        name = kogi.76.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.61
+    title = kogi.61.t
+    desc = kogi.61.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    immediate = {
+        1020 = {
+            kgi_change_authority = { AMOUNT = 5 }
+        }
+    }
+    option = {
+        name = kogi.61.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.62
+    title = kogi.62.t
+    desc = kogi.62.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    immediate = {
+        if = {
+            limit = {
+                event_target:kgi_foe = { has_country_modifier = kgi_repeat }
+            }
+            1020 = {
+                kgi_change_authority = { AMOUNT = 1 }
+            }
+        }
+        else = {
+            1020 = {
+                kgi_change_authority = { AMOUNT = 5 }
+            }
+        }
+        event_target:kgi_foe = {
+            add_country_modifier = { name = kgi_repeat duration = 3650 hidden = yes }
+        }
+    }
+    option = {
+        name = kogi.62.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.63
+    title = kogi.63.t
+    desc = kogi.63.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    immediate = {
+        1020 = {
+            kgi_change_authority = { AMOUNT = -3 }
+        }
+    }
+    option = {
+        name = kogi.63.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.64
+    title = kogi.64.t
+    desc = kogi.64.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    immediate = {
+        1020 = {
+            kgi_change_authority = { AMOUNT = -2 }
+        }
+    }
+    option = {
+        name = kogi.64.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.65
+    title = kogi.65.t
+    desc = kogi.65.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    immediate = {
+        1020 = {
+            kgi_change_authority = { AMOUNT = -8 }
+        }
+    }
+    option = {
+        name = kogi.65.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.66
+    title = kogi.66.t
+    desc = kogi.66.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    immediate = {
+        1020 = {
+            kgi_change_authority = { AMOUNT = -12 }
+        }
+    }
+    option = {
+        name = kogi.66.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.67
+    title = kogi.67.t
+    desc = kogi.67.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    immediate = {
+        1020 = {
+            kgi_change_authority = { AMOUNT = -6 }
+        }
+    }
+    option = {
+        name = kogi.67.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.68
+    title = kogi.68.t
+    desc = kogi.68.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    immediate = {
+        1020 = {
+            kgi_change_authority = { AMOUNT = 2 }
+        }
+    }
+    option = {
+        name = kogi.68.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.69
+    title = kogi.69.t
+    desc = kogi.69.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    immediate = {
+        1020 = {
+            kgi_change_authority = { AMOUNT = -1 }
+        }
+    }
+    option = {
+        name = kogi.69.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.60
+    title = kogi.60.t
+    desc = kogi.60.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    hidden = yes
+    immediate = {
+        event_target:kgi_muster = {
+            country_event = { id = kogi.71 }
+        }
+    }
+    option = {
+        name = kogi.60.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.31
+    title = kogi.31.t
+    desc = kogi.31.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    hidden = yes
+    trigger = { kgi_court = yes }
+    immediate = {
+        kgi_count_support = yes
+        if = {
+            limit = {
+                1020 = {
+                    check_variable = { which = kgi_reforms value = 2 }
+                }
+            }
+            add_country_modifier = { name = kgi_service duration = -1 }
+        }
+        if = {
+            limit = {
+                1020 = {
+                    check_variable = { which = kgi_reforms value = 4 }
+                }
+            }
+            add_country_modifier = { name = kgi_compact duration = -1 }
+        }
+    }
+    option = {
+        name = kogi.31.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.24
+    title = kogi.24.t
+    desc = kogi.24.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    hidden = yes
+    trigger = {
+        kgi_domestic = yes
+        overlord = { kgi_court = yes }
+        NOT = { has_country_modifier = kgi_petition_timer }
+    }
+    immediate = {
+        save_event_target_as = kgi_claimant
+        overlord = { save_event_target_as = kgi_judge }
+        random_neighbor_country = {
+            limit = {
+                kgi_domestic = yes
+                is_subject_of = event_target:kgi_judge
+                any_owned_province = {
+                    region = japan_region
+                    is_capital = no
+                    OR = { is_core = ROOT is_claim = ROOT }
+                    any_neighbor_province = { owned_by = ROOT }
+                    NOT = { has_province_modifier = kgi_settlement }
+                }
+            }
+            save_event_target_as = kgi_holder
+            random_owned_province = {
+                limit = {
+                    region = japan_region
+                    is_capital = no
+                    OR = { is_core = ROOT is_claim = ROOT }
+                    any_neighbor_province = { owned_by = ROOT }
+                    NOT = { has_province_modifier = kgi_settlement }
+                }
+                save_event_target_as = kgi_dispute
+                add_province_modifier = { name = kgi_settlement duration = 3650 }
+            }
+            ROOT = {
+                add_country_modifier = { name = kgi_petition_timer duration = 730 }
+            }
+            event_target:kgi_judge = {
+                country_event = { id = kogi.20 }
+            }
+        }
+    }
+    option = {
+        name = kogi.24.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.25
+    title = kogi.25.t
+    desc = kogi.25.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    hidden = yes
+    immediate = {
+        save_event_target_as = kgi_attacker
+        every_war_enemy_country = {
+            limit = {
+                kgi_domestic = yes
+                is_subject_of = event_target:kgi_judge
+                is_in_war = { attacker_leader = ROOT defender_leader = THIS }
+            }
+            save_event_target_as = kgi_defender
+            ROOT = {
+                country_event = { id = kogi.26 }
+            }
+        }
+    }
+    option = {
+        name = kogi.25.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.26
+    title = kogi.26.t
+    desc = kogi.26.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = kogi.26.a
+        trigger = {
+            event_target:kgi_judge = { kgi_court = yes }
+            event_target:kgi_attacker = {
+                is_subject_of = event_target:kgi_judge
+                is_in_war = {
+                    attacker_leader = event_target:kgi_attacker
+                    defender_leader = event_target:kgi_defender
+                }
+                NOT = {
+                    any_war_enemy_country = {
+                        NOT = { is_subject_of = event_target:kgi_judge }
+                    }
+                }
+            }
+            event_target:kgi_defender = {
+                is_subject_of = event_target:kgi_judge
+                NOT = {
+                    any_war_enemy_country = {
+                        NOT = { is_subject_of = event_target:kgi_judge }
+                    }
+                }
+            }
+        }
+        ai_chance = { factor = 6 }
+        event_target:kgi_defender = {
+            country_event = { id = kogi.27 }
+        }
+    }
+    option = {
+        name = kogi.26.b
+        trigger = {
+            event_target:kgi_judge = { kgi_court = yes }
+            event_target:kgi_attacker = {
+                is_subject_of = event_target:kgi_judge
+                is_in_war = {
+                    attacker_leader = event_target:kgi_attacker
+                    defender_leader = event_target:kgi_defender
+                }
+                NOT = {
+                    any_war_enemy_country = {
+                        NOT = { is_subject_of = event_target:kgi_judge }
+                    }
+                }
+            }
+            event_target:kgi_defender = {
+                is_subject_of = event_target:kgi_judge
+                NOT = {
+                    any_war_enemy_country = {
+                        NOT = { is_subject_of = event_target:kgi_judge }
+                    }
+                }
+            }
+        }
+        ai_chance = { factor = 1 }
+        add_country_modifier = { name = kgi_defiance duration = 1825 }
+        1020 = {
+            kgi_change_authority = { AMOUNT = -3 }
+        }
+    }
+    option = {
+        name = kogi.26.c
+        trigger = {
+            NOT = {
+                AND = {
+                    event_target:kgi_judge = { kgi_court = yes }
+                    event_target:kgi_attacker = {
+                        is_subject_of = event_target:kgi_judge
+                        is_in_war = {
+                            attacker_leader = event_target:kgi_attacker
+                            defender_leader = event_target:kgi_defender
+                        }
+                        NOT = {
+                            any_war_enemy_country = {
+                                NOT = { is_subject_of = event_target:kgi_judge }
+                            }
+                        }
+                    }
+                    event_target:kgi_defender = {
+                        is_subject_of = event_target:kgi_judge
+                        NOT = {
+                            any_war_enemy_country = {
+                                NOT = { is_subject_of = event_target:kgi_judge }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.27
+    title = kogi.27.t
+    desc = kogi.27.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = kogi.27.a
+        trigger = {
+            event_target:kgi_judge = { kgi_court = yes }
+            event_target:kgi_attacker = {
+                is_subject_of = event_target:kgi_judge
+                is_in_war = {
+                    attacker_leader = event_target:kgi_attacker
+                    defender_leader = event_target:kgi_defender
+                }
+                NOT = {
+                    any_war_enemy_country = {
+                        NOT = { is_subject_of = event_target:kgi_judge }
+                    }
+                }
+            }
+            event_target:kgi_defender = {
+                is_subject_of = event_target:kgi_judge
+                NOT = {
+                    any_war_enemy_country = {
+                        NOT = { is_subject_of = event_target:kgi_judge }
+                    }
+                }
+            }
+        }
+        ai_chance = { factor = 6 }
+        white_peace = event_target:kgi_attacker
+    }
+    option = {
+        name = kogi.27.b
+        trigger = {
+            event_target:kgi_judge = { kgi_court = yes }
+            event_target:kgi_attacker = {
+                is_subject_of = event_target:kgi_judge
+                is_in_war = {
+                    attacker_leader = event_target:kgi_attacker
+                    defender_leader = event_target:kgi_defender
+                }
+                NOT = {
+                    any_war_enemy_country = {
+                        NOT = { is_subject_of = event_target:kgi_judge }
+                    }
+                }
+            }
+            event_target:kgi_defender = {
+                is_subject_of = event_target:kgi_judge
+                NOT = {
+                    any_war_enemy_country = {
+                        NOT = { is_subject_of = event_target:kgi_judge }
+                    }
+                }
+            }
+        }
+        ai_chance = { factor = 1 }
+        add_country_modifier = { name = kgi_defiance duration = 1825 }
+        1020 = {
+            kgi_change_authority = { AMOUNT = -3 }
+        }
+    }
+    option = {
+        name = kogi.27.c
+        trigger = {
+            NOT = {
+                AND = {
+                    event_target:kgi_judge = { kgi_court = yes }
+                    event_target:kgi_attacker = {
+                        is_subject_of = event_target:kgi_judge
+                        is_in_war = {
+                            attacker_leader = event_target:kgi_attacker
+                            defender_leader = event_target:kgi_defender
+                        }
+                        NOT = {
+                            any_war_enemy_country = {
+                                NOT = { is_subject_of = event_target:kgi_judge }
+                            }
+                        }
+                    }
+                    event_target:kgi_defender = {
+                        is_subject_of = event_target:kgi_judge
+                        NOT = {
+                            any_war_enemy_country = {
+                                NOT = { is_subject_of = event_target:kgi_judge }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.78
+    title = kogi.78.t
+    desc = kogi.78.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    hidden = yes
+    trigger = {
+        NOT = { has_country_flag = kgi_kyoto_scored }
+        1020 = {
+            has_province_flag = kgi_home_@ROOT
+            NOT = { has_province_flag = kgi_kyoto_transfer_booked }
+            owner = { has_country_flag = kgi_enemy_@ROOT }
+        }
+    }
+    immediate = {
+        1020 = {
+            set_province_flag = kgi_kyoto_transfer_booked
+            kgi_change_authority = { AMOUNT = -12 }
+        }
+        set_country_flag = kgi_kyoto_scored
+        every_province = {
+            limit = { has_province_flag = kgi_docket_of_@ROOT }
+            set_province_flag = kgi_kyoto_scored
+        }
+        if = {
+            limit = { exists = event_target:kgi_previous_lord }
+            event_target:kgi_previous_lord = {
+                country_event = { id = kogi.79 }
+            }
+        }
+    }
+    option = {
+        name = kogi.78.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+country_event = {
+    id = kogi.79
+    title = kogi.79.t
+    desc = kogi.79.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    option = {
+        name = kogi.79.a
+        ai_chance = { factor = 1 }
+    }
+}

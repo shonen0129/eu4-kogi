@@ -1,0 +1,338 @@
+country_decisions = {
+    kgi_issue_edict = {
+        major = yes
+        potential = { kgi_preparing_edict = yes }
+        allow = { kgi_proclamation_ready = yes }
+        effect = {
+            custom_tooltip = kgi_peace_notice
+            hidden_effect = {
+                kgi_count_support = yes
+                if = {
+                    limit = { kgi_proclamation_ready = yes }
+                    kgi_enact = yes
+                }
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+    kgi_accounts = {
+        major = no
+        potential = {
+            OR = {
+                kgi_court = yes
+                AND = {
+                    kgi_domestic = yes
+                    overlord = { kgi_court = yes }
+                }
+            }
+        }
+        allow = { always = yes }
+        effect = {
+            country_event = { id = kogi.4 }
+        }
+        ai_will_do = { factor = 0 }
+    }
+    kgi_volunteer = {
+        major = no
+        potential = {
+            kgi_domestic = yes
+            overlord = { kgi_court = yes }
+        }
+        allow = {
+            NOT = { has_country_flag = kgi_volunteer_flag }
+        }
+        effect = { set_country_flag = kgi_volunteer_flag }
+        ai_will_do = { factor = 1 }
+    }
+    kgi_convene = {
+        major = yes
+        potential = { kgi_court = yes }
+        allow = {
+            treasury = 15
+            any_subject_country = { kgi_domestic = yes }
+            1020 = {
+                OR = {
+                    NOT = { has_province_flag = kgi_council_date }
+                    had_province_flag = { flag = kgi_council_date days = 1825 }
+                }
+            }
+        }
+        effect = {
+            country_event = { id = kogi.10 }
+        }
+        ai_will_do = { factor = 1 }
+    }
+    kgi_open_stores = {
+        major = no
+        potential = {
+            OR = {
+                kgi_court = yes
+                AND = {
+                    kgi_domestic = yes
+                    overlord = { kgi_court = yes }
+                }
+            }
+            any_owned_province = { has_province_modifier = kgi_store }
+        }
+        allow = {
+            any_owned_province = { has_province_modifier = kgi_store devastation = 5 }
+        }
+        effect = {
+            random_owned_province = {
+                limit = { has_province_modifier = kgi_store devastation = 5 }
+                remove_province_modifier = kgi_store
+                add_devastation = -10
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+    kgi_reform_1 = {
+        major = yes
+        potential = {
+            kgi_court = yes
+            1020 = {
+                check_variable = { which = kgi_reforms value = 0 }
+                NOT = {
+                    check_variable = { which = kgi_reforms value = 1 }
+                }
+            }
+        }
+        allow = {
+            1020 = {
+                check_variable = { which = kgi_projects value = 1 }
+                check_variable = { which = kgi_authority value = 55 }
+            }
+            OR = {
+                check_variable = { which = kgi_balance value = 1 }
+                1020 = {
+                    check_variable = { which = kgi_authority value = 80 }
+                }
+            }
+        }
+        effect = {
+            hidden_effect = { kgi_count_support = yes }
+            if = {
+                limit = {
+                    1020 = {
+                        check_variable = { which = kgi_projects value = 1 }
+                        check_variable = { which = kgi_authority value = 55 }
+                    }
+                    OR = {
+                        check_variable = { which = kgi_balance value = 1 }
+                        1020 = {
+                            check_variable = { which = kgi_authority value = 80 }
+                        }
+                    }
+                }
+                if = {
+                    limit = {
+                        NOT = {
+                            check_variable = { which = kgi_balance value = 1 }
+                        }
+                    }
+                    every_subject_country = {
+                        limit = {
+                            kgi_domestic = yes
+                            NOT = { kgi_votes_for_reform = yes }
+                        }
+                        add_liberty_desire = 10
+                    }
+                }
+                1020 = {
+                    change_variable = { which = kgi_reforms value = 1 }
+                    kgi_change_authority = { AMOUNT = -10 }
+                }
+                every_subject_country = {
+                    limit = { kgi_domestic = yes }
+                    every_owned_province = {
+                        limit = { region = japan_region }
+                        set_province_flag = kgi_title_@ROOT
+                    }
+                }
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+    kgi_reform_2 = {
+        major = yes
+        potential = {
+            kgi_court = yes
+            1020 = {
+                check_variable = { which = kgi_reforms value = 1 }
+                NOT = {
+                    check_variable = { which = kgi_reforms value = 2 }
+                }
+            }
+        }
+        allow = {
+            1020 = {
+                check_variable = { which = kgi_projects value = 2 }
+                check_variable = { which = kgi_authority value = 60 }
+            }
+            OR = {
+                check_variable = { which = kgi_balance value = 1 }
+                1020 = {
+                    check_variable = { which = kgi_authority value = 80 }
+                }
+            }
+        }
+        effect = {
+            hidden_effect = { kgi_count_support = yes }
+            if = {
+                limit = {
+                    1020 = {
+                        check_variable = { which = kgi_projects value = 2 }
+                        check_variable = { which = kgi_authority value = 60 }
+                    }
+                    OR = {
+                        check_variable = { which = kgi_balance value = 1 }
+                        1020 = {
+                            check_variable = { which = kgi_authority value = 80 }
+                        }
+                    }
+                }
+                if = {
+                    limit = {
+                        NOT = {
+                            check_variable = { which = kgi_balance value = 1 }
+                        }
+                    }
+                    every_subject_country = {
+                        limit = {
+                            kgi_domestic = yes
+                            NOT = { kgi_votes_for_reform = yes }
+                        }
+                        add_liberty_desire = 10
+                    }
+                }
+                1020 = {
+                    change_variable = { which = kgi_reforms value = 1 }
+                    kgi_change_authority = { AMOUNT = -10 }
+                }
+                add_country_modifier = { name = kgi_service duration = -1 }
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+    kgi_reform_3 = {
+        major = yes
+        potential = {
+            kgi_court = yes
+            1020 = {
+                check_variable = { which = kgi_reforms value = 2 }
+                NOT = {
+                    check_variable = { which = kgi_reforms value = 3 }
+                }
+            }
+        }
+        allow = {
+            1020 = {
+                check_variable = { which = kgi_projects value = 3 }
+                check_variable = { which = kgi_authority value = 65 }
+            }
+            OR = {
+                check_variable = { which = kgi_balance value = 1 }
+                1020 = {
+                    check_variable = { which = kgi_authority value = 80 }
+                }
+            }
+        }
+        effect = {
+            hidden_effect = { kgi_count_support = yes }
+            if = {
+                limit = {
+                    1020 = {
+                        check_variable = { which = kgi_projects value = 3 }
+                        check_variable = { which = kgi_authority value = 65 }
+                    }
+                    OR = {
+                        check_variable = { which = kgi_balance value = 1 }
+                        1020 = {
+                            check_variable = { which = kgi_authority value = 80 }
+                        }
+                    }
+                }
+                if = {
+                    limit = {
+                        NOT = {
+                            check_variable = { which = kgi_balance value = 1 }
+                        }
+                    }
+                    every_subject_country = {
+                        limit = {
+                            kgi_domestic = yes
+                            NOT = { kgi_votes_for_reform = yes }
+                        }
+                        add_liberty_desire = 10
+                    }
+                }
+                1020 = {
+                    change_variable = { which = kgi_reforms value = 1 }
+                    kgi_change_authority = { AMOUNT = -10 }
+                }
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+    kgi_reform_4 = {
+        major = yes
+        potential = {
+            kgi_court = yes
+            1020 = {
+                check_variable = { which = kgi_reforms value = 3 }
+                NOT = {
+                    check_variable = { which = kgi_reforms value = 4 }
+                }
+            }
+        }
+        allow = {
+            1020 = {
+                check_variable = { which = kgi_projects value = 4 }
+                check_variable = { which = kgi_authority value = 70 }
+            }
+            OR = {
+                check_variable = { which = kgi_balance value = 1 }
+                1020 = {
+                    check_variable = { which = kgi_authority value = 80 }
+                }
+            }
+        }
+        effect = {
+            hidden_effect = { kgi_count_support = yes }
+            if = {
+                limit = {
+                    1020 = {
+                        check_variable = { which = kgi_projects value = 4 }
+                        check_variable = { which = kgi_authority value = 70 }
+                    }
+                    OR = {
+                        check_variable = { which = kgi_balance value = 1 }
+                        1020 = {
+                            check_variable = { which = kgi_authority value = 80 }
+                        }
+                    }
+                }
+                if = {
+                    limit = {
+                        NOT = {
+                            check_variable = { which = kgi_balance value = 1 }
+                        }
+                    }
+                    every_subject_country = {
+                        limit = {
+                            kgi_domestic = yes
+                            NOT = { kgi_votes_for_reform = yes }
+                        }
+                        add_liberty_desire = 10
+                    }
+                }
+                1020 = {
+                    change_variable = { which = kgi_reforms value = 1 }
+                    kgi_change_authority = { AMOUNT = -10 }
+                }
+                add_country_modifier = { name = kgi_compact duration = -1 }
+            }
+        }
+        ai_will_do = { factor = 1 }
+    }
+}

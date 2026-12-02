@@ -1,0 +1,19 @@
+kgi_port = { province_trade_power_modifier = 0.35 }
+
+kgi_road = { local_friendly_movement_speed = 0.20 supply_limit_modifier = 0.20 }
+
+kgi_store = { local_unrest = -2 local_manpower_modifier = 0.15 }
+
+kgi_defiance = { diplomatic_reputation = -1 }
+
+kgi_honoured = { diplomatic_reputation = 1 }
+
+kgi_service = { land_forcelimit_modifier = 0.05 }
+
+kgi_compact = { diplomatic_reputation = 1 vassal_income = 0.10 }
+
+kgi_settlement = {}
+
+kgi_petition_timer = {}
+
+kgi_repeat = {}
