@@ -44,7 +44,14 @@ def widgets(entries):
 
 layout = parse_all(TOKENS.findall((mod/'interface/topbar.gui').read_text()))
 layout_widgets = list(widgets(layout))
-parse_all(TOKENS.findall((mod/'interface/menubar.gui').read_text()))
+assert not (mod/'interface/menubar.gui').exists(), 'The standard institution row must use the game layout'
+row_rules = dict(parse_all(TOKENS.findall((mod/'common/scripted_triggers/kgi_institution_row.txt').read_text())))
+counter = dict(row_rules['kgi_visible_institutions_at_least'])['calc_true_if']
+# EU4 counts the clauses of an unwrapped scope separately. Each icon must count once.
+assert [key for key, _ in counter] == ['amount'] + ['OR'] * 8
+assert dict(counter)['amount'] == '$COUNT$'
+slots = [key for key, kind in layout_widgets if key.startswith('kgi_institution_slot_') and kind == 'windowType']
+assert slots == [f'kgi_institution_slot_{i}' for i in range(9)]
 sprite_types = dict(parse_all(TOKENS.findall((mod/'interface/kgi_council.gfx').read_text())))['spriteTypes']
 sprite = dict(dict(sprite_types)['spriteType'])
 assert sprite['name'] == '"GFX_kgi_council"'

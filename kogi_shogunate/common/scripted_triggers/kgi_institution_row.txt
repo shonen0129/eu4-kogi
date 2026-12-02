@@ -1,0 +1,52 @@
+kgi_institution_member = {
+    OR = {
+        kgi_court = yes
+        AND = {
+            is_subject_of_type = daimyo_vassal
+            overlord = { kgi_court = yes }
+        }
+    }
+}
+
+kgi_visible_institutions_at_least = {
+    calc_true_if = {
+        amount = $COUNT$
+        OR = {
+            AND = { uses_papacy = yes papacy_active = yes }
+        }
+        OR = {
+            emperor = {
+                capital_scope = { has_discovered = ROOT }
+            }
+        }
+        OR = { has_factions = yes }
+        OR = {
+            AND = {
+                revolution_target_exists = yes
+                capital_scope = {
+                    revolution_target = { has_discovered = PREV }
+                }
+            }
+        }
+        OR = {
+            OR = {
+                is_native_tribe = yes
+                AND = {
+                    has_dlc = "El Dorado"
+                    OR = { religion = inti religion = nahuatl religion = mesoamerican_religion }
+                }
+            }
+        }
+        OR = { has_parliament = yes }
+        OR = { uses_blessings = yes }
+        OR = {
+            AND = {
+                has_saved_global_event_target = EmperorOfChina
+                event_target:EmperorOfChina = {
+                    is_emperor_of_china = yes
+                    capital_scope = { has_discovered = ROOT }
+                }
+            }
+        }
+    }
+}
