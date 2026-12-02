@@ -20,13 +20,13 @@ def panel_text(key, value, x, y, width, *, font='vic_18', align='left', visible=
     }}''')
 
 def panel_button(key, caption, tip, visible, allow, effect, x, y, sprite, orientation='UPPER_LEFT'):
-    label = tr(key+'_label', caption)
+    text = f'buttonText = "{tr(key+"_label", caption)}" buttonFont = "vic_18"' if caption else ''
     gui_rule('custom_button', key, visible,
              f'trigger = {{ {allow} }} effect = {{ {effect} }} tooltip = {tip}')
     return f'''guiButtonType = {{
         name = "{key}" scripted = yes position = {{ x = {x} y = {y} }}
         orientation = "{orientation}" quadTextureSprite = "{sprite}"
-        buttonText = "{label}" buttonFont = "vic_18" clicksound = click
+        {text} clicksound = click
     }}'''
 
 def panel_control(key, label, x, y, sprite='GFX_standard_button_224', close=False):
@@ -36,10 +36,32 @@ def panel_control(key, label, x, y, sprite='GFX_standard_button_224', close=Fals
     guarded = f'if = {{ limit = {{ {potential} {allow} }} {close_effect} {effect} }}'
     panel_widgets.append(panel_button(key+'_gui', label, key+'_desc', potential, allow, guarded, x, y, sprite))
 
-launch_tip = tr('kgi_panel_entry_tt', '公儀の権威、改革への支持、評定の開催状況を確認する。')
-launcher = panel_button('kgi_panel_entry', '公儀', launch_tip, member+' NOT = { '+panel_open+' }',
-                        'always = yes', 'if = { limit = { kgi_court = yes } kgi_count_support = yes } set_country_flag = kgi_panel_open',
-                        12, 164, 'GFX_standard_button_71')
+launch_tip = tr('kgi_panel_entry_tt', '公儀評定　権威 [1020.kgi_authority.GetValue]／100。クリックで評定を開閉する。')
+gui_rule('custom_window', 'kgi_institution_slot', member)
+toggle = '''if = { limit = { has_country_flag = kgi_panel_open } clr_country_flag = kgi_panel_open }
+    else = { if = { limit = { kgi_court = yes } kgi_count_support = yes } set_country_flag = kgi_panel_open }'''
+medallion = panel_button('kgi_panel_entry', '', launch_tip, 'always = yes', '',
+                         'hidden_effect = { '+toggle+' }', 2, 0, 'GFX_kgi_council')
+number = tr('kgi_institution_authority', '[1020.kgi_authority.GetValue]')
+gui_rule('custom_text_box', number, 'always = yes')
+launcher = f'''windowType = {{
+    name = "kgi_institution_slot" scripted = yes orientation = "LOWER_RIGHT"
+    position = {{ x = -362 y = -57 }} size = {{ x = 47 y = 58 }} moveable = 0
+    iconType = {{ name = "kgi_institution_bg" spriteType = "GFX_menubar_floating_bg"
+        position = {{ x = 0 y = 22 }} alwaystransparent = yes }}
+    instantTextBoxType = {{ name = "{number}" scripted = yes text = "{number}"
+        position = {{ x = -2 y = 40 }} font = "vic_18" format = centre
+        maxWidth = 50 maxHeight = 32 borderSize = {{ x = 0 y = 0 }} alwaystransparent = yes }}
+    {medallion}
+}}'''
+write('interface/kgi_council.gfx', '''
+spriteTypes = {
+    spriteType = {
+        name = "GFX_kgi_council"
+        texturefile = "gfx/interface/kgi_council.dds"
+        effectFile = "gfx/FX/buttonstate.lua"
+    }
+}''')
 gui_rule('custom_window','kgi_panel_window',member+' '+panel_open)
 panel_widgets.append('iconType = { name = "kgi_panel_bg" spriteType = "GFX_faction_window_bg" position = { x = 0 y = 0 } }')
 panel_text('kgi_panel_title','公儀評定',54,16,476,font='vic_29',align='centre')
@@ -93,4 +115,15 @@ anchor = '} ### end of "topbar"'
 assert topbar.count(anchor) == 1, 'Unrecognised EU4 topbar layout'
 topbar = topbar.replace(anchor, launcher+'\n'+panel+'\n\t'+anchor)
 write(topbar_path, '\n'.join(line.rstrip() for line in topbar.splitlines()))
+# Reserve the rightmost seat while the engine packs vanilla institutions in its own row.
+# Shift the parent so its buttons, number plaques, alerts and revolution flag move together.
+menubar_path = 'interface/menubar.gui'
+menubar = (base/menubar_path).read_text(encoding='cp1252')
+start = menubar.index('name = "floating_buttons"')
+end = menubar.index('iconType', start)
+row = menubar[start:end]
+for prop in ('show_position', 'hide_position', 'position'):
+    row, count = re.subn(r'(?m)^(\s*'+prop+r'\s*=\s*\{\s*x\s*=\s*)0\b', r'\g<1>-45', row)
+    assert count == 1, 'Unrecognised institution row geometry: '+prop
+write(menubar_path, '\n'.join(line.rstrip() for line in (menubar[:start]+row+menubar[end:]).splitlines()))
 write('common/custom_gui/kgi_panel.txt', '\n\n'.join(gui_definitions))

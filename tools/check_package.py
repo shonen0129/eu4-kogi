@@ -1,4 +1,5 @@
 import re
+import struct
 from pathlib import Path
 import zipfile
 from formatter import TOKENS,parse_all
@@ -43,6 +44,12 @@ def widgets(entries):
 
 layout = parse_all(TOKENS.findall((mod/'interface/topbar.gui').read_text()))
 layout_widgets = list(widgets(layout))
+parse_all(TOKENS.findall((mod/'interface/menubar.gui').read_text()))
+sprite_types = dict(parse_all(TOKENS.findall((mod/'interface/kgi_council.gfx').read_text())))['spriteTypes']
+sprite = dict(dict(sprite_types)['spriteType'])
+assert sprite['name'] == '"GFX_kgi_council"'
+texture = (mod/sprite['texturefile'].strip('"')).read_bytes()
+assert texture[:4] == b'DDS ' and struct.unpack_from('<II',texture,12) == (40,41)
 bindings = parse_all(TOKENS.findall((mod/'common/custom_gui/kgi_panel.txt').read_text()))
 gui_types = {'custom_window':'windowType','custom_button':'guiButtonType','custom_text_box':'instantTextBoxType'}
 assert sorted(layout_widgets) == sorted((dict(fields)['name'],gui_types[kind]) for kind,fields in bindings)

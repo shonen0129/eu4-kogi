@@ -1,5 +1,5 @@
-custom_button = {
-    name = kgi_panel_entry
+custom_window = {
+    name = kgi_institution_slot
     potential = {
         OR = {
             kgi_court = yes
@@ -8,17 +8,34 @@ custom_button = {
                 overlord = { kgi_court = yes }
             }
         }
-        NOT = { has_country_flag = kgi_panel_open }
     }
-    trigger = { always = yes }
+}
+
+custom_button = {
+    name = kgi_panel_entry
+    potential = { always = yes }
+    trigger = {}
     effect = {
-        if = {
-            limit = { kgi_court = yes }
-            kgi_count_support = yes
+        hidden_effect = {
+            if = {
+                limit = { has_country_flag = kgi_panel_open }
+                clr_country_flag = kgi_panel_open
+            }
+            else = {
+                if = {
+                    limit = { kgi_court = yes }
+                    kgi_count_support = yes
+                }
+                set_country_flag = kgi_panel_open
+            }
         }
-        set_country_flag = kgi_panel_open
     }
     tooltip = kgi_panel_entry_tt
+}
+
+custom_text_box = {
+    name = kgi_institution_authority
+    potential = { always = yes }
 }
 
 custom_window = {
