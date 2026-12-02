@@ -24,7 +24,7 @@ kgi_appoint = {
     require_acceptance = no
     is_visible = {
         kgi_court = yes
-        FROM = { kgi_domestic = yes is_subject_of = ROOT }
+        FROM = { is_subject_of_type = daimyo_vassal is_subject_of = ROOT }
     }
     is_allowed = {
         FROM = {

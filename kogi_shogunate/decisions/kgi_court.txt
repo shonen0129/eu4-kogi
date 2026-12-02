@@ -35,7 +35,7 @@ country_decisions = {
     kgi_volunteer = {
         major = no
         potential = {
-            kgi_domestic = yes
+            is_subject_of_type = daimyo_vassal
             overlord = { kgi_court = yes }
         }
         allow = {
@@ -55,7 +55,7 @@ country_decisions = {
                     treasury = 30
                     AND = {
                         treasury = 15
-                        any_subject_country = { kgi_domestic = yes }
+                        any_subject_country = { is_subject_of_type = daimyo_vassal }
                     }
                 }
             }
@@ -63,12 +63,20 @@ country_decisions = {
         effect = {
             if = {
                 limit = {
-                    any_subject_country = { kgi_domestic = yes }
+                    any_subject_country = { is_subject_of_type = daimyo_vassal }
                 }
-                country_event = { id = kogi.10 }
+                if = {
+                    limit = { kgi_can_appoint_retainer = yes }
+                    country_event = { id = kogi.81 }
+                }
+                else = {
+                    kgi_choose_works_daimyo = yes
+                    country_event = { id = kogi.82 }
+                }
             }
             else = {
-                country_event = { id = kogi.80 }
+                save_event_target_as = kgi_host
+                country_event = { id = kogi.82 }
             }
         }
         ai_will_do = { factor = 1 }
@@ -79,7 +87,7 @@ country_decisions = {
             OR = {
                 kgi_court = yes
                 AND = {
-                    kgi_domestic = yes
+                    is_subject_of_type = daimyo_vassal
                     overlord = { kgi_court = yes }
                 }
             }

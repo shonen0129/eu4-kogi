@@ -16,11 +16,51 @@ kgi_council_due = {
     }
 }
 
+# Province scope. ROOT is the commissioning shogun.
+kgi_works_in_japan = { region = japan_region }
+
+kgi_works_home_available = {
+    event_target:kgi_host = {
+        any_owned_province = { region = japan_region }
+        OR = {
+            NOT = { tag = ROOT }
+            NOT = {
+                any_subject_country = { kgi_domestic = yes }
+            }
+        }
+    }
+}
+
+kgi_works_abroad_available = {
+    event_target:kgi_host = {
+        any_owned_province = {
+            NOT = { region = japan_region }
+        }
+    }
+}
+
+kgi_retainer_worksite = {
+    owned_by = ROOT
+    OR = {
+        NOT = { region = japan_region }
+        ROOT = {
+            NOT = {
+                any_subject_country = { kgi_domestic = yes }
+            }
+        }
+    }
+}
+
 kgi_can_appoint_retainer = {
     kgi_court = yes
     kgi_council_due = yes
-    NOT = {
-        any_subject_country = { kgi_domestic = yes }
+    OR = {
+        NOT = {
+            any_subject_country = { kgi_domestic = yes }
+        }
+        any_owned_province = {
+            NOT = { region = japan_region }
+        }
     }
     treasury = 30
 }

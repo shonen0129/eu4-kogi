@@ -1,0 +1,56 @@
+kgi_choose_works_daimyo = {
+    if = {
+        limit = {
+            any_subject_country = {
+                is_subject_of_type = daimyo_vassal
+                has_country_flag = kgi_nominee
+            }
+        }
+        random_subject_country = {
+            limit = { is_subject_of_type = daimyo_vassal has_country_flag = kgi_nominee }
+            save_event_target_as = kgi_host
+        }
+    }
+    else_if = {
+        limit = {
+            any_subject_country = {
+                is_subject_of_type = daimyo_vassal
+                has_country_flag = kgi_volunteer_flag
+            }
+        }
+        random_subject_country = {
+            limit = { is_subject_of_type = daimyo_vassal has_country_flag = kgi_volunteer_flag }
+            save_event_target_as = kgi_host
+        }
+    }
+    else = {
+        random_subject_country = {
+            limit = { is_subject_of_type = daimyo_vassal }
+            save_event_target_as = kgi_host
+        }
+    }
+}
+
+kgi_pick_worksites = {
+    event_target:kgi_host = {
+        if = {
+            limit = {
+                NOT = { tag = ROOT }
+                capital_scope = { kgi_works_in_japan = $IN_JAPAN$ }
+            }
+            capital_scope = { save_event_target_as = kgi_site }
+        }
+        else = {
+            random_owned_province = {
+                limit = { kgi_works_in_japan = $IN_JAPAN$ }
+                save_event_target_as = kgi_site
+            }
+        }
+        # Bind both map labels, including for inland-only estates. Only a real port can be commissioned.
+        event_target:kgi_site = { save_event_target_as = kgi_port_site }
+        random_owned_province = {
+            limit = { kgi_works_in_japan = $IN_JAPAN$ has_port = yes }
+            save_event_target_as = kgi_port_site
+        }
+    }
+}

@@ -16,41 +16,68 @@ kgi_favouritism = { opinion = -10 yearly_decay = 2 }
 tr('kgi_favour','公儀による恩顧')
 tr('kgi_resent','公儀への不満')
 tr('kgi_favouritism','普請奉行の偏り')
-action('kgi_appoint','次の普請奉行に指名する','次の評定の事業をこの家に委ねる。評定前に指名し直せる。','kgi_court = yes FROM = { kgi_domestic = yes is_subject_of = ROOT }','FROM = { NOT = { has_country_flag = kgi_nominee } }','every_subject_country = { clr_country_flag = kgi_nominee } FROM = { set_country_flag = kgi_nominee }')
-decision('kgi_volunteer','公儀の普請を願い出る','将軍に次の事業への参加を願い出る。将軍の指名がないときは志願した家が優先される。','kgi_domestic = yes overlord = { kgi_court = yes }','NOT = { has_country_flag = kgi_volunteer_flag }','set_country_flag = kgi_volunteer_flag','1')
-tr('kgi_council_funds_tt','幕府の資金が30ダカット以上、または国内大名がいて幕府の資金が15ダカット以上。')
+action('kgi_appoint','次の普請奉行に指名する','次の評定の事業をこの家に委ねる。評定前に指名し直せる。','kgi_court = yes FROM = { is_subject_of_type = daimyo_vassal is_subject_of = ROOT }','FROM = { NOT = { has_country_flag = kgi_nominee } }','every_subject_country = { clr_country_flag = kgi_nominee } FROM = { set_country_flag = kgi_nominee }')
+decision('kgi_volunteer','公儀の普請を願い出る','将軍に次の事業への参加を願い出る。将軍の指名がないときは志願した家が優先される。','is_subject_of_type = daimyo_vassal overlord = { kgi_court = yes }','NOT = { has_country_flag = kgi_volunteer_flag }','set_country_flag = kgi_volunteer_flag','1')
+tr('kgi_council_funds_tt','幕府の資金が30ダカット以上、または直属大名がいて幕府の資金が15ダカット以上。')
+choose_house = 'kgi_choose_works_daimyo = yes country_event = { id = kogi.82 }'
+choose_retainer = 'save_event_target_as = kgi_host country_event = { id = kogi.82 }'
 decision('kgi_convene','五年の評定を開く',
-    '国内大名がいれば、外交画面で奉行を指名できる。着手金は幕府が30ダカットを負担するか、大名と各15ダカットを出す。国内大名が0家なら、直臣を奉行に任じて幕府の資金30ダカットで直轄領を整える。二年後の恩賞は10ダカット。',
+    '直属大名を奉行に指名し、その家の日本または海外の所領を整備できる。幕府の海外直轄領には直臣を派遣でき、国内大名が0家なら日本の直轄領も選べる。着手金は幕府が30ダカット、または大名と各15ダカット。二年後の恩賞は10ダカット。',
     'kgi_court = yes',
-    '''kgi_council_due = yes
+    """kgi_council_due = yes
        custom_trigger_tooltip = { tooltip = kgi_council_funds_tt
-           OR = { treasury = 30 AND = { treasury = 15 any_subject_country = { kgi_domestic = yes } } }
-       }''',
-    '''if = { limit = { any_subject_country = { kgi_domestic = yes } } country_event = { id = kogi.10 } }
-       else = { country_event = { id = kogi.80 } }''','1',True)
-choose='''save_event_target_as = kgi_lord
-    if = { limit = { any_subject_country = { kgi_domestic = yes has_country_flag = kgi_nominee } }
-        random_subject_country = { limit = { kgi_domestic = yes has_country_flag = kgi_nominee } save_event_target_as = kgi_host } }
-    else_if = { limit = { any_subject_country = { kgi_domestic = yes has_country_flag = kgi_volunteer_flag } }
-        random_subject_country = { limit = { kgi_domestic = yes has_country_flag = kgi_volunteer_flag } save_event_target_as = kgi_host } }
-    else = { random_subject_country = { limit = { kgi_domestic = yes } save_event_target_as = kgi_host } }
+           OR = { treasury = 30 AND = { treasury = 15 any_subject_country = { is_subject_of_type = daimyo_vassal } } }
+       }""",
+    """if = { limit = { any_subject_country = { is_subject_of_type = daimyo_vassal } }
+           if = { limit = { kgi_can_appoint_retainer = yes } country_event = { id = kogi.81 } }
+           else = { """+choose_house+""" }
+       }
+       else = { """+choose_retainer+""" }""",'1',True)
+write('common/scripted_effects/kgi_works.txt', """
+kgi_choose_works_daimyo = {
+    if = { limit = { any_subject_country = { is_subject_of_type = daimyo_vassal has_country_flag = kgi_nominee } }
+        random_subject_country = { limit = { is_subject_of_type = daimyo_vassal has_country_flag = kgi_nominee } save_event_target_as = kgi_host } }
+    else_if = { limit = { any_subject_country = { is_subject_of_type = daimyo_vassal has_country_flag = kgi_volunteer_flag } }
+        random_subject_country = { limit = { is_subject_of_type = daimyo_vassal has_country_flag = kgi_volunteer_flag } save_event_target_as = kgi_host } }
+    else = { random_subject_country = { limit = { is_subject_of_type = daimyo_vassal } save_event_target_as = kgi_host } }
+}
+kgi_pick_worksites = {
     event_target:kgi_host = {
-        if = { limit = { capital_scope = { region = japan_region } }
+        if = { limit = { NOT = { tag = ROOT } capital_scope = { kgi_works_in_japan = $IN_JAPAN$ } }
             capital_scope = { save_event_target_as = kgi_site } }
-        else = { random_owned_province = { limit = { region = japan_region } save_event_target_as = kgi_site } }
-        random_owned_province = { limit = { region = japan_region has_port = yes } save_event_target_as = kgi_port_site }
-    }'''
+        else = { random_owned_province = { limit = { kgi_works_in_japan = $IN_JAPAN$ } save_event_target_as = kgi_site } }
+        # Bind both map labels, including for inland-only estates. Only a real port can be commissioned.
+        event_target:kgi_site = { save_event_target_as = kgi_port_site }
+        random_owned_province = { limit = { kgi_works_in_japan = $IN_JAPAN$ has_port = yes } save_event_target_as = kgi_port_site }
+    }
+}
+""")
+show_projects = """if = { limit = { event_target:kgi_host = { tag = ROOT } } country_event = { id = kogi.80 } }
+    else = { country_event = { id = kogi.10 } }"""
+event(81,'五年の評定 ― 奉行を選ぶ','直属大名にその家の所領を整備させるか、直臣を任じて幕府の直轄領を普請するかを選ぶ。',[
+    ('直属大名に普請を委ねる。','any_subject_country = { is_subject_of_type = daimyo_vassal }',choose_house,2),
+    ('直臣を任じて幕府の直轄領を整える。','kgi_can_appoint_retainer = yes',choose_retainer,1),
+    ('今回は見送る。','','',0)],trigger='kgi_court = yes kgi_council_due = yes')
+event(82,'五年の評定 ― 普請先を選ぶ','奉行が普請を行う地域を選ぶ。次の画面で候補の州と事業を確認できる。',[
+    ('日本地方の所領で普請する。','kgi_works_home_available = yes','kgi_pick_worksites = { IN_JAPAN = yes } '+show_projects,1),
+    ('海外の所領で普請する。','kgi_works_abroad_available = yes','kgi_pick_worksites = { IN_JAPAN = no } '+show_projects,1),
+    ('今回は見送る。','','',0)],trigger='kgi_court = yes kgi_council_due = yes')
 projects=[('port','港と航路を整える','event_target:kgi_port_site','交易力＋35%'),('store','蔵を設ける','event_target:kgi_site','不穏度－2・人的資源＋15%'),('road','街道と宿駅を整える','event_target:kgi_site','友軍の移動速度・補給限界＋20%')]
 opts=[]
 for index,(code,title,site,bonus) in enumerate(projects):
-    opts.append((title+'（'+bonus+'）','exists = event_target:kgi_port_site' if code=='port' else '',site+' = { save_event_target_as = kgi_worksite } country_event = { id = kogi.'+str(11+index)+' }',1))
+    cond = f'exists = {site} {site} = {{ owned_by = event_target:kgi_host }}'
+    if code == 'port':
+        cond += f' {site} = {{ has_port = yes }}'
+    opts.append((f'[{site.removeprefix("event_target:")}.GetName]で{title}（{bonus}）',cond,site+' = { save_event_target_as = kgi_worksite } country_event = { id = kogi.'+str(11+index)+' }',1))
 opts.append(('今回は見送る。','','',0))
-event(10,'五年の評定','奉行候補は[kgi_host.GetName]。蔵・街道の候補地は同家の所領[kgi_site.GetName]。港の普請には日本地方に同家の港が必要となる。',opts,choose,trigger='kgi_court = yes')
+event(10,'五年の評定','普請奉行の候補は[kgi_host.GetName]。候補地と事業を選んで着手金を決める。',opts,trigger='kgi_court = yes')
 retainer_options = []
 for index,(code,title,site,bonus) in enumerate(projects):
     schedule = f'''1020 = {{ clr_province_flag = kgi_council_date set_province_flag = kgi_council_date }}
         country_event = {{ id = kogi.{14+index} days = 730 }}'''
-    can_commission = f'kgi_can_appoint_retainer = yes exists = {site} {site} = {{ owned_by = ROOT region = japan_region }}'
+    can_commission = f'kgi_can_appoint_retainer = yes exists = {site} {site} = {{ kgi_retainer_worksite = yes }}'
+    if code == 'port':
+        can_commission += f' {site} = {{ has_port = yes }}'
     commission = f'''{site} = {{ save_event_target_as = kgi_worksite }}
         add_treasury = -30
         {schedule}'''
@@ -58,13 +85,13 @@ for index,(code,title,site,bonus) in enumerate(projects):
         f'[{site.removeprefix("event_target:")}.GetName]で{title}（{bonus}）', can_commission,
         f'if = {{ limit = {{ {can_commission} }} {commission} }}', 1))
     started='''if = { limit = { event_target:kgi_host = { has_country_flag = kgi_last_host } }
-            every_subject_country = { limit = { kgi_domestic = yes NOT = { tag = event_target:kgi_host } } add_opinion = { who = ROOT modifier = kgi_favouritism } } }
+            every_subject_country = { limit = { is_subject_of_type = daimyo_vassal NOT = { tag = event_target:kgi_host } } add_opinion = { who = ROOT modifier = kgi_favouritism } } }
         every_subject_country = { clr_country_flag = kgi_last_host }
         event_target:kgi_host = {
             set_country_flag = kgi_last_host
             clr_country_flag = kgi_nominee clr_country_flag = kgi_volunteer_flag
         } '''+schedule
-    conditions='kgi_court = yes kgi_council_due = yes event_target:kgi_host = { is_subject_of = ROOT }'
+    conditions='kgi_court = yes kgi_council_due = yes event_target:kgi_host = { is_subject_of = ROOT is_subject_of_type = daimyo_vassal } event_target:kgi_worksite = { owned_by = event_target:kgi_host }'
     event(11+index,title,'[kgi_worksite.GetName]で着工する。幕府が全額を出せば奉行は恩を感じる。共同負担なら幕府の支出は減るが、奉行も金庫から支払う。',[
         ('公儀が30ダカットを出す。',conditions+' treasury = 30','add_treasury = -30 event_target:kgi_host = { add_opinion = { who = ROOT modifier = kgi_favour } } '+started,2),
         ('公儀と奉行が15ダカットずつ出す。',conditions+' treasury = 15 event_target:kgi_host = { treasury = 15 }','add_treasury = -15 event_target:kgi_host = { add_treasury = -15 } '+started,1),
@@ -78,12 +105,9 @@ for index,(code,title,site,bonus) in enumerate(projects):
         ('領主または幕府の交代により計画を清算する。','NOT = { AND = { '+valid+' } }','',1)])
 retainer_options.append(('任命を見送る。','','',0))
 event(80,'五年の評定 ― 直臣を普請奉行に任じる',
-    '幕府の直臣に委ねる普請を選ぶ。任命と同時に幕府の蔵から着手金30ダカットを出す。二年後の検分で支払う恩賞は10ダカット。港は日本地方に直轄の港があるときに選べる。',
-    retainer_options, immediate='''save_event_target_as = kgi_host
-        random_owned_province = { limit = { region = japan_region } save_event_target_as = kgi_site }
-        random_owned_province = { limit = { region = japan_region has_port = yes } save_event_target_as = kgi_port_site }''',
+    '幕府の直臣に委ねる普請を選ぶ。任命と同時に幕府の蔵から着手金30ダカットを出す。二年後の検分で支払う恩賞は10ダカット。港は選んだ地域に直轄の港があるときに選べる。', retainer_options,
     trigger='kgi_can_appoint_retainer = yes')
-decision('kgi_open_stores','備蓄蔵を開く','荒廃度5以上の自領にある公儀の蔵を開き、荒廃を10軽減する。備蓄を消費する。','OR = { kgi_court = yes AND = { kgi_domestic = yes overlord = { kgi_court = yes } } } any_owned_province = { has_province_modifier = kgi_store }','any_owned_province = { has_province_modifier = kgi_store devastation = 5 }','random_owned_province = { limit = { has_province_modifier = kgi_store devastation = 5 } remove_province_modifier = kgi_store add_devastation = -10 }', '1')
+decision('kgi_open_stores','備蓄蔵を開く','荒廃度5以上の自領にある公儀の蔵を開き、荒廃を10軽減する。備蓄を消費する。','OR = { kgi_court = yes AND = { is_subject_of_type = daimyo_vassal overlord = { kgi_court = yes } } } any_owned_province = { has_province_modifier = kgi_store }','any_owned_province = { has_province_modifier = kgi_store devastation = 5 }','random_owned_province = { limit = { has_province_modifier = kgi_store devastation = 5 } remove_province_modifier = kgi_store add_devastation = -10 }', '1')
 # Reform votes reflect the proposal being considered.
 for i,(name,bonus) in enumerate([
     ('所領安堵帳を整える','現在の大名領を登録する。安堵を破る裁定には権威の代償が生じる。'),

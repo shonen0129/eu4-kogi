@@ -19,10 +19,31 @@ kgi_council_due = {
         }
     }
 }
+# Province scope. ROOT is the commissioning shogun.
+kgi_works_in_japan = { region = japan_region }
+kgi_works_home_available = {
+    event_target:kgi_host = {
+        any_owned_province = { region = japan_region }
+        OR = { NOT = { tag = ROOT } NOT = { any_subject_country = { kgi_domestic = yes } } }
+    }
+}
+kgi_works_abroad_available = {
+    event_target:kgi_host = { any_owned_province = { NOT = { region = japan_region } } }
+}
+kgi_retainer_worksite = {
+    owned_by = ROOT
+    OR = {
+        NOT = { region = japan_region }
+        ROOT = { NOT = { any_subject_country = { kgi_domestic = yes } } }
+    }
+}
 kgi_can_appoint_retainer = {
     kgi_court = yes
     kgi_council_due = yes
-    NOT = { any_subject_country = { kgi_domestic = yes } }
+    OR = {
+        NOT = { any_subject_country = { kgi_domestic = yes } }
+        any_owned_province = { NOT = { region = japan_region } }
+    }
     treasury = 30
 }
 # Current country = daimyo. $LORD$ is the shogun.
@@ -211,7 +232,7 @@ tr('kgi_peace_notice','国内大名間の新規宣戦を禁止。既存の私戦
 decision('kgi_issue_edict','天下惣無事令を発する','畿内を押さえ、全国に停戦を命じるだけの実力を得た将軍が発布できる。起請文による支持は [Root.kgi_support.GetValue]／[Root.kgi_houses.GetValue] 家。幕府と署名家が支配する中核州は [Root.kgi_reach.GetValue]／43 州。大名の外交画面で所領を安堵し、起請文を求められる。','kgi_preparing_edict = yes','kgi_proclamation_ready = yes','custom_tooltip = kgi_peace_notice hidden_effect = { kgi_count_support = yes if = { limit = { kgi_proclamation_ready = yes } kgi_enact = yes } }','1',True)
 action('kgi_guarantee','所領を安堵し、起請文を求める','外交点10でこの家の所領を安堵し、惣無事令への支持を取り付ける。幕府への意見が＋100以上、独立欲求が25%未満の間、その家と支配する国内中核州を発布条件に算入する。','kgi_preparing_edict = yes FROM = { kgi_domestic = yes is_subject_of = ROOT }','dip_power = 10 FROM = { kgi_can_sign = yes }','FROM = { kgi_record_oath = yes } kgi_count_support = yes')
 event(2,'幕府より天下惣無事の布令','同じ幕府に仕える家への宣戦は以後禁じられる。境目の争いは将軍に訴え、平時には公儀の事業への参加を願い出られる。',[('布令を領内に伝えよ。','','',1)])
-event(3,'天下惣無事令','将軍の名で天下惣無事令を布告した。公儀の権威は50。最初の評定では大名に普請を委ねられる。国内大名がいなければ、幕府の直臣を奉行に任じて直轄領を整えられる。',[('全国に布令を伝えよ。','','',1)])
+event(3,'天下惣無事令','将軍の名で天下惣無事令を布告した。公儀の権威は50。評定では直属大名に国内外の普請を委ねられる。海外直轄領には幕府の直臣を派遣でき、国内大名がいなければ日本の直轄領も整えられる。',[('全国に布令を伝えよ。','','',1)])
 decision('kgi_accounts','公儀の帳面を開く','公儀の権威 [1020.kgi_authority.GetValue]／100。完了した事業 [1020.kgi_projects.GetValue] 件、公布済みの改革 [1020.kgi_reforms.GetValue] 段階。','OR = { kgi_court = yes AND = { kgi_domestic = yes overlord = { kgi_court = yes } } }','always = yes','country_event = { id = kogi.4 }')
 event(4,'公儀の帳面','権威　[1020.kgi_authority.GetValue]／100\\n完了した事業　[1020.kgi_projects.GetValue] 件\\n公布済みの改革　[1020.kgi_reforms.GetValue]／4\\n\\n私戦・裁定拒否のない年は権威＋2。外敵との交戦中でも国内の平穏は評価する。事業の完遂は＋4、将軍の代替わりは－10。',[('帳面を閉じる。','','',1)])
 # Preserve vanilla diplomatic hooks and effects; these two conditions use the same rule.
