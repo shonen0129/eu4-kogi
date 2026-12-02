@@ -6,7 +6,7 @@ Europa Universalis IV **1.37.5.0** 用の日本幕府Modです。将軍は諸大
 
 ![天下惣無事令の発布前後における制度アイコンの並び。軍配の下の数字は公儀の権威。](screenshots/kogi-institutions.png)
 
-軍配を押すと公儀評定が開き、もう一度押すと閉じます。[公儀評定の画面](screenshots/kogi-court.jpg)
+軍配を押すと国家画面の右隣に公儀評定が開き、もう一度押すと閉じます。[公儀評定の画面](screenshots/kogi-court.jpg)
 
 ## 導入
 

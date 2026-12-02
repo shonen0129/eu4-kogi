@@ -859,212 +859,212 @@ windowType = {
     }
 }
 windowType = {
-    name = "kgi_panel_window" scripted = yes position = { x = 154 y = 78 }
-    size = { x = 584 y = 620 } orientation = "UPPER_LEFT" moveable = 0 fullScreen = no
-    iconType = { name = "kgi_panel_bg" spriteType = "GFX_faction_window_bg" position = { x = 0 y = 0 } }
+    name = "kgi_panel_window" scripted = yes position = { x = 558 y = 150 }
+    size = { x = 438 y = 465 } orientation = "UPPER_LEFT" moveable = 0 fullScreen = no
+    iconType = { name = "kgi_panel_bg" spriteType = "GFX_faction_window_bg" position = { x = 0 y = 0 } scale = 0.75 }
 instantTextBoxType = {
-        name = "kgi_panel_title"  position = { x = 54 y = 16 }
-        font = "vic_29" text = "kgi_panel_title" format = centre maxWidth = 476 maxHeight = 34
+        name = "kgi_panel_title"  position = { x = 40 y = 8 }
+        font = "vic_29" text = "kgi_panel_title" format = centre maxWidth = 358 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 guiButtonType = {
-        name = "kgi_panel_close" scripted = yes position = { x = 529 y = 16 }
+        name = "kgi_panel_close" scripted = yes position = { x = 395 y = 8 }
         orientation = "UPPER_LEFT" quadTextureSprite = "GFX_button_close"
          clicksound = click
     }
 instantTextBoxType = {
-        name = "kgi_panel_authority_heading"  position = { x = 33 y = 82 }
-        font = "vic_18" text = "kgi_panel_authority_heading" format = centre maxWidth = 158 maxHeight = 34
+        name = "kgi_panel_authority_heading"  position = { x = 21 y = 50 }
+        font = "vic_18" text = "kgi_panel_authority_heading" format = centre maxWidth = 128 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_authority_value" scripted = yes position = { x = 33 y = 106 }
-        font = "vic_29" text = "kgi_panel_authority_value" format = centre maxWidth = 158 maxHeight = 34
+        name = "kgi_panel_authority_value" scripted = yes position = { x = 21 y = 72 }
+        font = "vic_29" text = "kgi_panel_authority_value" format = centre maxWidth = 128 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_projects_heading"  position = { x = 214 y = 82 }
-        font = "vic_18" text = "kgi_panel_projects_heading" format = centre maxWidth = 158 maxHeight = 34
+        name = "kgi_panel_projects_heading"  position = { x = 155 y = 50 }
+        font = "vic_18" text = "kgi_panel_projects_heading" format = centre maxWidth = 128 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_projects_value" scripted = yes position = { x = 214 y = 106 }
-        font = "vic_29" text = "kgi_panel_projects_value" format = centre maxWidth = 158 maxHeight = 34
+        name = "kgi_panel_projects_value" scripted = yes position = { x = 155 y = 72 }
+        font = "vic_29" text = "kgi_panel_projects_value" format = centre maxWidth = 128 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_reforms_heading"  position = { x = 395 y = 82 }
-        font = "vic_18" text = "kgi_panel_reforms_heading" format = centre maxWidth = 158 maxHeight = 34
+        name = "kgi_panel_reforms_heading"  position = { x = 289 y = 50 }
+        font = "vic_18" text = "kgi_panel_reforms_heading" format = centre maxWidth = 128 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_reforms_value" scripted = yes position = { x = 395 y = 106 }
-        font = "vic_29" text = "kgi_panel_reforms_value" format = centre maxWidth = 158 maxHeight = 34
+        name = "kgi_panel_reforms_value" scripted = yes position = { x = 289 y = 72 }
+        font = "vic_29" text = "kgi_panel_reforms_value" format = centre maxWidth = 128 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_reform_heading"  position = { x = 37 y = 166 }
-        font = "vic_22" text = "kgi_panel_reform_heading" format = left maxWidth = 172 maxHeight = 34
+        name = "kgi_panel_reform_heading"  position = { x = 29 y = 115 }
+        font = "vic_22" text = "kgi_panel_reform_heading" format = left maxWidth = 104 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_votes" scripted = yes position = { x = 190 y = 170 }
-        font = "vic_18" text = "kgi_panel_votes" format = right maxWidth = 356 maxHeight = 34
+        name = "kgi_panel_votes" scripted = yes position = { x = 137 y = 118 }
+        font = "vic_18" text = "kgi_panel_votes" format = right maxWidth = 272 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_1_title"  position = { x = 38 y = 206 }
-        font = "vic_22" text = "kgi_panel_stage_1_title" format = left maxWidth = 170 maxHeight = 34
+        name = "kgi_panel_stage_1_title"  position = { x = 29 y = 149 }
+        font = "vic_22" text = "kgi_panel_stage_1_title" format = left maxWidth = 115 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_1_cost"  position = { x = 216 y = 209 }
-        font = "vic_18" text = "kgi_panel_stage_1_cost" format = left maxWidth = 206 maxHeight = 34
+        name = "kgi_panel_stage_1_cost"  position = { x = 150 y = 152 }
+        font = "vic_18" text = "kgi_panel_stage_1_cost" format = left maxWidth = 145 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_1_done" scripted = yes position = { x = 431 y = 209 }
+        name = "kgi_panel_stage_1_done" scripted = yes position = { x = 300 y = 152 }
         font = "vic_18" text = "kgi_panel_stage_1_done" format = centre maxWidth = 110 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_1_pending" scripted = yes position = { x = 431 y = 209 }
+        name = "kgi_panel_stage_1_pending" scripted = yes position = { x = 300 y = 152 }
         font = "vic_18" text = "kgi_panel_stage_1_pending" format = centre maxWidth = 110 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 guiButtonType = {
-        name = "kgi_reform_1_gui" scripted = yes position = { x = 435 y = 203 }
+        name = "kgi_reform_1_gui" scripted = yes position = { x = 303 y = 146 }
         orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
         buttonText = "kgi_reform_1_gui_label" buttonFont = "vic_18" clicksound = click
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_2_title"  position = { x = 38 y = 256 }
-        font = "vic_22" text = "kgi_panel_stage_2_title" format = left maxWidth = 170 maxHeight = 34
+        name = "kgi_panel_stage_2_title"  position = { x = 29 y = 185 }
+        font = "vic_22" text = "kgi_panel_stage_2_title" format = left maxWidth = 115 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_2_cost"  position = { x = 216 y = 259 }
-        font = "vic_18" text = "kgi_panel_stage_2_cost" format = left maxWidth = 206 maxHeight = 34
+        name = "kgi_panel_stage_2_cost"  position = { x = 150 y = 188 }
+        font = "vic_18" text = "kgi_panel_stage_2_cost" format = left maxWidth = 145 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_2_done" scripted = yes position = { x = 431 y = 259 }
+        name = "kgi_panel_stage_2_done" scripted = yes position = { x = 300 y = 188 }
         font = "vic_18" text = "kgi_panel_stage_2_done" format = centre maxWidth = 110 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_2_locked" scripted = yes position = { x = 431 y = 259 }
+        name = "kgi_panel_stage_2_locked" scripted = yes position = { x = 300 y = 188 }
         font = "vic_18" text = "kgi_panel_stage_2_locked" format = centre maxWidth = 110 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_2_pending" scripted = yes position = { x = 431 y = 259 }
+        name = "kgi_panel_stage_2_pending" scripted = yes position = { x = 300 y = 188 }
         font = "vic_18" text = "kgi_panel_stage_2_pending" format = centre maxWidth = 110 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 guiButtonType = {
-        name = "kgi_reform_2_gui" scripted = yes position = { x = 435 y = 253 }
+        name = "kgi_reform_2_gui" scripted = yes position = { x = 303 y = 182 }
         orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
         buttonText = "kgi_reform_2_gui_label" buttonFont = "vic_18" clicksound = click
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_3_title"  position = { x = 38 y = 306 }
-        font = "vic_22" text = "kgi_panel_stage_3_title" format = left maxWidth = 170 maxHeight = 34
+        name = "kgi_panel_stage_3_title"  position = { x = 29 y = 221 }
+        font = "vic_22" text = "kgi_panel_stage_3_title" format = left maxWidth = 115 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_3_cost"  position = { x = 216 y = 309 }
-        font = "vic_18" text = "kgi_panel_stage_3_cost" format = left maxWidth = 206 maxHeight = 34
+        name = "kgi_panel_stage_3_cost"  position = { x = 150 y = 224 }
+        font = "vic_18" text = "kgi_panel_stage_3_cost" format = left maxWidth = 145 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_3_done" scripted = yes position = { x = 431 y = 309 }
+        name = "kgi_panel_stage_3_done" scripted = yes position = { x = 300 y = 224 }
         font = "vic_18" text = "kgi_panel_stage_3_done" format = centre maxWidth = 110 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_3_locked" scripted = yes position = { x = 431 y = 309 }
+        name = "kgi_panel_stage_3_locked" scripted = yes position = { x = 300 y = 224 }
         font = "vic_18" text = "kgi_panel_stage_3_locked" format = centre maxWidth = 110 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_3_pending" scripted = yes position = { x = 431 y = 309 }
+        name = "kgi_panel_stage_3_pending" scripted = yes position = { x = 300 y = 224 }
         font = "vic_18" text = "kgi_panel_stage_3_pending" format = centre maxWidth = 110 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 guiButtonType = {
-        name = "kgi_reform_3_gui" scripted = yes position = { x = 435 y = 303 }
+        name = "kgi_reform_3_gui" scripted = yes position = { x = 303 y = 218 }
         orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
         buttonText = "kgi_reform_3_gui_label" buttonFont = "vic_18" clicksound = click
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_4_title"  position = { x = 38 y = 356 }
-        font = "vic_22" text = "kgi_panel_stage_4_title" format = left maxWidth = 170 maxHeight = 34
+        name = "kgi_panel_stage_4_title"  position = { x = 29 y = 257 }
+        font = "vic_22" text = "kgi_panel_stage_4_title" format = left maxWidth = 115 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_4_cost"  position = { x = 216 y = 359 }
-        font = "vic_18" text = "kgi_panel_stage_4_cost" format = left maxWidth = 206 maxHeight = 34
+        name = "kgi_panel_stage_4_cost"  position = { x = 150 y = 260 }
+        font = "vic_18" text = "kgi_panel_stage_4_cost" format = left maxWidth = 145 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_4_done" scripted = yes position = { x = 431 y = 359 }
+        name = "kgi_panel_stage_4_done" scripted = yes position = { x = 300 y = 260 }
         font = "vic_18" text = "kgi_panel_stage_4_done" format = centre maxWidth = 110 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_4_locked" scripted = yes position = { x = 431 y = 359 }
+        name = "kgi_panel_stage_4_locked" scripted = yes position = { x = 300 y = 260 }
         font = "vic_18" text = "kgi_panel_stage_4_locked" format = centre maxWidth = 110 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_4_pending" scripted = yes position = { x = 431 y = 359 }
+        name = "kgi_panel_stage_4_pending" scripted = yes position = { x = 300 y = 260 }
         font = "vic_18" text = "kgi_panel_stage_4_pending" format = centre maxWidth = 110 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 guiButtonType = {
-        name = "kgi_reform_4_gui" scripted = yes position = { x = 435 y = 353 }
+        name = "kgi_reform_4_gui" scripted = yes position = { x = 303 y = 254 }
         orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
         buttonText = "kgi_reform_4_gui_label" buttonFont = "vic_18" clicksound = click
     }
 instantTextBoxType = {
-        name = "kgi_panel_vote_rule"  position = { x = 38 y = 411 }
-        font = "vic_18" text = "kgi_panel_vote_rule" format = left maxWidth = 507 maxHeight = 34
+        name = "kgi_panel_vote_rule"  position = { x = 29 y = 291 }
+        font = "vic_18" text = "kgi_panel_vote_rule" format = left maxWidth = 380 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_works_heading"  position = { x = 38 y = 463 }
-        font = "vic_22" text = "kgi_panel_works_heading" format = left maxWidth = 210 maxHeight = 34
+        name = "kgi_panel_works_heading"  position = { x = 29 y = 327 }
+        font = "vic_22" text = "kgi_panel_works_heading" format = left maxWidth = 139 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_due" scripted = yes position = { x = 285 y = 467 }
-        font = "vic_18" text = "kgi_panel_due" format = right maxWidth = 255 maxHeight = 34
+        name = "kgi_panel_due" scripted = yes position = { x = 171 y = 330 }
+        font = "vic_18" text = "kgi_panel_due" format = right maxWidth = 238 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_wait" scripted = yes position = { x = 259 y = 467 }
-        font = "vic_18" text = "kgi_panel_wait" format = right maxWidth = 281 maxHeight = 34
+        name = "kgi_panel_wait" scripted = yes position = { x = 171 y = 330 }
+        font = "vic_18" text = "kgi_panel_wait" format = right maxWidth = 238 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 guiButtonType = {
-        name = "kgi_convene_gui" scripted = yes position = { x = 38 y = 506 }
-        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_224"
+        name = "kgi_convene_gui" scripted = yes position = { x = 31 y = 361 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_button_straight_152_32"
         buttonText = "kgi_convene_gui_label" buttonFont = "vic_18" clicksound = click
     }
 guiButtonType = {
-        name = "kgi_volunteer_gui" scripted = yes position = { x = 38 y = 506 }
-        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_224"
+        name = "kgi_volunteer_gui" scripted = yes position = { x = 31 y = 361 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_button_straight_152_32"
         buttonText = "kgi_volunteer_gui_label" buttonFont = "vic_18" clicksound = click
     }
 guiButtonType = {
-        name = "kgi_accounts_gui" scripted = yes position = { x = 319 y = 506 }
-        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_224"
+        name = "kgi_accounts_gui" scripted = yes position = { x = 255 y = 361 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_button_straight_152_32"
         buttonText = "kgi_accounts_gui_label" buttonFont = "vic_18" clicksound = click
     }
 guiButtonType = {
-        name = "kgi_open_stores_gui" scripted = yes position = { x = 38 y = 551 }
-        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_224"
+        name = "kgi_open_stores_gui" scripted = yes position = { x = 31 y = 402 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_button_straight_152_32"
         buttonText = "kgi_open_stores_gui_label" buttonFont = "vic_18" clicksound = click
     }
 }

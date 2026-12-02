@@ -29,7 +29,7 @@ def panel_button(key, caption, tip, visible, allow, effect, x, y, sprite, orient
         {text} clicksound = click
     }}'''
 
-def panel_control(key, label, x, y, sprite='GFX_standard_button_224', close=False):
+def panel_control(key, label, x, y, sprite='GFX_button_straight_152_32', close=False):
     potential, allow, effect = panel_actions[key]
     close_effect = 'clr_country_flag = kgi_panel_open' if close else ''
     # Clicking a stale control must still satisfy its role, stage and payment requirements.
@@ -97,50 +97,52 @@ spriteTypes = {
     }
 }''')
 gui_rule('custom_window','kgi_panel_window',member+' '+panel_open)
-panel_widgets.append('iconType = { name = "kgi_panel_bg" spriteType = "GFX_faction_window_bg" position = { x = 0 y = 0 } }')
-panel_text('kgi_panel_title','公儀評定',54,16,476,font='vic_29',align='centre')
+panel_widgets.append('iconType = { name = "kgi_panel_bg" spriteType = "GFX_faction_window_bg" position = { x = 0 y = 0 } scale = 0.75 }')
+panel_text('kgi_panel_title','公儀評定',40,8,358,font='vic_29',align='centre')
 panel_widgets.append(panel_button('kgi_panel_close','',tr('kgi_panel_close_tt','公儀評定を閉じる。'),
                                   'always = yes','always = yes','clr_country_flag = kgi_panel_open',
-                                  529,16,'GFX_button_close'))
+                                  395,8,'GFX_button_close'))
 
 for key,title,value,x in [
-    ('authority','公儀の権威','[1020.kgi_authority.GetValue] / 100',33),
-    ('projects','完了した普請','[1020.kgi_projects.GetValue] 件',214),
-    ('reforms','施行済みの改革','[1020.kgi_reforms.GetValue] / 4',395)
+    ('authority','公儀の権威','[1020.kgi_authority.GetValue] / 100',21),
+    ('projects','完了した普請','[1020.kgi_projects.GetValue] 件',155),
+    ('reforms','施行済みの改革','[1020.kgi_reforms.GetValue] / 4',289)
 ]:
-    panel_text('kgi_panel_'+key+'_heading',title,x,82,158,align='centre')
-    panel_text('kgi_panel_'+key+'_value',value,x,106,158,font='vic_29',align='centre',visible='always = yes')
+    panel_text('kgi_panel_'+key+'_heading',title,x,50,128,align='centre')
+    panel_text('kgi_panel_'+key+'_value',value,x,72,128,font='vic_29',align='centre',visible='always = yes')
 
-panel_text('kgi_panel_reform_heading','§Y幕府改革§!',37,166,172,font='vic_22')
+panel_text('kgi_panel_reform_heading','§Y幕府改革§!',29,115,104,font='vic_22')
 panel_text('kgi_panel_votes','次の改革に賛成　[1020.Owner.kgi_votes.GetValue] / [1020.Owner.kgi_houses.GetValue] 家',
-           190,170,356,align='right',visible='1020 = { NOT = { check_variable = { which = kgi_reforms value = 4 } } }')
+           137,118,272,align='right',visible='1020 = { NOT = { check_variable = { which = kgi_reforms value = 4 } } }')
 for stage,title in enumerate(['所領安堵帳','諸家の軍役','武家諸法度','幕藩体制'],1):
-    y = 206 + (stage-1)*50
+    y = 149 + (stage-1)*36
     stage_value = f'check_variable = {{ which = kgi_reforms value = {stage} }}'
     previous = f'is_variable_equal = {{ which = kgi_reforms value = {stage-1} }}'
     key = f'kgi_panel_stage_{stage}'
-    panel_text(key+'_title',title,38,y,170,font='vic_22')
-    panel_text(key+'_cost',f'普請 {stage} 件　権威 {50+stage*5}',216,y+3,206)
-    panel_text(key+'_done','§G施行済§!',431,y+3,110,align='centre',visible=f'1020 = {{ {stage_value} }}')
+    panel_text(key+'_title',title,29,y,115,font='vic_22')
+    panel_text(key+'_cost',f'普請 {stage} 件　権威 {50+stage*5}',150,y+3,145)
+    panel_text(key+'_done','§G施行済§!',300,y+3,110,align='centre',visible=f'1020 = {{ {stage_value} }}')
     if stage>1:
-        panel_text(key+'_locked','未解禁',431,y+3,110,align='centre',
+        panel_text(key+'_locked','未解禁',300,y+3,110,align='centre',
                    visible=f'1020 = {{ NOT = {{ check_variable = {{ which = kgi_reforms value = {stage-1} }} }} }}')
-    panel_text(key+'_pending','審議中',431,y+3,110,align='centre',
+    panel_text(key+'_pending','審議中',300,y+3,110,align='centre',
                visible=f'NOT = {{ kgi_court = yes }} 1020 = {{ {previous} }}')
-    panel_control('kgi_reform_'+str(stage),'施行する',435,y-3,'GFX_standard_button_105')
+    panel_control('kgi_reform_'+str(stage),'施行する',303,y-3,'GFX_standard_button_105')
 
-panel_text('kgi_panel_vote_rule','過半数の賛成で可決。権威80で断行可。施行に権威10を消費。',38,411,507)
-panel_text('kgi_panel_works_heading','§Y普請と政務§!',38,463,210,font='vic_22')
-panel_text('kgi_panel_due','評定の開催期',285,467,255,align='right',visible='kgi_council_due = yes')
-panel_text('kgi_panel_wait','次の評定は着工から五年後',259,467,281,align='right',visible='NOT = { kgi_council_due = yes }')
-panel_control('kgi_convene','五年の評定を開く',38,506,close=True)
-panel_control('kgi_volunteer','普請奉行に志願する',38,506)
-panel_control('kgi_accounts','公儀の帳面を開く',319,506,close=True)
-panel_control('kgi_open_stores','備蓄蔵を開く',38,551)
+panel_text('kgi_panel_vote_rule','過半数の賛成で可決。権威80で断行可。施行に権威10を消費。',29,291,380)
+panel_text('kgi_panel_works_heading','§Y普請と政務§!',29,327,139,font='vic_22')
+panel_text('kgi_panel_due','評定の開催期',171,330,238,align='right',visible='kgi_council_due = yes')
+panel_text('kgi_panel_wait','次の評定は着工から五年後',171,330,238,align='right',visible='NOT = { kgi_council_due = yes }')
+panel_control('kgi_convene','五年の評定を開く',31,361,close=True)
+panel_control('kgi_volunteer','普請奉行に志願する',31,361)
+panel_control('kgi_accounts','公儀の帳面を開く',255,361,close=True)
+panel_control('kgi_open_stores','備蓄蔵を開く',31,402)
 
+# The country view ends at x=551. Leave the outliner, minimap and institution
+# row accessible even at EU4's minimum logical HUD size of 1280 x 720.
 panel = '''windowType = {
-    name = "kgi_panel_window" scripted = yes position = { x = 154 y = 78 }
-    size = { x = 584 y = 620 } orientation = "UPPER_LEFT" moveable = 0 fullScreen = no
+    name = "kgi_panel_window" scripted = yes position = { x = 558 y = 150 }
+    size = { x = 438 y = 465 } orientation = "UPPER_LEFT" moveable = 0 fullScreen = no
     '''+'\n'.join(panel_widgets)+'\n}'
 # EU4 discovers custom widgets as descendants of a supported vanilla window.
 topbar_path = 'interface/topbar.gui'

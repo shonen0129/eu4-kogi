@@ -36,6 +36,15 @@ def widgets(entries):
     for kind,fields in entries:
         if not isinstance(fields,list):continue
         props=dict(fields)
+        if props.get('name') == '"kgi_panel_window"':
+            # Keep the country's tabs on the left and the minimap controls on
+            # the right usable at the game's minimum 1280 x 720 HUD size.
+            assert props['orientation'] == '"UPPER_LEFT"'
+            pos = dict(props['position'])
+            size = dict(props['size'])
+            assert int(pos['x']) >= 552
+            assert int(pos['x']) + int(size['x']) <= 1280 - 284
+            assert int(pos['y']) + int(size['y']) <= 720 - 58
         if props.get('name','').strip('"').startswith('kgi_'):
             for field in ('text','buttonText'):
                 if field in props:assert props[field].strip('"') in keys,props[field]
