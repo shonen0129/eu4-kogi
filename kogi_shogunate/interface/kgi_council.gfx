@@ -1,0 +1,7 @@
+spriteTypes = {
+    spriteType = {
+        name = "GFX_kgi_council"
+        texturefile = "gfx/interface/kgi_council.dds"
+        effectFile = "gfx/FX/buttonstate.lua"
+    }
+}

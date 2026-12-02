@@ -1,7 +1,7 @@
 # EU4 1.37 supports scripted windows and controls under the topbar (ROOT = player).
 gui_definitions = []
 panel_widgets = []
-member = 'OR = { kgi_court = yes AND = { is_subject_of_type = daimyo_vassal overlord = { kgi_court = yes } } }'
+member = 'kgi_institution_member = yes'
 panel_open = 'has_country_flag = kgi_panel_open'
 
 def gui_rule(kind, name, potential, extra=''):
@@ -20,13 +20,13 @@ def panel_text(key, value, x, y, width, *, font='vic_18', align='left', visible=
     }}''')
 
 def panel_button(key, caption, tip, visible, allow, effect, x, y, sprite, orientation='UPPER_LEFT'):
-    label = tr(key+'_label', caption)
+    text = f'buttonText = "{tr(key+"_label", caption)}" buttonFont = "vic_18"' if caption else ''
     gui_rule('custom_button', key, visible,
              f'trigger = {{ {allow} }} effect = {{ {effect} }} tooltip = {tip}')
     return f'''guiButtonType = {{
         name = "{key}" scripted = yes position = {{ x = {x} y = {y} }}
         orientation = "{orientation}" quadTextureSprite = "{sprite}"
-        buttonText = "{label}" buttonFont = "vic_18" clicksound = click
+        {text} clicksound = click
     }}'''
 
 def panel_control(key, label, x, y, sprite='GFX_standard_button_224', close=False):
@@ -36,10 +36,66 @@ def panel_control(key, label, x, y, sprite='GFX_standard_button_224', close=Fals
     guarded = f'if = {{ limit = {{ {potential} {allow} }} {close_effect} {effect} }}'
     panel_widgets.append(panel_button(key+'_gui', label, key+'_desc', potential, allow, guarded, x, y, sprite))
 
-launch_tip = tr('kgi_panel_entry_tt', '公儀の権威、改革への支持、評定の開催状況を確認する。')
-launcher = panel_button('kgi_panel_entry', '公儀', launch_tip, member+' NOT = { '+panel_open+' }',
-                        'always = yes', 'if = { limit = { kgi_court = yes } kgi_count_support = yes } set_country_flag = kgi_panel_open',
-                        12, 164, 'GFX_standard_button_71')
+launch_tip = tr('kgi_panel_entry_tt', '公儀評定　権威 [1020.kgi_authority.GetValue]／100。クリックで評定を開閉する。')
+write('common/scripted_effects/kgi_panel.txt', '''kgi_toggle_panel = {
+    if = { limit = { has_country_flag = kgi_panel_open } clr_country_flag = kgi_panel_open }
+    else = { if = { limit = { kgi_court = yes } kgi_count_support = yes } set_country_flag = kgi_panel_open }
+}''')
+# Vanilla packs these eight kinds of membership button from right to left.
+# Native government and religious reforms share a button. The revolution target
+# must know our capital; for the two empires the discovery check runs the other way.
+stock_buttons = [
+    'AND = { uses_papacy = yes papacy_active = yes }',
+    'emperor = { capital_scope = { has_discovered = ROOT } }',
+    'has_factions = yes',
+    'AND = { revolution_target_exists = yes capital_scope = { revolution_target = { has_discovered = PREV } } }',
+    '''OR = { is_native_tribe = yes AND = { has_dlc = "El Dorado"
+        OR = { religion = inti religion = nahuatl religion = mesoamerican_religion } } }''',
+    'has_parliament = yes',
+    'uses_blessings = yes',
+    '''AND = { has_saved_global_event_target = EmperorOfChina event_target:EmperorOfChina = {
+        is_emperor_of_china = yes capital_scope = { has_discovered = ROOT } } }''',
+]
+# calc_true_if counts individual successful clauses inside AND and scope blocks.
+# An OR operand contributes exactly one when its complete visibility rule passes.
+write('common/scripted_triggers/kgi_institution_row.txt',
+      '''kgi_institution_member = {
+          OR = { kgi_court = yes AND = { is_subject_of_type = daimyo_vassal overlord = { kgi_court = yes } } }
+      }
+      kgi_visible_institutions_at_least = { calc_true_if = { amount = $COUNT$\n'''
+      + '\n'.join('OR = { '+button+' }' for button in stock_buttons) + '\n} }')
+
+launchers = []
+for count in range(len(stock_buttons) + 1):
+    slot = f'kgi_institution_slot_{count}'
+    bounds = []
+    if count:
+        bounds.append(f'kgi_visible_institutions_at_least = {{ COUNT = {count} }}')
+    if count < len(stock_buttons):
+        bounds.append(f'NOT = {{ kgi_visible_institutions_at_least = {{ COUNT = {count+1} }} }}')
+    gui_rule('custom_window', slot, member + ' ' + ' '.join(bounds))
+    medallion = panel_button(f'kgi_panel_entry_{count}', '', launch_tip, 'always = yes', '',
+                             'hidden_effect = { kgi_toggle_panel = yes }', 2, 0, 'GFX_kgi_council')
+    number = tr(f'kgi_institution_authority_{count}', '[1020.kgi_authority.GetValue]')
+    gui_rule('custom_text_box', number, 'always = yes')
+    launchers.append(f'''windowType = {{
+    name = "{slot}" scripted = yes orientation = "LOWER_RIGHT"
+    position = {{ x = {-362 - 45*count} y = -57 }} size = {{ x = 47 y = 58 }} moveable = 0
+    iconType = {{ name = "kgi_institution_bg" spriteType = "GFX_menubar_floating_bg"
+        position = {{ x = 0 y = 22 }} alwaystransparent = yes }}
+    instantTextBoxType = {{ name = "{number}" scripted = yes text = "{number}"
+        position = {{ x = -2 y = 40 }} font = "vic_18" format = centre
+        maxWidth = 50 maxHeight = 32 borderSize = {{ x = 0 y = 0 }} alwaystransparent = yes }}
+    {medallion}
+}}''')
+write('interface/kgi_council.gfx', '''
+spriteTypes = {
+    spriteType = {
+        name = "GFX_kgi_council"
+        texturefile = "gfx/interface/kgi_council.dds"
+        effectFile = "gfx/FX/buttonstate.lua"
+    }
+}''')
 gui_rule('custom_window','kgi_panel_window',member+' '+panel_open)
 panel_widgets.append('iconType = { name = "kgi_panel_bg" spriteType = "GFX_faction_window_bg" position = { x = 0 y = 0 } }')
 panel_text('kgi_panel_title','公儀評定',54,16,476,font='vic_29',align='centre')
@@ -91,6 +147,6 @@ topbar_path = 'interface/topbar.gui'
 topbar = (base/topbar_path).read_text(encoding='cp1252')
 anchor = '} ### end of "topbar"'
 assert topbar.count(anchor) == 1, 'Unrecognised EU4 topbar layout'
-topbar = topbar.replace(anchor, launcher+'\n'+panel+'\n\t'+anchor)
+topbar = topbar.replace(anchor, '\n'.join(launchers)+'\n'+panel+'\n\t'+anchor)
 write(topbar_path, '\n'.join(line.rstrip() for line in topbar.splitlines()))
 write('common/custom_gui/kgi_panel.txt', '\n\n'.join(gui_definitions))

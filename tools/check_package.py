@@ -1,4 +1,5 @@
 import re
+import struct
 from pathlib import Path
 import zipfile
 from formatter import TOKENS,parse_all
@@ -43,6 +44,19 @@ def widgets(entries):
 
 layout = parse_all(TOKENS.findall((mod/'interface/topbar.gui').read_text()))
 layout_widgets = list(widgets(layout))
+assert not (mod/'interface/menubar.gui').exists(), 'The standard institution row must use the game layout'
+row_rules = dict(parse_all(TOKENS.findall((mod/'common/scripted_triggers/kgi_institution_row.txt').read_text())))
+counter = dict(row_rules['kgi_visible_institutions_at_least'])['calc_true_if']
+# EU4 counts the clauses of an unwrapped scope separately. Each icon must count once.
+assert [key for key, _ in counter] == ['amount'] + ['OR'] * 8
+assert dict(counter)['amount'] == '$COUNT$'
+slots = [key for key, kind in layout_widgets if key.startswith('kgi_institution_slot_') and kind == 'windowType']
+assert slots == [f'kgi_institution_slot_{i}' for i in range(9)]
+sprite_types = dict(parse_all(TOKENS.findall((mod/'interface/kgi_council.gfx').read_text())))['spriteTypes']
+sprite = dict(dict(sprite_types)['spriteType'])
+assert sprite['name'] == '"GFX_kgi_council"'
+texture = (mod/sprite['texturefile'].strip('"')).read_bytes()
+assert texture[:4] == b'DDS ' and struct.unpack_from('<II',texture,12) == (40,41)
 bindings = parse_all(TOKENS.findall((mod/'common/custom_gui/kgi_panel.txt').read_text()))
 gui_types = {'custom_window':'windowType','custom_button':'guiButtonType','custom_text_box':'instantTextBoxType'}
 assert sorted(layout_widgets) == sorted((dict(fields)['name'],gui_types[kind]) for kind,fields in bindings)

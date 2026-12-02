@@ -732,11 +732,132 @@ guiTypes = {
 				format = center
 			}
 		}
-	guiButtonType = {
-        name = "kgi_panel_entry" scripted = yes position = { x = 12 y = 164 }
-        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_71"
-        buttonText = "kgi_panel_entry_label" buttonFont = "vic_18" clicksound = click
+	windowType = {
+    name = "kgi_institution_slot_0" scripted = yes orientation = "LOWER_RIGHT"
+    position = { x = -362 y = -57 } size = { x = 47 y = 58 } moveable = 0
+    iconType = { name = "kgi_institution_bg" spriteType = "GFX_menubar_floating_bg"
+        position = { x = 0 y = 22 } alwaystransparent = yes }
+    instantTextBoxType = { name = "kgi_institution_authority_0" scripted = yes text = "kgi_institution_authority_0"
+        position = { x = -2 y = 40 } font = "vic_18" format = centre
+        maxWidth = 50 maxHeight = 32 borderSize = { x = 0 y = 0 } alwaystransparent = yes }
+    guiButtonType = {
+        name = "kgi_panel_entry_0" scripted = yes position = { x = 2 y = 0 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_kgi_council"
+         clicksound = click
     }
+}
+windowType = {
+    name = "kgi_institution_slot_1" scripted = yes orientation = "LOWER_RIGHT"
+    position = { x = -407 y = -57 } size = { x = 47 y = 58 } moveable = 0
+    iconType = { name = "kgi_institution_bg" spriteType = "GFX_menubar_floating_bg"
+        position = { x = 0 y = 22 } alwaystransparent = yes }
+    instantTextBoxType = { name = "kgi_institution_authority_1" scripted = yes text = "kgi_institution_authority_1"
+        position = { x = -2 y = 40 } font = "vic_18" format = centre
+        maxWidth = 50 maxHeight = 32 borderSize = { x = 0 y = 0 } alwaystransparent = yes }
+    guiButtonType = {
+        name = "kgi_panel_entry_1" scripted = yes position = { x = 2 y = 0 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_kgi_council"
+         clicksound = click
+    }
+}
+windowType = {
+    name = "kgi_institution_slot_2" scripted = yes orientation = "LOWER_RIGHT"
+    position = { x = -452 y = -57 } size = { x = 47 y = 58 } moveable = 0
+    iconType = { name = "kgi_institution_bg" spriteType = "GFX_menubar_floating_bg"
+        position = { x = 0 y = 22 } alwaystransparent = yes }
+    instantTextBoxType = { name = "kgi_institution_authority_2" scripted = yes text = "kgi_institution_authority_2"
+        position = { x = -2 y = 40 } font = "vic_18" format = centre
+        maxWidth = 50 maxHeight = 32 borderSize = { x = 0 y = 0 } alwaystransparent = yes }
+    guiButtonType = {
+        name = "kgi_panel_entry_2" scripted = yes position = { x = 2 y = 0 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_kgi_council"
+         clicksound = click
+    }
+}
+windowType = {
+    name = "kgi_institution_slot_3" scripted = yes orientation = "LOWER_RIGHT"
+    position = { x = -497 y = -57 } size = { x = 47 y = 58 } moveable = 0
+    iconType = { name = "kgi_institution_bg" spriteType = "GFX_menubar_floating_bg"
+        position = { x = 0 y = 22 } alwaystransparent = yes }
+    instantTextBoxType = { name = "kgi_institution_authority_3" scripted = yes text = "kgi_institution_authority_3"
+        position = { x = -2 y = 40 } font = "vic_18" format = centre
+        maxWidth = 50 maxHeight = 32 borderSize = { x = 0 y = 0 } alwaystransparent = yes }
+    guiButtonType = {
+        name = "kgi_panel_entry_3" scripted = yes position = { x = 2 y = 0 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_kgi_council"
+         clicksound = click
+    }
+}
+windowType = {
+    name = "kgi_institution_slot_4" scripted = yes orientation = "LOWER_RIGHT"
+    position = { x = -542 y = -57 } size = { x = 47 y = 58 } moveable = 0
+    iconType = { name = "kgi_institution_bg" spriteType = "GFX_menubar_floating_bg"
+        position = { x = 0 y = 22 } alwaystransparent = yes }
+    instantTextBoxType = { name = "kgi_institution_authority_4" scripted = yes text = "kgi_institution_authority_4"
+        position = { x = -2 y = 40 } font = "vic_18" format = centre
+        maxWidth = 50 maxHeight = 32 borderSize = { x = 0 y = 0 } alwaystransparent = yes }
+    guiButtonType = {
+        name = "kgi_panel_entry_4" scripted = yes position = { x = 2 y = 0 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_kgi_council"
+         clicksound = click
+    }
+}
+windowType = {
+    name = "kgi_institution_slot_5" scripted = yes orientation = "LOWER_RIGHT"
+    position = { x = -587 y = -57 } size = { x = 47 y = 58 } moveable = 0
+    iconType = { name = "kgi_institution_bg" spriteType = "GFX_menubar_floating_bg"
+        position = { x = 0 y = 22 } alwaystransparent = yes }
+    instantTextBoxType = { name = "kgi_institution_authority_5" scripted = yes text = "kgi_institution_authority_5"
+        position = { x = -2 y = 40 } font = "vic_18" format = centre
+        maxWidth = 50 maxHeight = 32 borderSize = { x = 0 y = 0 } alwaystransparent = yes }
+    guiButtonType = {
+        name = "kgi_panel_entry_5" scripted = yes position = { x = 2 y = 0 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_kgi_council"
+         clicksound = click
+    }
+}
+windowType = {
+    name = "kgi_institution_slot_6" scripted = yes orientation = "LOWER_RIGHT"
+    position = { x = -632 y = -57 } size = { x = 47 y = 58 } moveable = 0
+    iconType = { name = "kgi_institution_bg" spriteType = "GFX_menubar_floating_bg"
+        position = { x = 0 y = 22 } alwaystransparent = yes }
+    instantTextBoxType = { name = "kgi_institution_authority_6" scripted = yes text = "kgi_institution_authority_6"
+        position = { x = -2 y = 40 } font = "vic_18" format = centre
+        maxWidth = 50 maxHeight = 32 borderSize = { x = 0 y = 0 } alwaystransparent = yes }
+    guiButtonType = {
+        name = "kgi_panel_entry_6" scripted = yes position = { x = 2 y = 0 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_kgi_council"
+         clicksound = click
+    }
+}
+windowType = {
+    name = "kgi_institution_slot_7" scripted = yes orientation = "LOWER_RIGHT"
+    position = { x = -677 y = -57 } size = { x = 47 y = 58 } moveable = 0
+    iconType = { name = "kgi_institution_bg" spriteType = "GFX_menubar_floating_bg"
+        position = { x = 0 y = 22 } alwaystransparent = yes }
+    instantTextBoxType = { name = "kgi_institution_authority_7" scripted = yes text = "kgi_institution_authority_7"
+        position = { x = -2 y = 40 } font = "vic_18" format = centre
+        maxWidth = 50 maxHeight = 32 borderSize = { x = 0 y = 0 } alwaystransparent = yes }
+    guiButtonType = {
+        name = "kgi_panel_entry_7" scripted = yes position = { x = 2 y = 0 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_kgi_council"
+         clicksound = click
+    }
+}
+windowType = {
+    name = "kgi_institution_slot_8" scripted = yes orientation = "LOWER_RIGHT"
+    position = { x = -722 y = -57 } size = { x = 47 y = 58 } moveable = 0
+    iconType = { name = "kgi_institution_bg" spriteType = "GFX_menubar_floating_bg"
+        position = { x = 0 y = 22 } alwaystransparent = yes }
+    instantTextBoxType = { name = "kgi_institution_authority_8" scripted = yes text = "kgi_institution_authority_8"
+        position = { x = -2 y = 40 } font = "vic_18" format = centre
+        maxWidth = 50 maxHeight = 32 borderSize = { x = 0 y = 0 } alwaystransparent = yes }
+    guiButtonType = {
+        name = "kgi_panel_entry_8" scripted = yes position = { x = 2 y = 0 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_kgi_council"
+         clicksound = click
+    }
+}
 windowType = {
     name = "kgi_panel_window" scripted = yes position = { x = 154 y = 78 }
     size = { x = 584 y = 620 } orientation = "UPPER_LEFT" moveable = 0 fullScreen = no
@@ -749,7 +870,7 @@ instantTextBoxType = {
 guiButtonType = {
         name = "kgi_panel_close" scripted = yes position = { x = 529 y = 16 }
         orientation = "UPPER_LEFT" quadTextureSprite = "GFX_button_close"
-        buttonText = "kgi_panel_close_label" buttonFont = "vic_18" clicksound = click
+         clicksound = click
     }
 instantTextBoxType = {
         name = "kgi_panel_authority_heading"  position = { x = 33 y = 82 }

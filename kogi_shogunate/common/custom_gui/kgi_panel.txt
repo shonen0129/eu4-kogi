@@ -1,38 +1,236 @@
-custom_button = {
-    name = kgi_panel_entry
+custom_window = {
+    name = kgi_institution_slot_0
     potential = {
-        OR = {
-            kgi_court = yes
-            AND = {
-                is_subject_of_type = daimyo_vassal
-                overlord = { kgi_court = yes }
-            }
+        kgi_institution_member = yes
+        NOT = {
+            kgi_visible_institutions_at_least = { COUNT = 1 }
         }
-        NOT = { has_country_flag = kgi_panel_open }
     }
-    trigger = { always = yes }
+}
+
+custom_button = {
+    name = kgi_panel_entry_0
+    potential = { always = yes }
+    trigger = {}
     effect = {
-        if = {
-            limit = { kgi_court = yes }
-            kgi_count_support = yes
-        }
-        set_country_flag = kgi_panel_open
+        hidden_effect = { kgi_toggle_panel = yes }
     }
     tooltip = kgi_panel_entry_tt
 }
 
+custom_text_box = {
+    name = kgi_institution_authority_0
+    potential = { always = yes }
+}
+
+custom_window = {
+    name = kgi_institution_slot_1
+    potential = {
+        kgi_institution_member = yes
+        kgi_visible_institutions_at_least = { COUNT = 1 }
+        NOT = {
+            kgi_visible_institutions_at_least = { COUNT = 2 }
+        }
+    }
+}
+
+custom_button = {
+    name = kgi_panel_entry_1
+    potential = { always = yes }
+    trigger = {}
+    effect = {
+        hidden_effect = { kgi_toggle_panel = yes }
+    }
+    tooltip = kgi_panel_entry_tt
+}
+
+custom_text_box = {
+    name = kgi_institution_authority_1
+    potential = { always = yes }
+}
+
+custom_window = {
+    name = kgi_institution_slot_2
+    potential = {
+        kgi_institution_member = yes
+        kgi_visible_institutions_at_least = { COUNT = 2 }
+        NOT = {
+            kgi_visible_institutions_at_least = { COUNT = 3 }
+        }
+    }
+}
+
+custom_button = {
+    name = kgi_panel_entry_2
+    potential = { always = yes }
+    trigger = {}
+    effect = {
+        hidden_effect = { kgi_toggle_panel = yes }
+    }
+    tooltip = kgi_panel_entry_tt
+}
+
+custom_text_box = {
+    name = kgi_institution_authority_2
+    potential = { always = yes }
+}
+
+custom_window = {
+    name = kgi_institution_slot_3
+    potential = {
+        kgi_institution_member = yes
+        kgi_visible_institutions_at_least = { COUNT = 3 }
+        NOT = {
+            kgi_visible_institutions_at_least = { COUNT = 4 }
+        }
+    }
+}
+
+custom_button = {
+    name = kgi_panel_entry_3
+    potential = { always = yes }
+    trigger = {}
+    effect = {
+        hidden_effect = { kgi_toggle_panel = yes }
+    }
+    tooltip = kgi_panel_entry_tt
+}
+
+custom_text_box = {
+    name = kgi_institution_authority_3
+    potential = { always = yes }
+}
+
+custom_window = {
+    name = kgi_institution_slot_4
+    potential = {
+        kgi_institution_member = yes
+        kgi_visible_institutions_at_least = { COUNT = 4 }
+        NOT = {
+            kgi_visible_institutions_at_least = { COUNT = 5 }
+        }
+    }
+}
+
+custom_button = {
+    name = kgi_panel_entry_4
+    potential = { always = yes }
+    trigger = {}
+    effect = {
+        hidden_effect = { kgi_toggle_panel = yes }
+    }
+    tooltip = kgi_panel_entry_tt
+}
+
+custom_text_box = {
+    name = kgi_institution_authority_4
+    potential = { always = yes }
+}
+
+custom_window = {
+    name = kgi_institution_slot_5
+    potential = {
+        kgi_institution_member = yes
+        kgi_visible_institutions_at_least = { COUNT = 5 }
+        NOT = {
+            kgi_visible_institutions_at_least = { COUNT = 6 }
+        }
+    }
+}
+
+custom_button = {
+    name = kgi_panel_entry_5
+    potential = { always = yes }
+    trigger = {}
+    effect = {
+        hidden_effect = { kgi_toggle_panel = yes }
+    }
+    tooltip = kgi_panel_entry_tt
+}
+
+custom_text_box = {
+    name = kgi_institution_authority_5
+    potential = { always = yes }
+}
+
+custom_window = {
+    name = kgi_institution_slot_6
+    potential = {
+        kgi_institution_member = yes
+        kgi_visible_institutions_at_least = { COUNT = 6 }
+        NOT = {
+            kgi_visible_institutions_at_least = { COUNT = 7 }
+        }
+    }
+}
+
+custom_button = {
+    name = kgi_panel_entry_6
+    potential = { always = yes }
+    trigger = {}
+    effect = {
+        hidden_effect = { kgi_toggle_panel = yes }
+    }
+    tooltip = kgi_panel_entry_tt
+}
+
+custom_text_box = {
+    name = kgi_institution_authority_6
+    potential = { always = yes }
+}
+
+custom_window = {
+    name = kgi_institution_slot_7
+    potential = {
+        kgi_institution_member = yes
+        kgi_visible_institutions_at_least = { COUNT = 7 }
+        NOT = {
+            kgi_visible_institutions_at_least = { COUNT = 8 }
+        }
+    }
+}
+
+custom_button = {
+    name = kgi_panel_entry_7
+    potential = { always = yes }
+    trigger = {}
+    effect = {
+        hidden_effect = { kgi_toggle_panel = yes }
+    }
+    tooltip = kgi_panel_entry_tt
+}
+
+custom_text_box = {
+    name = kgi_institution_authority_7
+    potential = { always = yes }
+}
+
+custom_window = {
+    name = kgi_institution_slot_8
+    potential = {
+        kgi_institution_member = yes
+        kgi_visible_institutions_at_least = { COUNT = 8 }
+    }
+}
+
+custom_button = {
+    name = kgi_panel_entry_8
+    potential = { always = yes }
+    trigger = {}
+    effect = {
+        hidden_effect = { kgi_toggle_panel = yes }
+    }
+    tooltip = kgi_panel_entry_tt
+}
+
+custom_text_box = {
+    name = kgi_institution_authority_8
+    potential = { always = yes }
+}
+
 custom_window = {
     name = kgi_panel_window
-    potential = {
-        OR = {
-            kgi_court = yes
-            AND = {
-                is_subject_of_type = daimyo_vassal
-                overlord = { kgi_court = yes }
-            }
-        }
-        has_country_flag = kgi_panel_open
-    }
+    potential = { kgi_institution_member = yes has_country_flag = kgi_panel_open }
 }
 
 custom_button = {

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="41" height="40" viewBox="0 0 82 80">
+  <defs>
+    <radialGradient id="lacquer" cx="35%" cy="12%" r="88%">
+      <stop stop-color="#ae5349"/><stop offset=".36" stop-color="#7b302c"/>
+      <stop offset=".77" stop-color="#552021"/><stop offset="1" stop-color="#31161b"/>
+    </radialGradient>
+    <linearGradient id="bronze" x1="0%" y1="0%" x2="85%" y2="80%">
+      <stop stop-color="#fff0ab"/><stop offset=".29" stop-color="#e7c77a"/>
+      <stop offset=".55" stop-color="#cba25d"/><stop offset="1" stop-color="#a26e36"/>
+    </linearGradient>
+  </defs>
+  <!-- The outer rim and side studs come from the game's institution button strip. -->
+  <circle cx="41" cy="39.5" r="30.2" fill="url(#lacquer)"/>
+  <g transform="rotate(23 41 40)" stroke-linejoin="round">
+    <path d="M38.6 44h5v16q-2.5 3-5 0z" fill="url(#bronze)" stroke="#43271a" stroke-width="2"/>
+    <path d="M40 61q-6 4-2 8m4-8q5 2 3 6" fill="none" stroke="#d7ab64" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M41 49c-9-1-17-5-17-12 0-4 3-7 7-9 2-1 2-3 0-5-5-6 0-13 10-15 10 2 15 9 10 15-2 2-2 4 0 5 4 2 7 5 7 9 0 7-8 11-17 12z"
+          fill="url(#bronze)" stroke="#52301f" stroke-width="2.4"/>
+    <path d="M41 11v36" stroke="#946332" stroke-width="2.3"/>
+    <path d="M43 13v32" stroke="#f9df96" stroke-width="1.2"/>
+    <circle cx="34" cy="20" r="3.7" fill="#965c32"/>
+    <path d="M51 33a5.5 5.5 0 1 1-7 6 6 6 0 0 0 7-6z" fill="#895029"/>
+    <path d="M39 53l4-1m-4 5 4-1" stroke="#82572c" stroke-width="2"/>
+  </g>
+</svg>
