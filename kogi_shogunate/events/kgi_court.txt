@@ -69,7 +69,18 @@ country_event = {
             }
         }
         event_target:kgi_host = {
-            capital_scope = { save_event_target_as = kgi_site }
+            if = {
+                limit = {
+                    capital_scope = { region = japan_region }
+                }
+                capital_scope = { save_event_target_as = kgi_site }
+            }
+            else = {
+                random_owned_province = {
+                    limit = { region = japan_region }
+                    save_event_target_as = kgi_site
+                }
+            }
             random_owned_province = {
                 limit = { region = japan_region has_port = yes }
                 save_event_target_as = kgi_port_site

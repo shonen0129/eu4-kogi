@@ -26,7 +26,9 @@ choose='''save_event_target_as = kgi_lord
         random_subject_country = { limit = { kgi_domestic = yes has_country_flag = kgi_volunteer_flag } save_event_target_as = kgi_host } }
     else = { random_subject_country = { limit = { kgi_domestic = yes } save_event_target_as = kgi_host } }
     event_target:kgi_host = {
-        capital_scope = { save_event_target_as = kgi_site }
+        if = { limit = { capital_scope = { region = japan_region } }
+            capital_scope = { save_event_target_as = kgi_site } }
+        else = { random_owned_province = { limit = { region = japan_region } save_event_target_as = kgi_site } }
         random_owned_province = { limit = { region = japan_region has_port = yes } save_event_target_as = kgi_port_site }
     }'''
 projects=[('port','港と航路を整える','event_target:kgi_port_site','交易力＋35%'),('store','蔵を設ける','event_target:kgi_site','不穏度－2・人的資源＋15%'),('road','街道と宿駅を整える','event_target:kgi_site','友軍の移動速度・補給限界＋20%')]
@@ -34,7 +36,7 @@ opts=[]
 for index,(code,title,site,bonus) in enumerate(projects):
     opts.append((title+'（'+bonus+'）','exists = event_target:kgi_port_site' if code=='port' else '',site+' = { save_event_target_as = kgi_worksite } country_event = { id = kogi.'+str(11+index)+' }',1))
 opts.append(('今回は見送る。','','',0))
-event(10,'五年の評定','奉行候補は[kgi_host.GetName]。港の普請には日本地方の港が必要。蔵・街道は奉行の本拠[kgi_site.GetName]が対象となる。',opts,choose,trigger='kgi_court = yes')
+event(10,'五年の評定','奉行候補は[kgi_host.GetName]。蔵・街道の候補地は同家の所領[kgi_site.GetName]。港の普請には日本地方に同家の港が必要となる。',opts,choose,trigger='kgi_court = yes')
 for index,(code,title,site,bonus) in enumerate(projects):
     started='''1020 = { set_province_flag = kgi_council_date }
         if = { limit = { event_target:kgi_host = { has_country_flag = kgi_last_host } }

@@ -37,6 +37,7 @@ kgi_scan_fronts = {
     every_war_enemy_country = {
         limit = {
             NOT = { capital_scope = { region = japan_region } }
+            NOT = { AND = { kgi_domestic = yes is_subject_of = event_target:kgi_lord } }
             NOT = { has_country_flag = kgi_front }
             OR = {
                 is_in_war = { attacker_leader = THIS defenders = event_target:kgi_lord }

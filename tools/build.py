@@ -67,7 +67,7 @@ def action(key,title,desc,visible,allow,effect):
 def authority(n):
     return '1020 = { kgi_change_authority = { AMOUNT = '+str(n)+' } }'
 
-descriptor = 'name="Kogi - Shogunate of Japan"\nversion="0.1.2"\nsupported_version="1.37.5.0"\ntags={ "Gameplay" "Events" }\n'
+descriptor = 'name="Kogi - Shogunate of Japan"\nversion="0.1.3"\nsupported_version="1.37.5.0"\ntags={ "Gameplay" "Events" }\n'
 write('descriptor.mod',descriptor)
 (out/'kogi_shogunate.mod').write_text(descriptor+'path="mod/kogi_shogunate"\n')
 

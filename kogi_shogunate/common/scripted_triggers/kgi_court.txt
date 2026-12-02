@@ -4,7 +4,7 @@ kgi_court = { kgi_shogun = yes has_global_flag = kgi_edict }
 
 kgi_domestic = {
     is_subject_of_type = daimyo_vassal
-    capital_scope = { region = japan_region }
+    any_owned_province = { region = japan_region }
 }
 
 # Current country = daimyo. $LORD$ is the shogun.
@@ -127,7 +127,12 @@ kgi_proclamation_ready = {
     }
     custom_trigger_tooltip = {
         tooltip = kgi_majority_tt
-        check_variable = { which = kgi_support value = 3 }
+        OR = {
+            NOT = {
+                check_variable = { which = kgi_houses value = 3 }
+            }
+            check_variable = { which = kgi_support value = 3 }
+        }
         check_variable = { which = kgi_sworn_margin value = 0 }
     }
 }
