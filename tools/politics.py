@@ -1,3 +1,5 @@
+from typing import NamedTuple
+
 write('common/event_modifiers/kgi_court.txt','''
 kgi_port = { province_trade_power_modifier = 0.35 }
 kgi_road = { local_friendly_movement_speed = 0.20 supply_limit_modifier = 0.20 }
@@ -108,20 +110,66 @@ event(80,'五年の評定 ― 直臣を普請奉行に任じる',
     '幕府の直臣に委ねる普請を選ぶ。任命と同時に幕府の蔵から着手金30ダカットを出す。二年後の検分で支払う恩賞は10ダカット。港は選んだ地域に直轄の港があるときに選べる。', retainer_options,
     trigger='kgi_can_appoint_retainer = yes')
 panel_action('kgi_open_stores','備蓄蔵を開く','荒廃度5以上の自領にある公儀の蔵を開き、荒廃を10軽減する。備蓄を消費する。','OR = { kgi_court = yes AND = { is_subject_of_type = daimyo_vassal overlord = { kgi_court = yes } } } any_owned_province = { has_province_modifier = kgi_store }','any_owned_province = { has_province_modifier = kgi_store devastation = 5 }','random_owned_province = { limit = { has_province_modifier = kgi_store devastation = 5 } remove_province_modifier = kgi_store add_devastation = -10 }', '1')
-# Reform votes reflect the proposal being considered.
-for i,(name,bonus) in enumerate([
-    ('所領安堵帳を整える','現在の大名領を登録する。安堵を破る裁定には権威の代償が生じる。'),
-    ('諸家の軍役を定める','幕府の陸軍扶養限界＋5%。遠征の軍役を金納できる。'),
-    ('武家諸法度を公布する','裁定に背いた家への譴責・過料が可能になる。'),
-    ('幕藩体制を確立する','幕府の外交評判＋1、属国収入＋10%。大名を保ったまま改革を完成させる。')
-],1):
-    req='1020 = { check_variable = { which = kgi_reforms value = '+str(i-1)+' } NOT = { check_variable = { which = kgi_reforms value = '+str(i)+' } } }'
-    cond='1020 = { check_variable = { which = kgi_projects value = '+str(i)+' } check_variable = { which = kgi_authority value = '+str(50+i*5)+' } } OR = { check_variable = { which = kgi_balance value = 1 } 1020 = { check_variable = { which = kgi_authority value = 80 } } }'
-    eff='if = { limit = { NOT = { check_variable = { which = kgi_balance value = 1 } } } every_subject_country = { limit = { kgi_domestic = yes NOT = { kgi_votes_for_reform = yes } } add_liberty_desire = 10 } } 1020 = { change_variable = { which = kgi_reforms value = 1 } kgi_change_authority = { AMOUNT = -10 } }'
-    if i==1: eff+=' every_subject_country = { limit = { kgi_domestic = yes } every_owned_province = { limit = { region = japan_region } set_province_flag = kgi_title_@ROOT } }'
-    if i==2: eff+=' add_country_modifier = { name = kgi_service duration = -1 }'
-    if i==4: eff+=' add_country_modifier = { name = kgi_compact duration = -1 }'
-    panel_action('kgi_reform_'+str(i),name,bonus+' 完了事業'+str(i)+'件、権威'+str(50+i*5)+'。賛成 [Root.kgi_votes.GetValue]／[Root.kgi_houses.GetValue] 家。過半数支持が必要。権威80で断行可能（反対家の独立欲求＋10）。施行に権威10を消費。','kgi_court = yes '+req,cond,'hidden_effect = { kgi_count_support = yes } if = { limit = { '+cond+' } '+eff+' kgi_count_support = yes }','1',True)
+# The council rows, AI decisions and enactment effects use the same reform definitions.
+class Reform(NamedTuple):
+    title: str
+    decision: str
+    projects: int
+    authority: int
+    benefit: str
+    effect: str = ''
+
+reforms = [
+    Reform('所領安堵帳', '所領安堵帳を整える', 1, 55,
+           '国内大名が現在所有する日本地方の州を安堵する。安堵を破る引き渡し裁定で権威－5。',
+           'every_subject_country = { limit = { kgi_domestic = yes } every_owned_province = { limit = { region = japan_region } set_province_flag = kgi_title_@ROOT } }'),
+    Reform('諸家の軍役', '諸家の軍役を定める', 2, 60,
+           '幕府の陸軍扶養限界＋5%。遠征の軍役を命じられた大名は15ダカットで金納できる。',
+           'add_country_modifier = { name = kgi_service duration = -1 }'),
+    Reform('武家諸法度', '武家諸法度を公布する', 3, 65,
+           '裁定を拒んだ国内大名を譴責し、その家に10ダカットの過料を科せる。'),
+    Reform('幕藩体制', '幕藩体制を確立する', 4, 70,
+           '幕府の外交評判＋1、属国収入＋10%。',
+           'add_country_modifier = { name = kgi_compact duration = -1 }'),
+]
+override_authority = 80
+reform_cost = 10
+opposition_penalty = 10
+reform_effects = []
+for stage, reform in enumerate(reforms, 1):
+    key = f'kgi_reform_{stage}'
+    previous = f'is_variable_equal = {{ which = kgi_reforms value = {stage-1} }}'
+    potential = f'kgi_court = yes 1020 = {{ {previous} }}'
+    allow = f'''1020 = {{
+        check_variable = {{ which = kgi_projects value = {reform.projects} }}
+        check_variable = {{ which = kgi_authority value = {reform.authority} }}
+    }}
+    OR = {{ kgi_reform_needs_override = no 1020 = {{ check_variable = {{ which = kgi_authority value = {override_authority} }} }} }}'''
+    # Recount before committing; a normal click must never penalize opponents if the vote changed.
+    enact = f'kgi_enact_reform_{stage}'
+    reform_effects.append(f'''{enact} = {{
+        kgi_count_support = yes
+        if = {{
+            limit = {{ {potential} {allow} kgi_reform_needs_override = $OVERRIDE$ }}
+            if = {{ limit = {{ kgi_reform_needs_override = yes }}
+                every_subject_country = {{
+                    limit = {{ kgi_domestic = yes NOT = {{ kgi_votes_for_reform = {{ LORD = PREV }} }} }}
+                    add_liberty_desire = {opposition_penalty}
+                }}
+            }}
+            1020 = {{ change_variable = {{ which = kgi_reforms value = 1 }} kgi_change_authority = {{ AMOUNT = -{reform_cost} }} }}
+            {reform.effect}
+            kgi_count_support = yes
+        }}
+    }}''')
+    details = (f'完了した普請{reform.projects}件以上、権威{reform.authority}以上で施行。'
+               f'国内大名の過半数が賛成するか、国内大名が0家なら通常施行。'
+               f'過半数に届かない場合は権威{override_authority}以上で断行でき、反対家の独立欲求＋{opposition_penalty}。'
+               f'いずれも権威{reform_cost}を消費する。')
+    ai_effect = (f'if = {{ limit = {{ kgi_reform_needs_override = yes }} {enact} = {{ OVERRIDE = yes }} }} '
+                 f'else = {{ {enact} = {{ OVERRIDE = no }} }}')
+    panel_action(key, reform.decision, reform.benefit+' '+details, potential, allow, ai_effect, '1', True)
+write('common/scripted_effects/kgi_reforms.txt', '\n'.join(reform_effects))
 
 # Boundary suits use a specific defendant and a real, eligible province. Recheck at execution.
 claim='region = japan_region is_capital = no OR = { is_core = ROOT is_claim = ROOT } any_neighbor_province = { owned_by = ROOT } NOT = { has_province_modifier = kgi_settlement }'

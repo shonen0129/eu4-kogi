@@ -84,16 +84,21 @@ kgi_votes_for_reform = {
     NOT = { has_country_modifier = kgi_defiance }
     OR = {
         AND = { 1020 = { NOT = { check_variable = { which = kgi_reforms value = 1 } } }
-            OR = { NOT = { num_of_cities = 4 } kgi_supporter = { LORD = ROOT } } }
+            OR = { NOT = { num_of_cities = 4 } kgi_supporter = { LORD = $LORD$ } } }
         AND = { 1020 = { is_variable_equal = { which = kgi_reforms value = 1 } }
             NOT = { liberty_desire = 40 }
             OR = { treasury = 30 has_country_modifier = kgi_honoured } }
         AND = { 1020 = { is_variable_equal = { which = kgi_reforms value = 2 } }
-            OR = { has_country_modifier = kgi_honoured NOT = { num_of_cities = 4 } has_opinion = { who = ROOT value = 100 } } }
+            OR = { has_country_modifier = kgi_honoured NOT = { num_of_cities = 4 } has_opinion = { who = $LORD$ value = 100 } } }
         AND = { 1020 = { is_variable_equal = { which = kgi_reforms value = 3 } }
             NOT = { liberty_desire = 35 }
-            OR = { has_country_modifier = kgi_honoured has_opinion = { who = ROOT value = 85 } } }
+            OR = { has_country_modifier = kgi_honoured has_opinion = { who = $LORD$ value = 85 } } }
     }
+}
+# Country scope: the shogun. A tie or a minority needs an override only if there are voters.
+kgi_reform_needs_override = {
+    check_variable = { which = kgi_houses value = 1 }
+    NOT = { check_variable = { which = kgi_balance value = 1 } }
 }
 # Diplomatic action scopes: ROOT = actor, FROM = recipient.
 kgi_private_war = {
@@ -178,20 +183,20 @@ kgi_count_support = {
     set_variable = { which = kgi_balance value = 0 }
     every_subject_country = {
         limit = { kgi_domestic = yes }
-        if = { limit = { kgi_votes_for_reform = yes }
-            ROOT = { change_variable = { which = kgi_votes value = 1 } change_variable = { which = kgi_balance value = 1 } }
+        if = { limit = { kgi_votes_for_reform = { LORD = PREV } }
+            PREV = { change_variable = { which = kgi_votes value = 1 } change_variable = { which = kgi_balance value = 1 } }
         }
-        else = { ROOT = { change_variable = { which = kgi_balance value = -1 } } }
-        ROOT = { change_variable = { which = kgi_houses value = 1 } }
+        else = { PREV = { change_variable = { which = kgi_balance value = -1 } } }
+        PREV = { change_variable = { which = kgi_houses value = 1 } }
         if = {
-            limit = { kgi_sworn_house = { LORD = ROOT } }
-            ROOT = {
+            limit = { kgi_sworn_house = { LORD = PREV } }
+            PREV = {
                 change_variable = { which = kgi_support value = 1 }
                 change_variable = { which = kgi_sworn_margin value = 1 }
             }
         }
         # signed - 2 * unsigned >= 0 means at least two thirds have signed.
-        else = { ROOT = { change_variable = { which = kgi_sworn_margin value = -2 } } }
+        else = { PREV = { change_variable = { which = kgi_sworn_margin value = -2 } } }
     }
     if = {
         limit = { kgi_preparing_edict = yes }

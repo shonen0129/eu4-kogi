@@ -39,32 +39,34 @@ kgi_count_support = {
     every_subject_country = {
         limit = { kgi_domestic = yes }
         if = {
-            limit = { kgi_votes_for_reform = yes }
-            ROOT = {
+            limit = {
+                kgi_votes_for_reform = { LORD = PREV }
+            }
+            PREV = {
                 change_variable = { which = kgi_votes value = 1 }
                 change_variable = { which = kgi_balance value = 1 }
             }
         }
         else = {
-            ROOT = {
+            PREV = {
                 change_variable = { which = kgi_balance value = -1 }
             }
         }
-        ROOT = {
+        PREV = {
             change_variable = { which = kgi_houses value = 1 }
         }
         if = {
             limit = {
-                kgi_sworn_house = { LORD = ROOT }
+                kgi_sworn_house = { LORD = PREV }
             }
-            ROOT = {
+            PREV = {
                 change_variable = { which = kgi_support value = 1 }
                 change_variable = { which = kgi_sworn_margin value = 1 }
             }
         }
         # signed - 2 * unsigned >= 0 means at least two thirds have signed.
         else = {
-            ROOT = {
+            PREV = {
                 change_variable = { which = kgi_sworn_margin value = -2 }
             }
         }

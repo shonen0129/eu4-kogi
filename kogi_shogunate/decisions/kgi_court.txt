@@ -96,10 +96,7 @@ country_decisions = {
             ai = yes
             kgi_court = yes
             1020 = {
-                check_variable = { which = kgi_reforms value = 0 }
-                NOT = {
-                    check_variable = { which = kgi_reforms value = 1 }
-                }
+                is_variable_equal = { which = kgi_reforms value = 0 }
             }
         }
         allow = {
@@ -108,53 +105,19 @@ country_decisions = {
                 check_variable = { which = kgi_authority value = 55 }
             }
             OR = {
-                check_variable = { which = kgi_balance value = 1 }
+                kgi_reform_needs_override = no
                 1020 = {
                     check_variable = { which = kgi_authority value = 80 }
                 }
             }
         }
         effect = {
-            hidden_effect = { kgi_count_support = yes }
             if = {
-                limit = {
-                    1020 = {
-                        check_variable = { which = kgi_projects value = 1 }
-                        check_variable = { which = kgi_authority value = 55 }
-                    }
-                    OR = {
-                        check_variable = { which = kgi_balance value = 1 }
-                        1020 = {
-                            check_variable = { which = kgi_authority value = 80 }
-                        }
-                    }
-                }
-                if = {
-                    limit = {
-                        NOT = {
-                            check_variable = { which = kgi_balance value = 1 }
-                        }
-                    }
-                    every_subject_country = {
-                        limit = {
-                            kgi_domestic = yes
-                            NOT = { kgi_votes_for_reform = yes }
-                        }
-                        add_liberty_desire = 10
-                    }
-                }
-                1020 = {
-                    change_variable = { which = kgi_reforms value = 1 }
-                    kgi_change_authority = { AMOUNT = -10 }
-                }
-                every_subject_country = {
-                    limit = { kgi_domestic = yes }
-                    every_owned_province = {
-                        limit = { region = japan_region }
-                        set_province_flag = kgi_title_@ROOT
-                    }
-                }
-                kgi_count_support = yes
+                limit = { kgi_reform_needs_override = yes }
+                kgi_enact_reform_1 = { OVERRIDE = yes }
+            }
+            else = {
+                kgi_enact_reform_1 = { OVERRIDE = no }
             }
         }
         ai_will_do = { factor = 1 }
@@ -165,10 +128,7 @@ country_decisions = {
             ai = yes
             kgi_court = yes
             1020 = {
-                check_variable = { which = kgi_reforms value = 1 }
-                NOT = {
-                    check_variable = { which = kgi_reforms value = 2 }
-                }
+                is_variable_equal = { which = kgi_reforms value = 1 }
             }
         }
         allow = {
@@ -177,47 +137,19 @@ country_decisions = {
                 check_variable = { which = kgi_authority value = 60 }
             }
             OR = {
-                check_variable = { which = kgi_balance value = 1 }
+                kgi_reform_needs_override = no
                 1020 = {
                     check_variable = { which = kgi_authority value = 80 }
                 }
             }
         }
         effect = {
-            hidden_effect = { kgi_count_support = yes }
             if = {
-                limit = {
-                    1020 = {
-                        check_variable = { which = kgi_projects value = 2 }
-                        check_variable = { which = kgi_authority value = 60 }
-                    }
-                    OR = {
-                        check_variable = { which = kgi_balance value = 1 }
-                        1020 = {
-                            check_variable = { which = kgi_authority value = 80 }
-                        }
-                    }
-                }
-                if = {
-                    limit = {
-                        NOT = {
-                            check_variable = { which = kgi_balance value = 1 }
-                        }
-                    }
-                    every_subject_country = {
-                        limit = {
-                            kgi_domestic = yes
-                            NOT = { kgi_votes_for_reform = yes }
-                        }
-                        add_liberty_desire = 10
-                    }
-                }
-                1020 = {
-                    change_variable = { which = kgi_reforms value = 1 }
-                    kgi_change_authority = { AMOUNT = -10 }
-                }
-                add_country_modifier = { name = kgi_service duration = -1 }
-                kgi_count_support = yes
+                limit = { kgi_reform_needs_override = yes }
+                kgi_enact_reform_2 = { OVERRIDE = yes }
+            }
+            else = {
+                kgi_enact_reform_2 = { OVERRIDE = no }
             }
         }
         ai_will_do = { factor = 1 }
@@ -228,10 +160,7 @@ country_decisions = {
             ai = yes
             kgi_court = yes
             1020 = {
-                check_variable = { which = kgi_reforms value = 2 }
-                NOT = {
-                    check_variable = { which = kgi_reforms value = 3 }
-                }
+                is_variable_equal = { which = kgi_reforms value = 2 }
             }
         }
         allow = {
@@ -240,46 +169,19 @@ country_decisions = {
                 check_variable = { which = kgi_authority value = 65 }
             }
             OR = {
-                check_variable = { which = kgi_balance value = 1 }
+                kgi_reform_needs_override = no
                 1020 = {
                     check_variable = { which = kgi_authority value = 80 }
                 }
             }
         }
         effect = {
-            hidden_effect = { kgi_count_support = yes }
             if = {
-                limit = {
-                    1020 = {
-                        check_variable = { which = kgi_projects value = 3 }
-                        check_variable = { which = kgi_authority value = 65 }
-                    }
-                    OR = {
-                        check_variable = { which = kgi_balance value = 1 }
-                        1020 = {
-                            check_variable = { which = kgi_authority value = 80 }
-                        }
-                    }
-                }
-                if = {
-                    limit = {
-                        NOT = {
-                            check_variable = { which = kgi_balance value = 1 }
-                        }
-                    }
-                    every_subject_country = {
-                        limit = {
-                            kgi_domestic = yes
-                            NOT = { kgi_votes_for_reform = yes }
-                        }
-                        add_liberty_desire = 10
-                    }
-                }
-                1020 = {
-                    change_variable = { which = kgi_reforms value = 1 }
-                    kgi_change_authority = { AMOUNT = -10 }
-                }
-                kgi_count_support = yes
+                limit = { kgi_reform_needs_override = yes }
+                kgi_enact_reform_3 = { OVERRIDE = yes }
+            }
+            else = {
+                kgi_enact_reform_3 = { OVERRIDE = no }
             }
         }
         ai_will_do = { factor = 1 }
@@ -290,10 +192,7 @@ country_decisions = {
             ai = yes
             kgi_court = yes
             1020 = {
-                check_variable = { which = kgi_reforms value = 3 }
-                NOT = {
-                    check_variable = { which = kgi_reforms value = 4 }
-                }
+                is_variable_equal = { which = kgi_reforms value = 3 }
             }
         }
         allow = {
@@ -302,47 +201,19 @@ country_decisions = {
                 check_variable = { which = kgi_authority value = 70 }
             }
             OR = {
-                check_variable = { which = kgi_balance value = 1 }
+                kgi_reform_needs_override = no
                 1020 = {
                     check_variable = { which = kgi_authority value = 80 }
                 }
             }
         }
         effect = {
-            hidden_effect = { kgi_count_support = yes }
             if = {
-                limit = {
-                    1020 = {
-                        check_variable = { which = kgi_projects value = 4 }
-                        check_variable = { which = kgi_authority value = 70 }
-                    }
-                    OR = {
-                        check_variable = { which = kgi_balance value = 1 }
-                        1020 = {
-                            check_variable = { which = kgi_authority value = 80 }
-                        }
-                    }
-                }
-                if = {
-                    limit = {
-                        NOT = {
-                            check_variable = { which = kgi_balance value = 1 }
-                        }
-                    }
-                    every_subject_country = {
-                        limit = {
-                            kgi_domestic = yes
-                            NOT = { kgi_votes_for_reform = yes }
-                        }
-                        add_liberty_desire = 10
-                    }
-                }
-                1020 = {
-                    change_variable = { which = kgi_reforms value = 1 }
-                    kgi_change_authority = { AMOUNT = -10 }
-                }
-                add_country_modifier = { name = kgi_compact duration = -1 }
-                kgi_count_support = yes
+                limit = { kgi_reform_needs_override = yes }
+                kgi_enact_reform_4 = { OVERRIDE = yes }
+            }
+            else = {
+                kgi_enact_reform_4 = { OVERRIDE = no }
             }
         }
         ai_will_do = { factor = 1 }

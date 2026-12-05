@@ -263,6 +263,47 @@ custom_text_box = {
             NOT = {
                 check_variable = { which = kgi_reforms value = 4 }
             }
+            owner = {
+                check_variable = { which = kgi_houses value = 1 }
+            }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_panel_no_voters
+    potential = {
+        1020 = {
+            NOT = {
+                check_variable = { which = kgi_reforms value = 4 }
+            }
+            owner = {
+                NOT = {
+                    check_variable = { which = kgi_houses value = 1 }
+                }
+            }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_panel_stage_1_cost
+    potential = {
+        NOT = {
+            1020 = {
+                is_variable_equal = { which = kgi_reforms value = 0 }
+                owner = { kgi_reform_needs_override = yes }
+            }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_panel_stage_1_override_cost
+    potential = {
+        1020 = {
+            is_variable_equal = { which = kgi_reforms value = 0 }
+            owner = { kgi_reform_needs_override = yes }
         }
     }
 }
@@ -291,11 +332,9 @@ custom_button = {
     potential = {
         kgi_court = yes
         1020 = {
-            check_variable = { which = kgi_reforms value = 0 }
-            NOT = {
-                check_variable = { which = kgi_reforms value = 1 }
-            }
+            is_variable_equal = { which = kgi_reforms value = 0 }
         }
+        kgi_reform_needs_override = no
     }
     trigger = {
         1020 = {
@@ -303,77 +342,65 @@ custom_button = {
             check_variable = { which = kgi_authority value = 55 }
         }
         OR = {
-            check_variable = { which = kgi_balance value = 1 }
+            kgi_reform_needs_override = no
             1020 = {
                 check_variable = { which = kgi_authority value = 80 }
             }
         }
     }
     effect = {
-        if = {
-            limit = {
-                kgi_court = yes
-                1020 = {
-                    check_variable = { which = kgi_reforms value = 0 }
-                    NOT = {
-                        check_variable = { which = kgi_reforms value = 1 }
-                    }
-                }
-                1020 = {
-                    check_variable = { which = kgi_projects value = 1 }
-                    check_variable = { which = kgi_authority value = 55 }
-                }
-                OR = {
-                    check_variable = { which = kgi_balance value = 1 }
-                    1020 = {
-                        check_variable = { which = kgi_authority value = 80 }
-                    }
-                }
-            }
-            hidden_effect = { kgi_count_support = yes }
-            if = {
-                limit = {
-                    1020 = {
-                        check_variable = { which = kgi_projects value = 1 }
-                        check_variable = { which = kgi_authority value = 55 }
-                    }
-                    OR = {
-                        check_variable = { which = kgi_balance value = 1 }
-                        1020 = {
-                            check_variable = { which = kgi_authority value = 80 }
-                        }
-                    }
-                }
-                if = {
-                    limit = {
-                        NOT = {
-                            check_variable = { which = kgi_balance value = 1 }
-                        }
-                    }
-                    every_subject_country = {
-                        limit = {
-                            kgi_domestic = yes
-                            NOT = { kgi_votes_for_reform = yes }
-                        }
-                        add_liberty_desire = 10
-                    }
-                }
-                1020 = {
-                    change_variable = { which = kgi_reforms value = 1 }
-                    kgi_change_authority = { AMOUNT = -10 }
-                }
-                every_subject_country = {
-                    limit = { kgi_domestic = yes }
-                    every_owned_province = {
-                        limit = { region = japan_region }
-                        set_province_flag = kgi_title_@ROOT
-                    }
-                }
-                kgi_count_support = yes
+        kgi_enact_reform_1 = { OVERRIDE = no }
+    }
+    tooltip = kgi_reform_1_desc
+}
+
+custom_button = {
+    name = kgi_reform_1_override_gui
+    potential = {
+        kgi_court = yes
+        1020 = {
+            is_variable_equal = { which = kgi_reforms value = 0 }
+        }
+        kgi_reform_needs_override = yes
+    }
+    trigger = {
+        1020 = {
+            check_variable = { which = kgi_projects value = 1 }
+            check_variable = { which = kgi_authority value = 55 }
+        }
+        OR = {
+            kgi_reform_needs_override = no
+            1020 = {
+                check_variable = { which = kgi_authority value = 80 }
             }
         }
     }
+    effect = {
+        kgi_enact_reform_1 = { OVERRIDE = yes }
+    }
     tooltip = kgi_reform_1_desc
+}
+
+custom_text_box = {
+    name = kgi_panel_stage_2_cost
+    potential = {
+        NOT = {
+            1020 = {
+                is_variable_equal = { which = kgi_reforms value = 1 }
+                owner = { kgi_reform_needs_override = yes }
+            }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_panel_stage_2_override_cost
+    potential = {
+        1020 = {
+            is_variable_equal = { which = kgi_reforms value = 1 }
+            owner = { kgi_reform_needs_override = yes }
+        }
+    }
 }
 
 custom_text_box = {
@@ -411,11 +438,9 @@ custom_button = {
     potential = {
         kgi_court = yes
         1020 = {
-            check_variable = { which = kgi_reforms value = 1 }
-            NOT = {
-                check_variable = { which = kgi_reforms value = 2 }
-            }
+            is_variable_equal = { which = kgi_reforms value = 1 }
         }
+        kgi_reform_needs_override = no
     }
     trigger = {
         1020 = {
@@ -423,71 +448,65 @@ custom_button = {
             check_variable = { which = kgi_authority value = 60 }
         }
         OR = {
-            check_variable = { which = kgi_balance value = 1 }
+            kgi_reform_needs_override = no
             1020 = {
                 check_variable = { which = kgi_authority value = 80 }
             }
         }
     }
     effect = {
-        if = {
-            limit = {
-                kgi_court = yes
-                1020 = {
-                    check_variable = { which = kgi_reforms value = 1 }
-                    NOT = {
-                        check_variable = { which = kgi_reforms value = 2 }
-                    }
-                }
-                1020 = {
-                    check_variable = { which = kgi_projects value = 2 }
-                    check_variable = { which = kgi_authority value = 60 }
-                }
-                OR = {
-                    check_variable = { which = kgi_balance value = 1 }
-                    1020 = {
-                        check_variable = { which = kgi_authority value = 80 }
-                    }
-                }
-            }
-            hidden_effect = { kgi_count_support = yes }
-            if = {
-                limit = {
-                    1020 = {
-                        check_variable = { which = kgi_projects value = 2 }
-                        check_variable = { which = kgi_authority value = 60 }
-                    }
-                    OR = {
-                        check_variable = { which = kgi_balance value = 1 }
-                        1020 = {
-                            check_variable = { which = kgi_authority value = 80 }
-                        }
-                    }
-                }
-                if = {
-                    limit = {
-                        NOT = {
-                            check_variable = { which = kgi_balance value = 1 }
-                        }
-                    }
-                    every_subject_country = {
-                        limit = {
-                            kgi_domestic = yes
-                            NOT = { kgi_votes_for_reform = yes }
-                        }
-                        add_liberty_desire = 10
-                    }
-                }
-                1020 = {
-                    change_variable = { which = kgi_reforms value = 1 }
-                    kgi_change_authority = { AMOUNT = -10 }
-                }
-                add_country_modifier = { name = kgi_service duration = -1 }
-                kgi_count_support = yes
+        kgi_enact_reform_2 = { OVERRIDE = no }
+    }
+    tooltip = kgi_reform_2_desc
+}
+
+custom_button = {
+    name = kgi_reform_2_override_gui
+    potential = {
+        kgi_court = yes
+        1020 = {
+            is_variable_equal = { which = kgi_reforms value = 1 }
+        }
+        kgi_reform_needs_override = yes
+    }
+    trigger = {
+        1020 = {
+            check_variable = { which = kgi_projects value = 2 }
+            check_variable = { which = kgi_authority value = 60 }
+        }
+        OR = {
+            kgi_reform_needs_override = no
+            1020 = {
+                check_variable = { which = kgi_authority value = 80 }
             }
         }
     }
+    effect = {
+        kgi_enact_reform_2 = { OVERRIDE = yes }
+    }
     tooltip = kgi_reform_2_desc
+}
+
+custom_text_box = {
+    name = kgi_panel_stage_3_cost
+    potential = {
+        NOT = {
+            1020 = {
+                is_variable_equal = { which = kgi_reforms value = 2 }
+                owner = { kgi_reform_needs_override = yes }
+            }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_panel_stage_3_override_cost
+    potential = {
+        1020 = {
+            is_variable_equal = { which = kgi_reforms value = 2 }
+            owner = { kgi_reform_needs_override = yes }
+        }
+    }
 }
 
 custom_text_box = {
@@ -525,11 +544,9 @@ custom_button = {
     potential = {
         kgi_court = yes
         1020 = {
-            check_variable = { which = kgi_reforms value = 2 }
-            NOT = {
-                check_variable = { which = kgi_reforms value = 3 }
-            }
+            is_variable_equal = { which = kgi_reforms value = 2 }
         }
+        kgi_reform_needs_override = no
     }
     trigger = {
         1020 = {
@@ -537,70 +554,65 @@ custom_button = {
             check_variable = { which = kgi_authority value = 65 }
         }
         OR = {
-            check_variable = { which = kgi_balance value = 1 }
+            kgi_reform_needs_override = no
             1020 = {
                 check_variable = { which = kgi_authority value = 80 }
             }
         }
     }
     effect = {
-        if = {
-            limit = {
-                kgi_court = yes
-                1020 = {
-                    check_variable = { which = kgi_reforms value = 2 }
-                    NOT = {
-                        check_variable = { which = kgi_reforms value = 3 }
-                    }
-                }
-                1020 = {
-                    check_variable = { which = kgi_projects value = 3 }
-                    check_variable = { which = kgi_authority value = 65 }
-                }
-                OR = {
-                    check_variable = { which = kgi_balance value = 1 }
-                    1020 = {
-                        check_variable = { which = kgi_authority value = 80 }
-                    }
-                }
-            }
-            hidden_effect = { kgi_count_support = yes }
-            if = {
-                limit = {
-                    1020 = {
-                        check_variable = { which = kgi_projects value = 3 }
-                        check_variable = { which = kgi_authority value = 65 }
-                    }
-                    OR = {
-                        check_variable = { which = kgi_balance value = 1 }
-                        1020 = {
-                            check_variable = { which = kgi_authority value = 80 }
-                        }
-                    }
-                }
-                if = {
-                    limit = {
-                        NOT = {
-                            check_variable = { which = kgi_balance value = 1 }
-                        }
-                    }
-                    every_subject_country = {
-                        limit = {
-                            kgi_domestic = yes
-                            NOT = { kgi_votes_for_reform = yes }
-                        }
-                        add_liberty_desire = 10
-                    }
-                }
-                1020 = {
-                    change_variable = { which = kgi_reforms value = 1 }
-                    kgi_change_authority = { AMOUNT = -10 }
-                }
-                kgi_count_support = yes
+        kgi_enact_reform_3 = { OVERRIDE = no }
+    }
+    tooltip = kgi_reform_3_desc
+}
+
+custom_button = {
+    name = kgi_reform_3_override_gui
+    potential = {
+        kgi_court = yes
+        1020 = {
+            is_variable_equal = { which = kgi_reforms value = 2 }
+        }
+        kgi_reform_needs_override = yes
+    }
+    trigger = {
+        1020 = {
+            check_variable = { which = kgi_projects value = 3 }
+            check_variable = { which = kgi_authority value = 65 }
+        }
+        OR = {
+            kgi_reform_needs_override = no
+            1020 = {
+                check_variable = { which = kgi_authority value = 80 }
             }
         }
     }
+    effect = {
+        kgi_enact_reform_3 = { OVERRIDE = yes }
+    }
     tooltip = kgi_reform_3_desc
+}
+
+custom_text_box = {
+    name = kgi_panel_stage_4_cost
+    potential = {
+        NOT = {
+            1020 = {
+                is_variable_equal = { which = kgi_reforms value = 3 }
+                owner = { kgi_reform_needs_override = yes }
+            }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_panel_stage_4_override_cost
+    potential = {
+        1020 = {
+            is_variable_equal = { which = kgi_reforms value = 3 }
+            owner = { kgi_reform_needs_override = yes }
+        }
+    }
 }
 
 custom_text_box = {
@@ -638,11 +650,9 @@ custom_button = {
     potential = {
         kgi_court = yes
         1020 = {
-            check_variable = { which = kgi_reforms value = 3 }
-            NOT = {
-                check_variable = { which = kgi_reforms value = 4 }
-            }
+            is_variable_equal = { which = kgi_reforms value = 3 }
         }
+        kgi_reform_needs_override = no
     }
     trigger = {
         1020 = {
@@ -650,69 +660,41 @@ custom_button = {
             check_variable = { which = kgi_authority value = 70 }
         }
         OR = {
-            check_variable = { which = kgi_balance value = 1 }
+            kgi_reform_needs_override = no
             1020 = {
                 check_variable = { which = kgi_authority value = 80 }
             }
         }
     }
     effect = {
-        if = {
-            limit = {
-                kgi_court = yes
-                1020 = {
-                    check_variable = { which = kgi_reforms value = 3 }
-                    NOT = {
-                        check_variable = { which = kgi_reforms value = 4 }
-                    }
-                }
-                1020 = {
-                    check_variable = { which = kgi_projects value = 4 }
-                    check_variable = { which = kgi_authority value = 70 }
-                }
-                OR = {
-                    check_variable = { which = kgi_balance value = 1 }
-                    1020 = {
-                        check_variable = { which = kgi_authority value = 80 }
-                    }
-                }
-            }
-            hidden_effect = { kgi_count_support = yes }
-            if = {
-                limit = {
-                    1020 = {
-                        check_variable = { which = kgi_projects value = 4 }
-                        check_variable = { which = kgi_authority value = 70 }
-                    }
-                    OR = {
-                        check_variable = { which = kgi_balance value = 1 }
-                        1020 = {
-                            check_variable = { which = kgi_authority value = 80 }
-                        }
-                    }
-                }
-                if = {
-                    limit = {
-                        NOT = {
-                            check_variable = { which = kgi_balance value = 1 }
-                        }
-                    }
-                    every_subject_country = {
-                        limit = {
-                            kgi_domestic = yes
-                            NOT = { kgi_votes_for_reform = yes }
-                        }
-                        add_liberty_desire = 10
-                    }
-                }
-                1020 = {
-                    change_variable = { which = kgi_reforms value = 1 }
-                    kgi_change_authority = { AMOUNT = -10 }
-                }
-                add_country_modifier = { name = kgi_compact duration = -1 }
-                kgi_count_support = yes
+        kgi_enact_reform_4 = { OVERRIDE = no }
+    }
+    tooltip = kgi_reform_4_desc
+}
+
+custom_button = {
+    name = kgi_reform_4_override_gui
+    potential = {
+        kgi_court = yes
+        1020 = {
+            is_variable_equal = { which = kgi_reforms value = 3 }
+        }
+        kgi_reform_needs_override = yes
+    }
+    trigger = {
+        1020 = {
+            check_variable = { which = kgi_projects value = 4 }
+            check_variable = { which = kgi_authority value = 70 }
+        }
+        OR = {
+            kgi_reform_needs_override = no
+            1020 = {
+                check_variable = { which = kgi_authority value = 80 }
             }
         }
+    }
+    effect = {
+        kgi_enact_reform_4 = { OVERRIDE = yes }
     }
     tooltip = kgi_reform_4_desc
 }

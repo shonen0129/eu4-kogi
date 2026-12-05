@@ -913,13 +913,23 @@ instantTextBoxType = {
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
+        name = "kgi_panel_no_voters" scripted = yes position = { x = 137 y = 118 }
+        font = "vic_18" text = "kgi_panel_no_voters" format = right maxWidth = 272 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
         name = "kgi_panel_stage_1_title"  position = { x = 29 y = 149 }
         font = "vic_22" text = "kgi_panel_stage_1_title" format = left maxWidth = 115 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_1_cost"  position = { x = 150 y = 152 }
+        name = "kgi_panel_stage_1_cost" scripted = yes position = { x = 150 y = 152 }
         font = "vic_18" text = "kgi_panel_stage_1_cost" format = left maxWidth = 145 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_panel_stage_1_override_cost" scripted = yes position = { x = 150 y = 152 }
+        font = "vic_18" text = "kgi_panel_stage_1_override_cost" format = left maxWidth = 145 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
@@ -937,14 +947,24 @@ guiButtonType = {
         orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
         buttonText = "kgi_reform_1_gui_label" buttonFont = "vic_18" clicksound = click
     }
+guiButtonType = {
+        name = "kgi_reform_1_override_gui" scripted = yes position = { x = 303 y = 146 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_reform_1_override_gui_label" buttonFont = "vic_18" clicksound = click
+    }
 instantTextBoxType = {
         name = "kgi_panel_stage_2_title"  position = { x = 29 y = 185 }
         font = "vic_22" text = "kgi_panel_stage_2_title" format = left maxWidth = 115 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_2_cost"  position = { x = 150 y = 188 }
+        name = "kgi_panel_stage_2_cost" scripted = yes position = { x = 150 y = 188 }
         font = "vic_18" text = "kgi_panel_stage_2_cost" format = left maxWidth = 145 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_panel_stage_2_override_cost" scripted = yes position = { x = 150 y = 188 }
+        font = "vic_18" text = "kgi_panel_stage_2_override_cost" format = left maxWidth = 145 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
@@ -967,14 +987,24 @@ guiButtonType = {
         orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
         buttonText = "kgi_reform_2_gui_label" buttonFont = "vic_18" clicksound = click
     }
+guiButtonType = {
+        name = "kgi_reform_2_override_gui" scripted = yes position = { x = 303 y = 182 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_reform_2_override_gui_label" buttonFont = "vic_18" clicksound = click
+    }
 instantTextBoxType = {
         name = "kgi_panel_stage_3_title"  position = { x = 29 y = 221 }
         font = "vic_22" text = "kgi_panel_stage_3_title" format = left maxWidth = 115 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_3_cost"  position = { x = 150 y = 224 }
+        name = "kgi_panel_stage_3_cost" scripted = yes position = { x = 150 y = 224 }
         font = "vic_18" text = "kgi_panel_stage_3_cost" format = left maxWidth = 145 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_panel_stage_3_override_cost" scripted = yes position = { x = 150 y = 224 }
+        font = "vic_18" text = "kgi_panel_stage_3_override_cost" format = left maxWidth = 145 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
@@ -997,14 +1027,24 @@ guiButtonType = {
         orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
         buttonText = "kgi_reform_3_gui_label" buttonFont = "vic_18" clicksound = click
     }
+guiButtonType = {
+        name = "kgi_reform_3_override_gui" scripted = yes position = { x = 303 y = 218 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_reform_3_override_gui_label" buttonFont = "vic_18" clicksound = click
+    }
 instantTextBoxType = {
         name = "kgi_panel_stage_4_title"  position = { x = 29 y = 257 }
         font = "vic_22" text = "kgi_panel_stage_4_title" format = left maxWidth = 115 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_4_cost"  position = { x = 150 y = 260 }
+        name = "kgi_panel_stage_4_cost" scripted = yes position = { x = 150 y = 260 }
         font = "vic_18" text = "kgi_panel_stage_4_cost" format = left maxWidth = 145 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_panel_stage_4_override_cost" scripted = yes position = { x = 150 y = 260 }
+        font = "vic_18" text = "kgi_panel_stage_4_override_cost" format = left maxWidth = 145 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
@@ -1026,6 +1066,11 @@ guiButtonType = {
         name = "kgi_reform_4_gui" scripted = yes position = { x = 303 y = 254 }
         orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
         buttonText = "kgi_reform_4_gui_label" buttonFont = "vic_18" clicksound = click
+    }
+guiButtonType = {
+        name = "kgi_reform_4_override_gui" scripted = yes position = { x = 303 y = 254 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_reform_4_override_gui_label" buttonFont = "vic_18" clicksound = click
     }
 instantTextBoxType = {
         name = "kgi_panel_vote_rule"  position = { x = 29 y = 291 }

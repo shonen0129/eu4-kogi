@@ -39,7 +39,11 @@ def panel_control(key, label, x, y, sprite='GFX_button_straight_152_32', close=F
 launch_tip = tr('kgi_panel_entry_tt', '公儀評定　権威 [1020.kgi_authority.GetValue]／100。クリックで評定を開閉する。')
 write('common/scripted_effects/kgi_panel.txt', '''kgi_toggle_panel = {
     if = { limit = { has_country_flag = kgi_panel_open } clr_country_flag = kgi_panel_open }
-    else = { if = { limit = { kgi_court = yes } kgi_count_support = yes } set_country_flag = kgi_panel_open }
+    else = {
+        if = { limit = { kgi_court = yes } kgi_count_support = yes }
+        else = { overlord = { kgi_count_support = yes } }
+        set_country_flag = kgi_panel_open
+    }
 }''')
 # Vanilla packs these eight kinds of membership button from right to left.
 # Native government and religious reforms share a button. The revolution target
@@ -112,24 +116,38 @@ for key,title,value,x in [
     panel_text('kgi_panel_'+key+'_value',value,x,72,128,font='vic_29',align='centre',visible='always = yes')
 
 panel_text('kgi_panel_reform_heading','§Y幕府改革§!',29,115,104,font='vic_22')
-panel_text('kgi_panel_votes','次の改革に賛成　[1020.Owner.kgi_votes.GetValue] / [1020.Owner.kgi_houses.GetValue] 家',
-           137,118,272,align='right',visible='1020 = { NOT = { check_variable = { which = kgi_reforms value = 4 } } }')
-for stage,title in enumerate(['所領安堵帳','諸家の軍役','武家諸法度','幕藩体制'],1):
+has_voters = 'check_variable = { which = kgi_houses value = 1 }'
+unfinished = f'NOT = {{ check_variable = {{ which = kgi_reforms value = {len(reforms)} }} }}'
+panel_text('kgi_panel_votes','国内大名の賛成　[1020.Owner.kgi_votes.GetValue] / [1020.Owner.kgi_houses.GetValue] 家（過半数で可決）',
+           137,118,272,align='right',visible=f'1020 = {{ {unfinished} owner = {{ {has_voters} }} }}')
+panel_text('kgi_panel_no_voters','国内大名なし・採決不要',137,118,272,align='right',
+           visible=f'1020 = {{ {unfinished} owner = {{ NOT = {{ {has_voters} }} }} }}')
+for stage, reform in enumerate(reforms, 1):
     y = 149 + (stage-1)*36
     stage_value = f'check_variable = {{ which = kgi_reforms value = {stage} }}'
     previous = f'is_variable_equal = {{ which = kgi_reforms value = {stage-1} }}'
+    override_row = f'1020 = {{ {previous} owner = {{ kgi_reform_needs_override = yes }} }}'
     key = f'kgi_panel_stage_{stage}'
-    panel_text(key+'_title',title,29,y,115,font='vic_22')
-    panel_text(key+'_cost',f'普請 {stage} 件　権威 {50+stage*5}',150,y+3,145)
+    panel_text(key+'_title',reform.title,29,y,115,font='vic_22')
+    panel_text(key+'_cost',f'普請 {reform.projects} 件　権威 {reform.authority}',150,y+3,145,
+               visible=f'NOT = {{ {override_row} }}')
+    panel_text(key+'_override_cost',f'普請 {reform.projects} 件　権威 {override_authority}',150,y+3,145,
+               visible=override_row)
     panel_text(key+'_done','§G施行済§!',300,y+3,110,align='centre',visible=f'1020 = {{ {stage_value} }}')
     if stage>1:
         panel_text(key+'_locked','未解禁',300,y+3,110,align='centre',
                    visible=f'1020 = {{ NOT = {{ check_variable = {{ which = kgi_reforms value = {stage-1} }} }} }}')
-    panel_text(key+'_pending','審議中',300,y+3,110,align='centre',
+    panel_text(key+'_pending','将軍が施行',300,y+3,110,align='centre',
                visible=f'NOT = {{ kgi_court = yes }} 1020 = {{ {previous} }}')
-    panel_control('kgi_reform_'+str(stage),'施行する',303,y-3,'GFX_standard_button_105')
+    action_key = f'kgi_reform_{stage}'
+    potential, allow, _ = panel_actions[action_key]
+    for mode, suffix, caption in [('no', '_gui', '施行する'), ('yes', '_override_gui', '断行する')]:
+        panel_widgets.append(panel_button(action_key+suffix, caption, action_key+'_desc',
+                             potential+' kgi_reform_needs_override = '+mode, allow,
+                             f'kgi_enact_reform_{stage} = {{ OVERRIDE = {mode} }}',
+                             303, y-3, 'GFX_standard_button_105'))
 
-panel_text('kgi_panel_vote_rule','過半数の賛成で可決。権威80で断行可。施行に権威10を消費。',29,291,380)
+panel_text('kgi_panel_vote_rule',f'施行・断行ともに権威{reform_cost}を消費。断行は反対家の独立欲求＋{opposition_penalty}。',29,291,380)
 panel_text('kgi_panel_works_heading','§Y普請と政務§!',29,327,139,font='vic_22')
 panel_text('kgi_panel_due','評定の開催期',171,330,238,align='right',visible='kgi_council_due = yes')
 panel_text('kgi_panel_wait','次の評定は着工から五年後',171,330,238,align='right',visible='NOT = { kgi_council_due = yes }')

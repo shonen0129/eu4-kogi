@@ -115,7 +115,7 @@ kgi_votes_for_reform = {
             }
             OR = {
                 NOT = { num_of_cities = 4 }
-                kgi_supporter = { LORD = ROOT }
+                kgi_supporter = { LORD = $LORD$ }
             }
         }
         AND = {
@@ -132,7 +132,7 @@ kgi_votes_for_reform = {
             OR = {
                 has_country_modifier = kgi_honoured
                 NOT = { num_of_cities = 4 }
-                has_opinion = { who = ROOT value = 100 }
+                has_opinion = { who = $LORD$ value = 100 }
             }
         }
         AND = {
@@ -142,9 +142,17 @@ kgi_votes_for_reform = {
             NOT = { liberty_desire = 35 }
             OR = {
                 has_country_modifier = kgi_honoured
-                has_opinion = { who = ROOT value = 85 }
+                has_opinion = { who = $LORD$ value = 85 }
             }
         }
+    }
+}
+
+# Country scope: the shogun. A tie or a minority needs an override only if there are voters.
+kgi_reform_needs_override = {
+    check_variable = { which = kgi_houses value = 1 }
+    NOT = {
+        check_variable = { which = kgi_balance value = 1 }
     }
 }
 

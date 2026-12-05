@@ -1,0 +1,168 @@
+kgi_enact_reform_1 = {
+    kgi_count_support = yes
+    if = {
+        limit = {
+            kgi_court = yes
+            1020 = {
+                is_variable_equal = { which = kgi_reforms value = 0 }
+            }
+            1020 = {
+                check_variable = { which = kgi_projects value = 1 }
+                check_variable = { which = kgi_authority value = 55 }
+            }
+            OR = {
+                kgi_reform_needs_override = no
+                1020 = {
+                    check_variable = { which = kgi_authority value = 80 }
+                }
+            }
+            kgi_reform_needs_override = $OVERRIDE$
+        }
+        if = {
+            limit = { kgi_reform_needs_override = yes }
+            every_subject_country = {
+                limit = {
+                    kgi_domestic = yes
+                    NOT = {
+                        kgi_votes_for_reform = { LORD = PREV }
+                    }
+                }
+                add_liberty_desire = 10
+            }
+        }
+        1020 = {
+            change_variable = { which = kgi_reforms value = 1 }
+            kgi_change_authority = { AMOUNT = -10 }
+        }
+        every_subject_country = {
+            limit = { kgi_domestic = yes }
+            every_owned_province = {
+                limit = { region = japan_region }
+                set_province_flag = kgi_title_@ROOT
+            }
+        }
+        kgi_count_support = yes
+    }
+}
+
+kgi_enact_reform_2 = {
+    kgi_count_support = yes
+    if = {
+        limit = {
+            kgi_court = yes
+            1020 = {
+                is_variable_equal = { which = kgi_reforms value = 1 }
+            }
+            1020 = {
+                check_variable = { which = kgi_projects value = 2 }
+                check_variable = { which = kgi_authority value = 60 }
+            }
+            OR = {
+                kgi_reform_needs_override = no
+                1020 = {
+                    check_variable = { which = kgi_authority value = 80 }
+                }
+            }
+            kgi_reform_needs_override = $OVERRIDE$
+        }
+        if = {
+            limit = { kgi_reform_needs_override = yes }
+            every_subject_country = {
+                limit = {
+                    kgi_domestic = yes
+                    NOT = {
+                        kgi_votes_for_reform = { LORD = PREV }
+                    }
+                }
+                add_liberty_desire = 10
+            }
+        }
+        1020 = {
+            change_variable = { which = kgi_reforms value = 1 }
+            kgi_change_authority = { AMOUNT = -10 }
+        }
+        add_country_modifier = { name = kgi_service duration = -1 }
+        kgi_count_support = yes
+    }
+}
+
+kgi_enact_reform_3 = {
+    kgi_count_support = yes
+    if = {
+        limit = {
+            kgi_court = yes
+            1020 = {
+                is_variable_equal = { which = kgi_reforms value = 2 }
+            }
+            1020 = {
+                check_variable = { which = kgi_projects value = 3 }
+                check_variable = { which = kgi_authority value = 65 }
+            }
+            OR = {
+                kgi_reform_needs_override = no
+                1020 = {
+                    check_variable = { which = kgi_authority value = 80 }
+                }
+            }
+            kgi_reform_needs_override = $OVERRIDE$
+        }
+        if = {
+            limit = { kgi_reform_needs_override = yes }
+            every_subject_country = {
+                limit = {
+                    kgi_domestic = yes
+                    NOT = {
+                        kgi_votes_for_reform = { LORD = PREV }
+                    }
+                }
+                add_liberty_desire = 10
+            }
+        }
+        1020 = {
+            change_variable = { which = kgi_reforms value = 1 }
+            kgi_change_authority = { AMOUNT = -10 }
+        }
+        kgi_count_support = yes
+    }
+}
+
+kgi_enact_reform_4 = {
+    kgi_count_support = yes
+    if = {
+        limit = {
+            kgi_court = yes
+            1020 = {
+                is_variable_equal = { which = kgi_reforms value = 3 }
+            }
+            1020 = {
+                check_variable = { which = kgi_projects value = 4 }
+                check_variable = { which = kgi_authority value = 70 }
+            }
+            OR = {
+                kgi_reform_needs_override = no
+                1020 = {
+                    check_variable = { which = kgi_authority value = 80 }
+                }
+            }
+            kgi_reform_needs_override = $OVERRIDE$
+        }
+        if = {
+            limit = { kgi_reform_needs_override = yes }
+            every_subject_country = {
+                limit = {
+                    kgi_domestic = yes
+                    NOT = {
+                        kgi_votes_for_reform = { LORD = PREV }
+                    }
+                }
+                add_liberty_desire = 10
+            }
+        }
+        1020 = {
+            change_variable = { which = kgi_reforms value = 1 }
+            kgi_change_authority = { AMOUNT = -10 }
+        }
+        add_country_modifier = { name = kgi_compact duration = -1 }
+        kgi_count_support = yes
+    }
+}
