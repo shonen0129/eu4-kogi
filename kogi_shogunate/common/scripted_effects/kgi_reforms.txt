@@ -1,3 +1,28 @@
+kgi_refresh_court = {
+    kgi_count_support = yes
+    if = {
+        limit = { kgi_court = yes }
+        if = {
+            limit = {
+                1020 = {
+                    check_variable = { which = kgi_reforms value = 2 }
+                }
+                NOT = { has_country_modifier = kgi_service }
+            }
+            add_country_modifier = { name = kgi_service duration = -1 }
+        }
+        if = {
+            limit = {
+                1020 = {
+                    check_variable = { which = kgi_reforms value = 4 }
+                }
+                NOT = { has_country_modifier = kgi_compact }
+            }
+            add_country_modifier = { name = kgi_compact duration = -1 }
+        }
+    }
+}
+
 kgi_enact_reform_1 = {
     kgi_count_support = yes
     if = {
@@ -41,7 +66,7 @@ kgi_enact_reform_1 = {
                 set_province_flag = kgi_title_@ROOT
             }
         }
-        kgi_count_support = yes
+        kgi_refresh_court = yes
     }
 }
 
@@ -81,8 +106,7 @@ kgi_enact_reform_2 = {
             change_variable = { which = kgi_reforms value = 1 }
             kgi_change_authority = { AMOUNT = -10 }
         }
-        add_country_modifier = { name = kgi_service duration = -1 }
-        kgi_count_support = yes
+        kgi_refresh_court = yes
     }
 }
 
@@ -122,7 +146,7 @@ kgi_enact_reform_3 = {
             change_variable = { which = kgi_reforms value = 1 }
             kgi_change_authority = { AMOUNT = -10 }
         }
-        kgi_count_support = yes
+        kgi_refresh_court = yes
     }
 }
 
@@ -162,7 +186,6 @@ kgi_enact_reform_4 = {
             change_variable = { which = kgi_reforms value = 1 }
             kgi_change_authority = { AMOUNT = -10 }
         }
-        add_country_modifier = { name = kgi_compact duration = -1 }
-        kgi_count_support = yes
+        kgi_refresh_court = yes
     }
 }

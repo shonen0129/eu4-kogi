@@ -1778,25 +1778,7 @@ country_event = {
     is_triggered_only = yes
     hidden = yes
     trigger = { kgi_court = yes }
-    immediate = {
-        kgi_count_support = yes
-        if = {
-            limit = {
-                1020 = {
-                    check_variable = { which = kgi_reforms value = 2 }
-                }
-            }
-            add_country_modifier = { name = kgi_service duration = -1 }
-        }
-        if = {
-            limit = {
-                1020 = {
-                    check_variable = { which = kgi_reforms value = 4 }
-                }
-            }
-            add_country_modifier = { name = kgi_compact duration = -1 }
-        }
-    }
+    immediate = { kgi_refresh_court = yes }
     option = {
         name = kogi.31.a
         ai_chance = { factor = 1 }

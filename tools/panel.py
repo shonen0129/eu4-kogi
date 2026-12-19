@@ -23,10 +23,11 @@ def panel_button(key, caption, tip, visible, allow, effect, x, y, sprite, orient
     text = f'buttonText = "{tr(key+"_label", caption)}" buttonFont = "vic_18"' if caption else ''
     gui_rule('custom_button', key, visible,
              f'trigger = {{ {allow} }} effect = {{ {effect} }} tooltip = {tip}')
+    sound = 'clicksound = click' if effect else ''
     return f'''guiButtonType = {{
         name = "{key}" scripted = yes position = {{ x = {x} y = {y} }}
         orientation = "{orientation}" quadTextureSprite = "{sprite}"
-        {text} clicksound = click
+        {text} {sound}
     }}'''
 
 def panel_control(key, label, x, y, sprite='GFX_button_straight_152_32', close=False):
@@ -40,8 +41,8 @@ launch_tip = tr('kgi_panel_entry_tt', '公儀評定　権威 [1020.kgi_authority
 write('common/scripted_effects/kgi_panel.txt', '''kgi_toggle_panel = {
     if = { limit = { has_country_flag = kgi_panel_open } clr_country_flag = kgi_panel_open }
     else = {
-        if = { limit = { kgi_court = yes } kgi_count_support = yes }
-        else = { overlord = { kgi_count_support = yes } }
+        if = { limit = { kgi_court = yes } kgi_refresh_court = yes }
+        else = { overlord = { kgi_refresh_court = yes } }
         set_country_flag = kgi_panel_open
     }
 }''')
@@ -133,7 +134,14 @@ for stage, reform in enumerate(reforms, 1):
                visible=f'NOT = {{ {override_row} }}')
     panel_text(key+'_override_cost',f'普請 {reform.projects} 件　権威 {override_authority}',150,y+3,145,
                visible=override_row)
-    panel_text(key+'_done','§G施行済§!',300,y+3,110,align='centre',visible=f'1020 = {{ {stage_value} }}')
+    completed = f'1020 = {{ {stage_value} }}'
+    panel_text(key+'_done','§G施行済§!',300,y+3,110,align='centre',visible=completed)
+    # EU4 1.37 logs a missing button every frame when a scripted text box receives hover.
+    # Four vanilla 100 x 24 ledger controls cover one completed row without enabling a click.
+    effect_tip = tr(key+'_effect_tt', f'§Y{reform.title}§!\\n{reform.benefit}')
+    for x in (19, 119, 219, 319):
+        panel_widgets.append(panel_button(key+f'_hover_{x}', '', effect_tip, completed,
+                             'hidden_trigger = { always = no }', '', x, y-2, 'GFX_ledger_invisible_button'))
     if stage>1:
         panel_text(key+'_locked','未解禁',300,y+3,110,align='centre',
                    visible=f'1020 = {{ NOT = {{ check_variable = {{ which = kgi_reforms value = {stage-1} }} }} }}')
@@ -142,9 +150,14 @@ for stage, reform in enumerate(reforms, 1):
     action_key = f'kgi_reform_{stage}'
     potential, allow, _ = panel_actions[action_key]
     for mode, suffix, caption in [('no', '_gui', '施行する'), ('yes', '_override_gui', '断行する')]:
+        threshold = override_authority if mode == 'yes' else reform.authority
+        progress = tr(action_key+suffix+'_requirements_tt',
+                      f'完了した普請 [1020.kgi_projects.GetValue] / {reform.projects} 件　権威 [1020.kgi_authority.GetValue] / {threshold}')
+        # Show the actual requirements instead of EU4's automatic breakdown of the vote recount.
         panel_widgets.append(panel_button(action_key+suffix, caption, action_key+'_desc',
-                             potential+' kgi_reform_needs_override = '+mode, allow,
-                             f'kgi_enact_reform_{stage} = {{ OVERRIDE = {mode} }}',
+                             potential+' kgi_reform_needs_override = '+mode,
+                             f'custom_trigger_tooltip = {{ tooltip = {progress} {allow} }}',
+                             f'hidden_effect = {{ kgi_enact_reform_{stage} = {{ OVERRIDE = {mode} }} }}',
                              303, y-3, 'GFX_standard_button_105'))
 
 panel_text('kgi_panel_vote_rule',f'施行・断行ともに権威{reform_cost}を消費。断行は反対家の独立欲求＋{opposition_penalty}。',29,291,380)

@@ -317,6 +317,62 @@ custom_text_box = {
     }
 }
 
+custom_button = {
+    name = kgi_panel_stage_1_hover_19
+    potential = {
+        1020 = {
+            check_variable = { which = kgi_reforms value = 1 }
+        }
+    }
+    trigger = {
+        hidden_trigger = { always = no }
+    }
+    effect = {}
+    tooltip = kgi_panel_stage_1_effect_tt
+}
+
+custom_button = {
+    name = kgi_panel_stage_1_hover_119
+    potential = {
+        1020 = {
+            check_variable = { which = kgi_reforms value = 1 }
+        }
+    }
+    trigger = {
+        hidden_trigger = { always = no }
+    }
+    effect = {}
+    tooltip = kgi_panel_stage_1_effect_tt
+}
+
+custom_button = {
+    name = kgi_panel_stage_1_hover_219
+    potential = {
+        1020 = {
+            check_variable = { which = kgi_reforms value = 1 }
+        }
+    }
+    trigger = {
+        hidden_trigger = { always = no }
+    }
+    effect = {}
+    tooltip = kgi_panel_stage_1_effect_tt
+}
+
+custom_button = {
+    name = kgi_panel_stage_1_hover_319
+    potential = {
+        1020 = {
+            check_variable = { which = kgi_reforms value = 1 }
+        }
+    }
+    trigger = {
+        hidden_trigger = { always = no }
+    }
+    effect = {}
+    tooltip = kgi_panel_stage_1_effect_tt
+}
+
 custom_text_box = {
     name = kgi_panel_stage_1_pending
     potential = {
@@ -337,19 +393,24 @@ custom_button = {
         kgi_reform_needs_override = no
     }
     trigger = {
-        1020 = {
-            check_variable = { which = kgi_projects value = 1 }
-            check_variable = { which = kgi_authority value = 55 }
-        }
-        OR = {
-            kgi_reform_needs_override = no
+        custom_trigger_tooltip = {
+            tooltip = kgi_reform_1_gui_requirements_tt
             1020 = {
-                check_variable = { which = kgi_authority value = 80 }
+                check_variable = { which = kgi_projects value = 1 }
+                check_variable = { which = kgi_authority value = 55 }
+            }
+            OR = {
+                kgi_reform_needs_override = no
+                1020 = {
+                    check_variable = { which = kgi_authority value = 80 }
+                }
             }
         }
     }
     effect = {
-        kgi_enact_reform_1 = { OVERRIDE = no }
+        hidden_effect = {
+            kgi_enact_reform_1 = { OVERRIDE = no }
+        }
     }
     tooltip = kgi_reform_1_desc
 }
@@ -364,19 +425,24 @@ custom_button = {
         kgi_reform_needs_override = yes
     }
     trigger = {
-        1020 = {
-            check_variable = { which = kgi_projects value = 1 }
-            check_variable = { which = kgi_authority value = 55 }
-        }
-        OR = {
-            kgi_reform_needs_override = no
+        custom_trigger_tooltip = {
+            tooltip = kgi_reform_1_override_gui_requirements_tt
             1020 = {
-                check_variable = { which = kgi_authority value = 80 }
+                check_variable = { which = kgi_projects value = 1 }
+                check_variable = { which = kgi_authority value = 55 }
+            }
+            OR = {
+                kgi_reform_needs_override = no
+                1020 = {
+                    check_variable = { which = kgi_authority value = 80 }
+                }
             }
         }
     }
     effect = {
-        kgi_enact_reform_1 = { OVERRIDE = yes }
+        hidden_effect = {
+            kgi_enact_reform_1 = { OVERRIDE = yes }
+        }
     }
     tooltip = kgi_reform_1_desc
 }
@@ -412,6 +478,62 @@ custom_text_box = {
     }
 }
 
+custom_button = {
+    name = kgi_panel_stage_2_hover_19
+    potential = {
+        1020 = {
+            check_variable = { which = kgi_reforms value = 2 }
+        }
+    }
+    trigger = {
+        hidden_trigger = { always = no }
+    }
+    effect = {}
+    tooltip = kgi_panel_stage_2_effect_tt
+}
+
+custom_button = {
+    name = kgi_panel_stage_2_hover_119
+    potential = {
+        1020 = {
+            check_variable = { which = kgi_reforms value = 2 }
+        }
+    }
+    trigger = {
+        hidden_trigger = { always = no }
+    }
+    effect = {}
+    tooltip = kgi_panel_stage_2_effect_tt
+}
+
+custom_button = {
+    name = kgi_panel_stage_2_hover_219
+    potential = {
+        1020 = {
+            check_variable = { which = kgi_reforms value = 2 }
+        }
+    }
+    trigger = {
+        hidden_trigger = { always = no }
+    }
+    effect = {}
+    tooltip = kgi_panel_stage_2_effect_tt
+}
+
+custom_button = {
+    name = kgi_panel_stage_2_hover_319
+    potential = {
+        1020 = {
+            check_variable = { which = kgi_reforms value = 2 }
+        }
+    }
+    trigger = {
+        hidden_trigger = { always = no }
+    }
+    effect = {}
+    tooltip = kgi_panel_stage_2_effect_tt
+}
+
 custom_text_box = {
     name = kgi_panel_stage_2_locked
     potential = {
@@ -443,19 +565,24 @@ custom_button = {
         kgi_reform_needs_override = no
     }
     trigger = {
-        1020 = {
-            check_variable = { which = kgi_projects value = 2 }
-            check_variable = { which = kgi_authority value = 60 }
-        }
-        OR = {
-            kgi_reform_needs_override = no
+        custom_trigger_tooltip = {
+            tooltip = kgi_reform_2_gui_requirements_tt
             1020 = {
-                check_variable = { which = kgi_authority value = 80 }
+                check_variable = { which = kgi_projects value = 2 }
+                check_variable = { which = kgi_authority value = 60 }
+            }
+            OR = {
+                kgi_reform_needs_override = no
+                1020 = {
+                    check_variable = { which = kgi_authority value = 80 }
+                }
             }
         }
     }
     effect = {
-        kgi_enact_reform_2 = { OVERRIDE = no }
+        hidden_effect = {
+            kgi_enact_reform_2 = { OVERRIDE = no }
+        }
     }
     tooltip = kgi_reform_2_desc
 }
@@ -470,19 +597,24 @@ custom_button = {
         kgi_reform_needs_override = yes
     }
     trigger = {
-        1020 = {
-            check_variable = { which = kgi_projects value = 2 }
-            check_variable = { which = kgi_authority value = 60 }
-        }
-        OR = {
-            kgi_reform_needs_override = no
+        custom_trigger_tooltip = {
+            tooltip = kgi_reform_2_override_gui_requirements_tt
             1020 = {
-                check_variable = { which = kgi_authority value = 80 }
+                check_variable = { which = kgi_projects value = 2 }
+                check_variable = { which = kgi_authority value = 60 }
+            }
+            OR = {
+                kgi_reform_needs_override = no
+                1020 = {
+                    check_variable = { which = kgi_authority value = 80 }
+                }
             }
         }
     }
     effect = {
-        kgi_enact_reform_2 = { OVERRIDE = yes }
+        hidden_effect = {
+            kgi_enact_reform_2 = { OVERRIDE = yes }
+        }
     }
     tooltip = kgi_reform_2_desc
 }
@@ -518,6 +650,62 @@ custom_text_box = {
     }
 }
 
+custom_button = {
+    name = kgi_panel_stage_3_hover_19
+    potential = {
+        1020 = {
+            check_variable = { which = kgi_reforms value = 3 }
+        }
+    }
+    trigger = {
+        hidden_trigger = { always = no }
+    }
+    effect = {}
+    tooltip = kgi_panel_stage_3_effect_tt
+}
+
+custom_button = {
+    name = kgi_panel_stage_3_hover_119
+    potential = {
+        1020 = {
+            check_variable = { which = kgi_reforms value = 3 }
+        }
+    }
+    trigger = {
+        hidden_trigger = { always = no }
+    }
+    effect = {}
+    tooltip = kgi_panel_stage_3_effect_tt
+}
+
+custom_button = {
+    name = kgi_panel_stage_3_hover_219
+    potential = {
+        1020 = {
+            check_variable = { which = kgi_reforms value = 3 }
+        }
+    }
+    trigger = {
+        hidden_trigger = { always = no }
+    }
+    effect = {}
+    tooltip = kgi_panel_stage_3_effect_tt
+}
+
+custom_button = {
+    name = kgi_panel_stage_3_hover_319
+    potential = {
+        1020 = {
+            check_variable = { which = kgi_reforms value = 3 }
+        }
+    }
+    trigger = {
+        hidden_trigger = { always = no }
+    }
+    effect = {}
+    tooltip = kgi_panel_stage_3_effect_tt
+}
+
 custom_text_box = {
     name = kgi_panel_stage_3_locked
     potential = {
@@ -549,19 +737,24 @@ custom_button = {
         kgi_reform_needs_override = no
     }
     trigger = {
-        1020 = {
-            check_variable = { which = kgi_projects value = 3 }
-            check_variable = { which = kgi_authority value = 65 }
-        }
-        OR = {
-            kgi_reform_needs_override = no
+        custom_trigger_tooltip = {
+            tooltip = kgi_reform_3_gui_requirements_tt
             1020 = {
-                check_variable = { which = kgi_authority value = 80 }
+                check_variable = { which = kgi_projects value = 3 }
+                check_variable = { which = kgi_authority value = 65 }
+            }
+            OR = {
+                kgi_reform_needs_override = no
+                1020 = {
+                    check_variable = { which = kgi_authority value = 80 }
+                }
             }
         }
     }
     effect = {
-        kgi_enact_reform_3 = { OVERRIDE = no }
+        hidden_effect = {
+            kgi_enact_reform_3 = { OVERRIDE = no }
+        }
     }
     tooltip = kgi_reform_3_desc
 }
@@ -576,19 +769,24 @@ custom_button = {
         kgi_reform_needs_override = yes
     }
     trigger = {
-        1020 = {
-            check_variable = { which = kgi_projects value = 3 }
-            check_variable = { which = kgi_authority value = 65 }
-        }
-        OR = {
-            kgi_reform_needs_override = no
+        custom_trigger_tooltip = {
+            tooltip = kgi_reform_3_override_gui_requirements_tt
             1020 = {
-                check_variable = { which = kgi_authority value = 80 }
+                check_variable = { which = kgi_projects value = 3 }
+                check_variable = { which = kgi_authority value = 65 }
+            }
+            OR = {
+                kgi_reform_needs_override = no
+                1020 = {
+                    check_variable = { which = kgi_authority value = 80 }
+                }
             }
         }
     }
     effect = {
-        kgi_enact_reform_3 = { OVERRIDE = yes }
+        hidden_effect = {
+            kgi_enact_reform_3 = { OVERRIDE = yes }
+        }
     }
     tooltip = kgi_reform_3_desc
 }
@@ -624,6 +822,62 @@ custom_text_box = {
     }
 }
 
+custom_button = {
+    name = kgi_panel_stage_4_hover_19
+    potential = {
+        1020 = {
+            check_variable = { which = kgi_reforms value = 4 }
+        }
+    }
+    trigger = {
+        hidden_trigger = { always = no }
+    }
+    effect = {}
+    tooltip = kgi_panel_stage_4_effect_tt
+}
+
+custom_button = {
+    name = kgi_panel_stage_4_hover_119
+    potential = {
+        1020 = {
+            check_variable = { which = kgi_reforms value = 4 }
+        }
+    }
+    trigger = {
+        hidden_trigger = { always = no }
+    }
+    effect = {}
+    tooltip = kgi_panel_stage_4_effect_tt
+}
+
+custom_button = {
+    name = kgi_panel_stage_4_hover_219
+    potential = {
+        1020 = {
+            check_variable = { which = kgi_reforms value = 4 }
+        }
+    }
+    trigger = {
+        hidden_trigger = { always = no }
+    }
+    effect = {}
+    tooltip = kgi_panel_stage_4_effect_tt
+}
+
+custom_button = {
+    name = kgi_panel_stage_4_hover_319
+    potential = {
+        1020 = {
+            check_variable = { which = kgi_reforms value = 4 }
+        }
+    }
+    trigger = {
+        hidden_trigger = { always = no }
+    }
+    effect = {}
+    tooltip = kgi_panel_stage_4_effect_tt
+}
+
 custom_text_box = {
     name = kgi_panel_stage_4_locked
     potential = {
@@ -655,19 +909,24 @@ custom_button = {
         kgi_reform_needs_override = no
     }
     trigger = {
-        1020 = {
-            check_variable = { which = kgi_projects value = 4 }
-            check_variable = { which = kgi_authority value = 70 }
-        }
-        OR = {
-            kgi_reform_needs_override = no
+        custom_trigger_tooltip = {
+            tooltip = kgi_reform_4_gui_requirements_tt
             1020 = {
-                check_variable = { which = kgi_authority value = 80 }
+                check_variable = { which = kgi_projects value = 4 }
+                check_variable = { which = kgi_authority value = 70 }
+            }
+            OR = {
+                kgi_reform_needs_override = no
+                1020 = {
+                    check_variable = { which = kgi_authority value = 80 }
+                }
             }
         }
     }
     effect = {
-        kgi_enact_reform_4 = { OVERRIDE = no }
+        hidden_effect = {
+            kgi_enact_reform_4 = { OVERRIDE = no }
+        }
     }
     tooltip = kgi_reform_4_desc
 }
@@ -682,19 +941,24 @@ custom_button = {
         kgi_reform_needs_override = yes
     }
     trigger = {
-        1020 = {
-            check_variable = { which = kgi_projects value = 4 }
-            check_variable = { which = kgi_authority value = 70 }
-        }
-        OR = {
-            kgi_reform_needs_override = no
+        custom_trigger_tooltip = {
+            tooltip = kgi_reform_4_override_gui_requirements_tt
             1020 = {
-                check_variable = { which = kgi_authority value = 80 }
+                check_variable = { which = kgi_projects value = 4 }
+                check_variable = { which = kgi_authority value = 70 }
+            }
+            OR = {
+                kgi_reform_needs_override = no
+                1020 = {
+                    check_variable = { which = kgi_authority value = 80 }
+                }
             }
         }
     }
     effect = {
-        kgi_enact_reform_4 = { OVERRIDE = yes }
+        hidden_effect = {
+            kgi_enact_reform_4 = { OVERRIDE = yes }
+        }
     }
     tooltip = kgi_reform_4_desc
 }

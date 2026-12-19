@@ -1,14 +1,14 @@
 on_startup = {
     if = {
         limit = { kgi_shogun = yes }
-        kgi_count_support = yes
+        kgi_refresh_court = yes
     }
 }
 
 on_monthly_pulse = {
     if = {
         limit = { kgi_shogun = yes }
-        kgi_count_support = yes
+        kgi_refresh_court = yes
     }
     if = {
         limit = { kgi_court = yes is_at_war = yes }
@@ -117,6 +117,18 @@ on_province_owner_change = {
             if = {
                 limit = { has_country_modifier = kgi_compact }
                 remove_country_modifier = kgi_compact
+            }
+        }
+        # Carry the existing register across a change of shogun, including through an interregnum.
+        if = {
+            limit = {
+                check_variable = { which = kgi_reforms value = 1 }
+            }
+            owner = {
+                japan_region = {
+                    limit = { has_province_flag = kgi_title_@FROM }
+                    set_province_flag = kgi_title_@PREV
+                }
             }
         }
         owner = {

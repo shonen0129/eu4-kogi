@@ -117,25 +117,43 @@ class Reform(NamedTuple):
     projects: int
     authority: int
     benefit: str
-    effect: str = ''
+    on_enact: str = ''
+    modifier: str = ''
 
 reforms = [
     Reform('所領安堵帳', '所領安堵帳を整える', 1, 55,
-           '国内大名が現在所有する日本地方の州を安堵する。安堵を破る引き渡し裁定で権威－5。',
-           'every_subject_country = { limit = { kgi_domestic = yes } every_owned_province = { limit = { region = japan_region } set_province_flag = kgi_title_@ROOT } }'),
+           '施行時に国内大名が持つ日本地方の州を安堵する。安堵した州の引き渡しを執行すると権威－5。施行時に国内大名が0家なら対象州なし。',
+           on_enact='every_subject_country = { limit = { kgi_domestic = yes } every_owned_province = { limit = { region = japan_region } set_province_flag = kgi_title_@ROOT } }'),
     Reform('諸家の軍役', '諸家の軍役を定める', 2, 60,
-           '幕府の陸軍扶養限界＋5%。遠征の軍役を命じられた大名は15ダカットで金納できる。',
-           'add_country_modifier = { name = kgi_service duration = -1 }'),
+           '幕府の陸軍扶養限界＋5%（軍役帳）。遠征の軍役を命じられた大名は15ダカットで金納できる。',
+           modifier='kgi_service'),
     Reform('武家諸法度', '武家諸法度を公布する', 3, 65,
-           '裁定を拒んだ国内大名を譴責し、その家に10ダカットの過料を科せる。'),
+           '外交行動「法度違反を譴責する」を解禁。裁定を拒んだ国内大名の不服従を解き、過料10ダカットを徴収できる。'),
     Reform('幕藩体制', '幕藩体制を確立する', 4, 70,
            '幕府の外交評判＋1、属国収入＋10%。',
-           'add_country_modifier = { name = kgi_compact duration = -1 }'),
+           modifier='kgi_compact'),
 ]
 override_authority = 80
 reform_cost = 10
 opposition_penalty = 10
-reform_effects = []
+# Restore only missing standing bonuses. Land registration and enactment costs are one-off.
+bonuses = []
+for stage, reform in enumerate(reforms, 1):
+    if reform.modifier:
+        bonuses.append(f'''if = {{
+            limit = {{
+                1020 = {{ check_variable = {{ which = kgi_reforms value = {stage} }} }}
+                NOT = {{ has_country_modifier = {reform.modifier} }}
+            }}
+            add_country_modifier = {{ name = {reform.modifier} duration = -1 }}
+        }}''')
+reform_effects = ['''kgi_refresh_court = {
+    kgi_count_support = yes
+    if = {
+        limit = { kgi_court = yes }
+        ''' + '\n'.join(bonuses) + '''
+    }
+}''']
 for stage, reform in enumerate(reforms, 1):
     key = f'kgi_reform_{stage}'
     previous = f'is_variable_equal = {{ which = kgi_reforms value = {stage-1} }}'
@@ -158,8 +176,8 @@ for stage, reform in enumerate(reforms, 1):
                 }}
             }}
             1020 = {{ change_variable = {{ which = kgi_reforms value = 1 }} kgi_change_authority = {{ AMOUNT = -{reform_cost} }} }}
-            {reform.effect}
-            kgi_count_support = yes
+            {reform.on_enact}
+            kgi_refresh_court = yes
         }}
     }}''')
     details = (f'完了した普請{reform.projects}件以上、権威{reform.authority}以上で施行。'

@@ -937,6 +937,26 @@ instantTextBoxType = {
         font = "vic_18" text = "kgi_panel_stage_1_done" format = centre maxWidth = 110 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
+guiButtonType = {
+        name = "kgi_panel_stage_1_hover_19" scripted = yes position = { x = 19 y = 147 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_ledger_invisible_button"
+
+    }
+guiButtonType = {
+        name = "kgi_panel_stage_1_hover_119" scripted = yes position = { x = 119 y = 147 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_ledger_invisible_button"
+
+    }
+guiButtonType = {
+        name = "kgi_panel_stage_1_hover_219" scripted = yes position = { x = 219 y = 147 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_ledger_invisible_button"
+
+    }
+guiButtonType = {
+        name = "kgi_panel_stage_1_hover_319" scripted = yes position = { x = 319 y = 147 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_ledger_invisible_button"
+
+    }
 instantTextBoxType = {
         name = "kgi_panel_stage_1_pending" scripted = yes position = { x = 300 y = 152 }
         font = "vic_18" text = "kgi_panel_stage_1_pending" format = centre maxWidth = 110 maxHeight = 34
@@ -971,6 +991,26 @@ instantTextBoxType = {
         name = "kgi_panel_stage_2_done" scripted = yes position = { x = 300 y = 188 }
         font = "vic_18" text = "kgi_panel_stage_2_done" format = centre maxWidth = 110 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+guiButtonType = {
+        name = "kgi_panel_stage_2_hover_19" scripted = yes position = { x = 19 y = 183 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_ledger_invisible_button"
+
+    }
+guiButtonType = {
+        name = "kgi_panel_stage_2_hover_119" scripted = yes position = { x = 119 y = 183 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_ledger_invisible_button"
+
+    }
+guiButtonType = {
+        name = "kgi_panel_stage_2_hover_219" scripted = yes position = { x = 219 y = 183 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_ledger_invisible_button"
+
+    }
+guiButtonType = {
+        name = "kgi_panel_stage_2_hover_319" scripted = yes position = { x = 319 y = 183 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_ledger_invisible_button"
+
     }
 instantTextBoxType = {
         name = "kgi_panel_stage_2_locked" scripted = yes position = { x = 300 y = 188 }
@@ -1012,6 +1052,26 @@ instantTextBoxType = {
         font = "vic_18" text = "kgi_panel_stage_3_done" format = centre maxWidth = 110 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
+guiButtonType = {
+        name = "kgi_panel_stage_3_hover_19" scripted = yes position = { x = 19 y = 219 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_ledger_invisible_button"
+
+    }
+guiButtonType = {
+        name = "kgi_panel_stage_3_hover_119" scripted = yes position = { x = 119 y = 219 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_ledger_invisible_button"
+
+    }
+guiButtonType = {
+        name = "kgi_panel_stage_3_hover_219" scripted = yes position = { x = 219 y = 219 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_ledger_invisible_button"
+
+    }
+guiButtonType = {
+        name = "kgi_panel_stage_3_hover_319" scripted = yes position = { x = 319 y = 219 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_ledger_invisible_button"
+
+    }
 instantTextBoxType = {
         name = "kgi_panel_stage_3_locked" scripted = yes position = { x = 300 y = 224 }
         font = "vic_18" text = "kgi_panel_stage_3_locked" format = centre maxWidth = 110 maxHeight = 34
@@ -1051,6 +1111,26 @@ instantTextBoxType = {
         name = "kgi_panel_stage_4_done" scripted = yes position = { x = 300 y = 260 }
         font = "vic_18" text = "kgi_panel_stage_4_done" format = centre maxWidth = 110 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+guiButtonType = {
+        name = "kgi_panel_stage_4_hover_19" scripted = yes position = { x = 19 y = 255 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_ledger_invisible_button"
+
+    }
+guiButtonType = {
+        name = "kgi_panel_stage_4_hover_119" scripted = yes position = { x = 119 y = 255 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_ledger_invisible_button"
+
+    }
+guiButtonType = {
+        name = "kgi_panel_stage_4_hover_219" scripted = yes position = { x = 219 y = 255 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_ledger_invisible_button"
+
+    }
+guiButtonType = {
+        name = "kgi_panel_stage_4_hover_319" scripted = yes position = { x = 319 y = 255 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_ledger_invisible_button"
+
     }
 instantTextBoxType = {
         name = "kgi_panel_stage_4_locked" scripted = yes position = { x = 300 y = 260 }

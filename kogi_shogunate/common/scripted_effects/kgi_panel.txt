@@ -6,10 +6,10 @@ kgi_toggle_panel = {
     else = {
         if = {
             limit = { kgi_court = yes }
-            kgi_count_support = yes
+            kgi_refresh_court = yes
         }
         else = {
-            overlord = { kgi_count_support = yes }
+            overlord = { kgi_refresh_court = yes }
         }
         set_country_flag = kgi_panel_open
     }

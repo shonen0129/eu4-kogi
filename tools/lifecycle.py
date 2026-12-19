@@ -1,9 +1,9 @@
 write('common/on_actions/kgi_court.txt','''
 on_startup = {
-    if = { limit = { kgi_shogun = yes } kgi_count_support = yes }
+    if = { limit = { kgi_shogun = yes } kgi_refresh_court = yes }
 }
 on_monthly_pulse = {
-    if = { limit = { kgi_shogun = yes } kgi_count_support = yes }
+    if = { limit = { kgi_shogun = yes } kgi_refresh_court = yes }
     if = { limit = { kgi_court = yes is_at_war = yes } country_event = { id = kogi.49 } }
 }
 on_yearly_pulse = {
@@ -40,15 +40,21 @@ on_province_owner_change = {
             if = { limit = { has_country_modifier = kgi_service } remove_country_modifier = kgi_service }
             if = { limit = { has_country_modifier = kgi_compact } remove_country_modifier = kgi_compact }
         }
+        # Carry the existing register across a change of shogun, including through an interregnum.
+        if = { limit = { check_variable = { which = kgi_reforms value = 1 } }
+            owner = {
+                japan_region = {
+                    limit = { has_province_flag = kgi_title_@FROM }
+                    set_province_flag = kgi_title_@PREV
+                }
+            }
+        }
         owner = { country_event = { id = kogi.31 days = 1 } }
     }
 }
 ''')
-event(31,'新幕府への引き継ぎ','京都の帳面と施行済みの改革を引き継ぐ。',[],hidden=True,trigger='kgi_court = yes',immediate='''
-    kgi_count_support = yes
-    if = { limit = { 1020 = { check_variable = { which = kgi_reforms value = 2 } } } add_country_modifier = { name = kgi_service duration = -1 } }
-    if = { limit = { 1020 = { check_variable = { which = kgi_reforms value = 4 } } } add_country_modifier = { name = kgi_compact duration = -1 } }
-''')
+event(31,'新幕府への引き継ぎ','京都の帳面と施行済みの改革を引き継ぐ。',[],hidden=True,
+      trigger='kgi_court = yes',immediate='kgi_refresh_court = yes')
 # AI can initiate a suit even though it does not send arbitrary custom diplomatic actions.
 event(24,'領地の訴え','大名は近隣の係争州を評定に送る。',[],hidden=True,
       trigger='kgi_domestic = yes overlord = { kgi_court = yes } NOT = { has_country_modifier = kgi_petition_timer }',
