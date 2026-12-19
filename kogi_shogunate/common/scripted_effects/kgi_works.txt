@@ -46,6 +46,20 @@ kgi_pick_worksites = {
                 save_event_target_as = kgi_site
             }
         }
+        # Prefer an undeveloped site for the once-per-province reclamation grant.
+        if = {
+            limit = {
+                ROOT = { kgi_waiting_farms = yes }
+                event_target:kgi_site = { has_province_flag = kgi_reclaimed }
+            }
+            random_owned_province = {
+                limit = {
+                    kgi_works_in_japan = $IN_JAPAN$
+                    NOT = { has_province_flag = kgi_reclaimed }
+                }
+                save_event_target_as = kgi_site
+            }
+        }
         # Bind both map labels, including for inland-only estates. Only a real port can be commissioned.
         event_target:kgi_site = { save_event_target_as = kgi_port_site }
         random_owned_province = {

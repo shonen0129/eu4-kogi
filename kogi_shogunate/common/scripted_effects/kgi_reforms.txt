@@ -80,12 +80,15 @@ kgi_refresh_court = {
             }
             add_country_modifier = { name = kgi_compact duration = -1 }
         }
+        kgi_sync_rank = yes
+        kgi_sync_term = yes
     }
     kgi_count_support = yes
 }
 
 # End the current administration without erasing titles or the reform level in Kyoto.
 kgi_clear_court_bonuses = {
+    kgi_clear_government = yes
     clr_country_flag = kgi_survey_admin
     every_owned_province = {
         limit = { has_province_modifier = kgi_survey }
@@ -112,8 +115,16 @@ kgi_clear_court_bonuses = {
 kgi_court_pulse = {
     if = {
         limit = {
-            has_country_flag = kgi_survey_admin
-            NOT = { kgi_survey_active = yes }
+            OR = {
+                AND = {
+                    has_country_flag = kgi_survey_admin
+                    NOT = { kgi_survey_active = yes }
+                }
+                AND = {
+                    has_country_flag = kgi_rank_admin
+                    NOT = { kgi_court = yes }
+                }
+            }
         }
         kgi_clear_court_bonuses = yes
     }
@@ -125,6 +136,16 @@ kgi_court_pulse = {
     if = {
         limit = { has_country_modifier = kgi_assurance }
         kgi_sync_assurance = yes
+    }
+    if = {
+        limit = {
+            has_country_modifier = kgi_order_favour
+            NOT = {
+                is_subject_of_type = daimyo_vassal
+                overlord = { kgi_court = yes }
+            }
+        }
+        remove_country_modifier = kgi_order_favour
     }
 }
 

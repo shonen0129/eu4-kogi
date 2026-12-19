@@ -35,7 +35,7 @@ country_decisions = {
                 custom_tooltip = kgi_end_tt
                 clr_global_flag = kgi_edict
                 hidden_effect = { kgi_clear_court_bonuses = yes }
-                1020 = { clr_province_flag = kgi_council_date }
+                1020 = { clr_province_flag = kgi_council_date kgi_close_term = yes }
             }
 
 			remove_government_reform = shogunate
@@ -130,7 +130,7 @@ country_decisions = {
                 custom_tooltip = kgi_end_tt
                 clr_global_flag = kgi_edict
                 hidden_effect = { kgi_clear_court_bonuses = yes }
-                1020 = { clr_province_flag = kgi_council_date }
+                1020 = { clr_province_flag = kgi_council_date kgi_close_term = yes }
             }
 
 			change_tag = JAP

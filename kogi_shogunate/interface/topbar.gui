@@ -873,11 +873,6 @@ guiButtonType = {
          clicksound = click
     }
 instantTextBoxType = {
-        name = "kgi_panel_authority_heading"  position = { x = 21 y = 50 }
-        font = "vic_18" text = "kgi_panel_authority_heading" format = centre maxWidth = 128 maxHeight = 34
-        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
-    }
-instantTextBoxType = {
         name = "kgi_panel_authority_value" scripted = yes position = { x = 21 y = 72 }
         font = "vic_29" text = "kgi_panel_authority_value" format = centre maxWidth = 128 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
@@ -903,7 +898,52 @@ instantTextBoxType = {
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_reform_heading"  position = { x = 29 y = 115 }
+        name = "kgi_header_peace" scripted = yes position = { x = 21 y = 50 }
+        font = "vic_18" text = "kgi_header_peace" format = centre maxWidth = 128 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_header_strong" scripted = yes position = { x = 21 y = 50 }
+        font = "vic_18" text = "kgi_header_strong" format = centre maxWidth = 128 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_header_normal" scripted = yes position = { x = 21 y = 50 }
+        font = "vic_18" text = "kgi_header_normal" format = centre maxWidth = 128 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_header_weak" scripted = yes position = { x = 21 y = 50 }
+        font = "vic_18" text = "kgi_header_weak" format = centre maxWidth = 128 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_header_crisis" scripted = yes position = { x = 21 y = 50 }
+        font = "vic_18" text = "kgi_header_crisis" format = centre maxWidth = 128 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+guiButtonType = {
+        name = "kgi_rank_hover" scripted = yes position = { x = 35 y = 48 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_ledger_invisible_button"
+
+    }
+guiButtonType = {
+        name = "kgi_tab_reforms" scripted = yes position = { x = 32 y = 107 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_tab_reforms_label" buttonFont = "vic_18" clicksound = click
+    }
+guiButtonType = {
+        name = "kgi_tab_orders" scripted = yes position = { x = 167 y = 107 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_tab_orders_label" buttonFont = "vic_18" clicksound = click
+    }
+guiButtonType = {
+        name = "kgi_tab_accounts" scripted = yes position = { x = 302 y = 107 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_tab_accounts_label" buttonFont = "vic_18" clicksound = click
+    }
+instantTextBoxType = {
+        name = "kgi_panel_reform_heading" scripted = yes position = { x = 29 y = 115 }
         font = "vic_22" text = "kgi_panel_reform_heading" format = left maxWidth = 104 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
@@ -918,7 +958,7 @@ instantTextBoxType = {
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_1_title"  position = { x = 29 y = 149 }
+        name = "kgi_panel_stage_1_title" scripted = yes position = { x = 29 y = 149 }
         font = "vic_22" text = "kgi_panel_stage_1_title" format = left maxWidth = 115 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
@@ -973,7 +1013,7 @@ guiButtonType = {
         buttonText = "kgi_reform_1_override_gui_label" buttonFont = "vic_18" clicksound = click
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_2_title"  position = { x = 29 y = 185 }
+        name = "kgi_panel_stage_2_title" scripted = yes position = { x = 29 y = 185 }
         font = "vic_22" text = "kgi_panel_stage_2_title" format = left maxWidth = 115 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
@@ -1033,7 +1073,7 @@ guiButtonType = {
         buttonText = "kgi_reform_2_override_gui_label" buttonFont = "vic_18" clicksound = click
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_3_title"  position = { x = 29 y = 221 }
+        name = "kgi_panel_stage_3_title" scripted = yes position = { x = 29 y = 221 }
         font = "vic_22" text = "kgi_panel_stage_3_title" format = left maxWidth = 115 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
@@ -1093,7 +1133,7 @@ guiButtonType = {
         buttonText = "kgi_reform_3_override_gui_label" buttonFont = "vic_18" clicksound = click
     }
 instantTextBoxType = {
-        name = "kgi_panel_stage_4_title"  position = { x = 29 y = 257 }
+        name = "kgi_panel_stage_4_title" scripted = yes position = { x = 29 y = 257 }
         font = "vic_22" text = "kgi_panel_stage_4_title" format = left maxWidth = 115 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
@@ -1153,12 +1193,57 @@ guiButtonType = {
         buttonText = "kgi_reform_4_override_gui_label" buttonFont = "vic_18" clicksound = click
     }
 instantTextBoxType = {
-        name = "kgi_panel_vote_rule"  position = { x = 29 y = 291 }
+        name = "kgi_panel_vote_rule" scripted = yes position = { x = 29 y = 291 }
         font = "vic_18" text = "kgi_panel_vote_rule" format = left maxWidth = 380 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 instantTextBoxType = {
-        name = "kgi_panel_works_heading"  position = { x = 29 y = 327 }
+        name = "kgi_policy_unset" scripted = yes position = { x = 29 y = 291 }
+        font = "vic_18" text = "kgi_policy_unset" format = left maxWidth = 380 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_policy_brief_farms" scripted = yes position = { x = 29 y = 291 }
+        font = "vic_18" text = "kgi_policy_brief_farms" format = left maxWidth = 165 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_policy_brief_shipping" scripted = yes position = { x = 29 y = 291 }
+        font = "vic_18" text = "kgi_policy_brief_shipping" format = left maxWidth = 165 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_policy_brief_thrift" scripted = yes position = { x = 29 y = 291 }
+        font = "vic_18" text = "kgi_policy_brief_thrift" format = left maxWidth = 165 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_policy_brief_army" scripted = yes position = { x = 29 y = 291 }
+        font = "vic_18" text = "kgi_policy_brief_army" format = left maxWidth = 165 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_policy_brief_fleet" scripted = yes position = { x = 29 y = 291 }
+        font = "vic_18" text = "kgi_policy_brief_fleet" format = left maxWidth = 165 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_policy_brief_relief" scripted = yes position = { x = 29 y = 291 }
+        font = "vic_18" text = "kgi_policy_brief_relief" format = left maxWidth = 165 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_policy_brief_lords" scripted = yes position = { x = 29 y = 291 }
+        font = "vic_18" text = "kgi_policy_brief_lords" format = left maxWidth = 165 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_policy_ready" scripted = yes position = { x = 185 y = 291 }
+        font = "vic_18" text = "kgi_policy_ready" format = right maxWidth = 220 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_panel_works_heading" scripted = yes position = { x = 29 y = 327 }
         font = "vic_22" text = "kgi_panel_works_heading" format = left maxWidth = 139 maxHeight = 34
         borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
@@ -1188,9 +1273,589 @@ guiButtonType = {
         buttonText = "kgi_accounts_gui_label" buttonFont = "vic_18" clicksound = click
     }
 guiButtonType = {
+        name = "kgi_open_ledger" scripted = yes position = { x = 255 y = 361 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_button_straight_152_32"
+        buttonText = "kgi_open_ledger_label" buttonFont = "vic_18" clicksound = click
+    }
+guiButtonType = {
         name = "kgi_open_stores_gui" scripted = yes position = { x = 31 y = 402 }
         orientation = "UPPER_LEFT" quadTextureSprite = "GFX_button_straight_152_32"
         buttonText = "kgi_open_stores_gui_label" buttonFont = "vic_18" clicksound = click
+    }
+instantTextBoxType = {
+        name = "kgi_choose_farms_title" scripted = yes position = { x = 28 y = 152 }
+        font = "vic_22" text = "kgi_choose_farms_title" format = left maxWidth = 108 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_choose_farms_brief" scripted = yes position = { x = 139 y = 155 }
+        font = "vic_18" text = "kgi_choose_farms_brief" format = left maxWidth = 160 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+guiButtonType = {
+        name = "kgi_choose_farms" scripted = yes position = { x = 303 y = 148 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_choose_farms_label" buttonFont = "vic_18" clicksound = click
+    }
+instantTextBoxType = {
+        name = "kgi_choose_shipping_title" scripted = yes position = { x = 28 y = 187 }
+        font = "vic_22" text = "kgi_choose_shipping_title" format = left maxWidth = 108 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_choose_shipping_brief" scripted = yes position = { x = 139 y = 190 }
+        font = "vic_18" text = "kgi_choose_shipping_brief" format = left maxWidth = 160 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+guiButtonType = {
+        name = "kgi_choose_shipping" scripted = yes position = { x = 303 y = 183 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_choose_shipping_label" buttonFont = "vic_18" clicksound = click
+    }
+instantTextBoxType = {
+        name = "kgi_choose_thrift_title" scripted = yes position = { x = 28 y = 222 }
+        font = "vic_22" text = "kgi_choose_thrift_title" format = left maxWidth = 108 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_choose_thrift_brief" scripted = yes position = { x = 139 y = 225 }
+        font = "vic_18" text = "kgi_choose_thrift_brief" format = left maxWidth = 160 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+guiButtonType = {
+        name = "kgi_choose_thrift" scripted = yes position = { x = 303 y = 218 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_choose_thrift_label" buttonFont = "vic_18" clicksound = click
+    }
+instantTextBoxType = {
+        name = "kgi_choose_army_title" scripted = yes position = { x = 28 y = 257 }
+        font = "vic_22" text = "kgi_choose_army_title" format = left maxWidth = 108 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_choose_army_brief" scripted = yes position = { x = 139 y = 260 }
+        font = "vic_18" text = "kgi_choose_army_brief" format = left maxWidth = 160 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+guiButtonType = {
+        name = "kgi_choose_army" scripted = yes position = { x = 303 y = 253 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_choose_army_label" buttonFont = "vic_18" clicksound = click
+    }
+instantTextBoxType = {
+        name = "kgi_choose_fleet_title" scripted = yes position = { x = 28 y = 292 }
+        font = "vic_22" text = "kgi_choose_fleet_title" format = left maxWidth = 108 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_choose_fleet_brief" scripted = yes position = { x = 139 y = 295 }
+        font = "vic_18" text = "kgi_choose_fleet_brief" format = left maxWidth = 160 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+guiButtonType = {
+        name = "kgi_choose_fleet" scripted = yes position = { x = 303 y = 288 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_choose_fleet_label" buttonFont = "vic_18" clicksound = click
+    }
+instantTextBoxType = {
+        name = "kgi_choose_relief_title" scripted = yes position = { x = 28 y = 327 }
+        font = "vic_22" text = "kgi_choose_relief_title" format = left maxWidth = 108 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_choose_relief_brief" scripted = yes position = { x = 139 y = 330 }
+        font = "vic_18" text = "kgi_choose_relief_brief" format = left maxWidth = 160 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+guiButtonType = {
+        name = "kgi_choose_relief" scripted = yes position = { x = 303 y = 323 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_choose_relief_label" buttonFont = "vic_18" clicksound = click
+    }
+instantTextBoxType = {
+        name = "kgi_choose_lords_title" scripted = yes position = { x = 28 y = 362 }
+        font = "vic_22" text = "kgi_choose_lords_title" format = left maxWidth = 108 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_choose_lords_brief" scripted = yes position = { x = 139 y = 365 }
+        font = "vic_18" text = "kgi_choose_lords_brief" format = left maxWidth = 160 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+guiButtonType = {
+        name = "kgi_choose_lords" scripted = yes position = { x = 303 y = 358 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_choose_lords_label" buttonFont = "vic_18" clicksound = click
+    }
+instantTextBoxType = {
+        name = "kgi_choose_cost" scripted = yes position = { x = 28 y = 399 }
+        font = "vic_18" text = "kgi_choose_cost" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_choose_high" scripted = yes position = { x = 28 y = 425 }
+        font = "vic_18" text = "kgi_choose_high" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_choose_low" scripted = yes position = { x = 28 y = 425 }
+        font = "vic_18" text = "kgi_choose_low" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_heading" scripted = yes position = { x = 28 y = 151 }
+        font = "vic_18" text = "kgi_active_heading" format = left maxWidth = 170 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_term_year_1" scripted = yes position = { x = 196 y = 151 }
+        font = "vic_18" text = "kgi_term_year_1" format = right maxWidth = 210 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_term_year_2" scripted = yes position = { x = 196 y = 151 }
+        font = "vic_18" text = "kgi_term_year_2" format = right maxWidth = 210 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_term_year_3" scripted = yes position = { x = 196 y = 151 }
+        font = "vic_18" text = "kgi_term_year_3" format = right maxWidth = 210 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_term_year_4" scripted = yes position = { x = 196 y = 151 }
+        font = "vic_18" text = "kgi_term_year_4" format = right maxWidth = 210 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_term_year_5" scripted = yes position = { x = 196 y = 151 }
+        font = "vic_18" text = "kgi_term_year_5" format = right maxWidth = 210 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_special_heading" scripted = yes position = { x = 28 y = 244 }
+        font = "vic_22" text = "kgi_special_heading" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_farms_title" scripted = yes position = { x = 28 y = 178 }
+        font = "vic_29" text = "kgi_active_farms_title" format = left maxWidth = 380 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_farms_benefit" scripted = yes position = { x = 28 y = 212 }
+        font = "vic_18" text = "kgi_active_farms_benefit" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_farms_goal" scripted = yes position = { x = 28 y = 278 }
+        font = "vic_18" text = "kgi_active_farms_goal" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_farms_reward" scripted = yes position = { x = 28 y = 302 }
+        font = "vic_18" text = "kgi_active_farms_reward" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_farms_target" scripted = yes position = { x = 28 y = 329 }
+        font = "vic_18" text = "kgi_active_farms_target" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+guiButtonType = {
+        name = "kgi_active_farms_special" scripted = yes position = { x = 303 y = 395 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_active_farms_special_label" buttonFont = "vic_18" clicksound = click
+    }
+instantTextBoxType = {
+        name = "kgi_active_shipping_title" scripted = yes position = { x = 28 y = 178 }
+        font = "vic_29" text = "kgi_active_shipping_title" format = left maxWidth = 380 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_shipping_benefit" scripted = yes position = { x = 28 y = 212 }
+        font = "vic_18" text = "kgi_active_shipping_benefit" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_shipping_goal" scripted = yes position = { x = 28 y = 278 }
+        font = "vic_18" text = "kgi_active_shipping_goal" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_shipping_reward" scripted = yes position = { x = 28 y = 302 }
+        font = "vic_18" text = "kgi_active_shipping_reward" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_shipping_target" scripted = yes position = { x = 28 y = 329 }
+        font = "vic_18" text = "kgi_active_shipping_target" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+guiButtonType = {
+        name = "kgi_active_shipping_special" scripted = yes position = { x = 303 y = 395 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_active_shipping_special_label" buttonFont = "vic_18" clicksound = click
+    }
+instantTextBoxType = {
+        name = "kgi_active_thrift_title" scripted = yes position = { x = 28 y = 178 }
+        font = "vic_29" text = "kgi_active_thrift_title" format = left maxWidth = 380 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_thrift_benefit" scripted = yes position = { x = 28 y = 212 }
+        font = "vic_18" text = "kgi_active_thrift_benefit" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_thrift_goal" scripted = yes position = { x = 28 y = 278 }
+        font = "vic_18" text = "kgi_active_thrift_goal" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_thrift_reward" scripted = yes position = { x = 28 y = 302 }
+        font = "vic_18" text = "kgi_active_thrift_reward" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_thrift_target" scripted = yes position = { x = 28 y = 329 }
+        font = "vic_18" text = "kgi_active_thrift_target" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_thrift_area" scripted = yes position = { x = 28 y = 355 }
+        font = "vic_18" text = "kgi_active_thrift_area" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+guiButtonType = {
+        name = "kgi_active_thrift_special" scripted = yes position = { x = 303 y = 395 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_active_thrift_special_label" buttonFont = "vic_18" clicksound = click
+    }
+instantTextBoxType = {
+        name = "kgi_active_army_title" scripted = yes position = { x = 28 y = 178 }
+        font = "vic_29" text = "kgi_active_army_title" format = left maxWidth = 380 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_army_benefit" scripted = yes position = { x = 28 y = 212 }
+        font = "vic_18" text = "kgi_active_army_benefit" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_army_goal" scripted = yes position = { x = 28 y = 278 }
+        font = "vic_18" text = "kgi_active_army_goal" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_army_reward" scripted = yes position = { x = 28 y = 302 }
+        font = "vic_18" text = "kgi_active_army_reward" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+guiButtonType = {
+        name = "kgi_active_army_special" scripted = yes position = { x = 303 y = 395 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_active_army_special_label" buttonFont = "vic_18" clicksound = click
+    }
+instantTextBoxType = {
+        name = "kgi_active_fleet_title" scripted = yes position = { x = 28 y = 178 }
+        font = "vic_29" text = "kgi_active_fleet_title" format = left maxWidth = 380 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_fleet_benefit" scripted = yes position = { x = 28 y = 212 }
+        font = "vic_18" text = "kgi_active_fleet_benefit" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_fleet_goal" scripted = yes position = { x = 28 y = 278 }
+        font = "vic_18" text = "kgi_active_fleet_goal" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_fleet_reward" scripted = yes position = { x = 28 y = 302 }
+        font = "vic_18" text = "kgi_active_fleet_reward" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+guiButtonType = {
+        name = "kgi_active_fleet_special" scripted = yes position = { x = 303 y = 395 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_active_fleet_special_label" buttonFont = "vic_18" clicksound = click
+    }
+instantTextBoxType = {
+        name = "kgi_active_relief_title" scripted = yes position = { x = 28 y = 178 }
+        font = "vic_29" text = "kgi_active_relief_title" format = left maxWidth = 380 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_relief_benefit" scripted = yes position = { x = 28 y = 212 }
+        font = "vic_18" text = "kgi_active_relief_benefit" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_relief_goal" scripted = yes position = { x = 28 y = 278 }
+        font = "vic_18" text = "kgi_active_relief_goal" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_relief_reward" scripted = yes position = { x = 28 y = 302 }
+        font = "vic_18" text = "kgi_active_relief_reward" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_relief_target" scripted = yes position = { x = 28 y = 329 }
+        font = "vic_18" text = "kgi_active_relief_target" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_relief_area" scripted = yes position = { x = 28 y = 355 }
+        font = "vic_18" text = "kgi_active_relief_area" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+guiButtonType = {
+        name = "kgi_active_relief_special" scripted = yes position = { x = 303 y = 395 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_active_relief_special_label" buttonFont = "vic_18" clicksound = click
+    }
+instantTextBoxType = {
+        name = "kgi_active_lords_title" scripted = yes position = { x = 28 y = 178 }
+        font = "vic_29" text = "kgi_active_lords_title" format = left maxWidth = 380 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_lords_benefit" scripted = yes position = { x = 28 y = 212 }
+        font = "vic_18" text = "kgi_active_lords_benefit" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_lords_goal" scripted = yes position = { x = 28 y = 278 }
+        font = "vic_18" text = "kgi_active_lords_goal" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_lords_reward" scripted = yes position = { x = 28 y = 302 }
+        font = "vic_18" text = "kgi_active_lords_reward" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_active_lords_target" scripted = yes position = { x = 28 y = 329 }
+        font = "vic_18" text = "kgi_active_lords_target" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+guiButtonType = {
+        name = "kgi_active_lords_special" scripted = yes position = { x = 303 y = 395 }
+        orientation = "UPPER_LEFT" quadTextureSprite = "GFX_standard_button_105"
+        buttonText = "kgi_active_lords_special_label" buttonFont = "vic_18" clicksound = click
+    }
+instantTextBoxType = {
+        name = "kgi_special_weak" scripted = yes position = { x = 28 y = 396 }
+        font = "vic_18" text = "kgi_special_weak" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_special_wait" scripted = yes position = { x = 28 y = 398 }
+        font = "vic_18" text = "kgi_special_wait" format = left maxWidth = 380 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_special_done" scripted = yes position = { x = 28 y = 398 }
+        font = "vic_18" text = "kgi_special_done" format = left maxWidth = 380 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_special_go" scripted = yes position = { x = 28 y = 399 }
+        font = "vic_18" text = "kgi_special_go" format = left maxWidth = 270 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_special_invalid" scripted = yes position = { x = 28 y = 399 }
+        font = "vic_18" text = "kgi_special_invalid" format = left maxWidth = 270 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_heading" scripted = yes position = { x = 28 y = 148 }
+        font = "vic_22" text = "kgi_ledger_heading" format = left maxWidth = 160 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_net" scripted = yes position = { x = 183 y = 151 }
+        font = "vic_18" text = "kgi_ledger_net" format = right maxWidth = 223 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_peace_band" scripted = yes position = { x = 28 y = 183 }
+        font = "vic_18" text = "kgi_ledger_peace_band" format = left maxWidth = 76 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_peace_yes" scripted = yes position = { x = 110 y = 183 }
+        font = "vic_18" text = "kgi_ledger_peace_yes" format = left maxWidth = 82 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_peace_no" scripted = yes position = { x = 110 y = 183 }
+        font = "vic_18" text = "kgi_ledger_peace_no" format = left maxWidth = 82 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_peace_effects" scripted = yes position = { x = 204 y = 183 }
+        font = "vic_18" text = "kgi_ledger_peace_effects" format = left maxWidth = 205 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_strong_band" scripted = yes position = { x = 28 y = 211 }
+        font = "vic_18" text = "kgi_ledger_strong_band" format = left maxWidth = 76 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_strong_yes" scripted = yes position = { x = 110 y = 211 }
+        font = "vic_18" text = "kgi_ledger_strong_yes" format = left maxWidth = 82 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_strong_no" scripted = yes position = { x = 110 y = 211 }
+        font = "vic_18" text = "kgi_ledger_strong_no" format = left maxWidth = 82 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_strong_effects" scripted = yes position = { x = 204 y = 211 }
+        font = "vic_18" text = "kgi_ledger_strong_effects" format = left maxWidth = 205 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_normal_band" scripted = yes position = { x = 28 y = 239 }
+        font = "vic_18" text = "kgi_ledger_normal_band" format = left maxWidth = 76 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_normal_yes" scripted = yes position = { x = 110 y = 239 }
+        font = "vic_18" text = "kgi_ledger_normal_yes" format = left maxWidth = 82 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_normal_no" scripted = yes position = { x = 110 y = 239 }
+        font = "vic_18" text = "kgi_ledger_normal_no" format = left maxWidth = 82 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_normal_effects" scripted = yes position = { x = 204 y = 239 }
+        font = "vic_18" text = "kgi_ledger_normal_effects" format = left maxWidth = 205 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_weak_band" scripted = yes position = { x = 28 y = 267 }
+        font = "vic_18" text = "kgi_ledger_weak_band" format = left maxWidth = 76 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_weak_yes" scripted = yes position = { x = 110 y = 267 }
+        font = "vic_18" text = "kgi_ledger_weak_yes" format = left maxWidth = 82 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_weak_no" scripted = yes position = { x = 110 y = 267 }
+        font = "vic_18" text = "kgi_ledger_weak_no" format = left maxWidth = 82 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_weak_effects" scripted = yes position = { x = 204 y = 267 }
+        font = "vic_18" text = "kgi_ledger_weak_effects" format = left maxWidth = 205 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_crisis_band" scripted = yes position = { x = 28 y = 295 }
+        font = "vic_18" text = "kgi_ledger_crisis_band" format = left maxWidth = 76 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_crisis_yes" scripted = yes position = { x = 110 y = 295 }
+        font = "vic_18" text = "kgi_ledger_crisis_yes" format = left maxWidth = 82 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_crisis_no" scripted = yes position = { x = 110 y = 295 }
+        font = "vic_18" text = "kgi_ledger_crisis_no" format = left maxWidth = 82 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_crisis_effects" scripted = yes position = { x = 204 y = 295 }
+        font = "vic_18" text = "kgi_ledger_crisis_effects" format = left maxWidth = 205 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_record_heading" scripted = yes position = { x = 28 y = 333 }
+        font = "vic_22" text = "kgi_record_heading" format = left maxWidth = 135 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_no_record" scripted = yes position = { x = 164 y = 336 }
+        font = "vic_18" text = "kgi_no_record" format = right maxWidth = 243 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_record_70" scripted = yes position = { x = 164 y = 336 }
+        font = "vic_18" text = "kgi_record_70" format = right maxWidth = 243 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_record_71" scripted = yes position = { x = 164 y = 336 }
+        font = "vic_18" text = "kgi_record_71" format = right maxWidth = 243 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_record_61" scripted = yes position = { x = 164 y = 336 }
+        font = "vic_18" text = "kgi_record_61" format = right maxWidth = 243 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_record_62" scripted = yes position = { x = 164 y = 336 }
+        font = "vic_18" text = "kgi_record_62" format = right maxWidth = 243 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_record_63" scripted = yes position = { x = 164 y = 336 }
+        font = "vic_18" text = "kgi_record_63" format = right maxWidth = 243 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_record_64" scripted = yes position = { x = 164 y = 336 }
+        font = "vic_18" text = "kgi_record_64" format = right maxWidth = 243 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_record_65" scripted = yes position = { x = 164 y = 336 }
+        font = "vic_18" text = "kgi_record_65" format = right maxWidth = 243 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_record_66" scripted = yes position = { x = 164 y = 336 }
+        font = "vic_18" text = "kgi_record_66" format = right maxWidth = 243 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_record_67" scripted = yes position = { x = 164 y = 336 }
+        font = "vic_18" text = "kgi_record_67" format = right maxWidth = 243 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_record_68" scripted = yes position = { x = 164 y = 336 }
+        font = "vic_18" text = "kgi_record_68" format = right maxWidth = 243 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_record_69" scripted = yes position = { x = 164 y = 336 }
+        font = "vic_18" text = "kgi_record_69" format = right maxWidth = 243 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_rules" scripted = yes position = { x = 28 y = 376 }
+        font = "vic_18" text = "kgi_ledger_rules" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
+    }
+instantTextBoxType = {
+        name = "kgi_ledger_special" scripted = yes position = { x = 28 y = 407 }
+        font = "vic_18" text = "kgi_ledger_special" format = left maxWidth = 390 maxHeight = 34
+        borderSize = { x = 0 y = 0 } fixedsize = yes alwaystransparent = yes
     }
 }
 	} ### end of "topbar"

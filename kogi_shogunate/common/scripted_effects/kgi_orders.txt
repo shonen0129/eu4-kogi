@@ -1,0 +1,716 @@
+kgi_sync_rank = {
+    if = {
+        limit = {
+            NOT = { has_country_flag = kgi_rank_admin }
+        }
+        set_country_flag = kgi_rank_admin
+    }
+    if = {
+        limit = {
+            1020 = { kgi_rank_peace_active = yes }
+        }
+        if = {
+            limit = {
+                NOT = { has_country_modifier = kgi_rank_peace }
+            }
+            add_country_modifier = { name = kgi_rank_peace duration = -1 }
+        }
+    }
+    else_if = {
+        limit = { has_country_modifier = kgi_rank_peace }
+        remove_country_modifier = kgi_rank_peace
+    }
+    if = {
+        limit = {
+            1020 = { kgi_rank_strong_active = yes }
+        }
+        if = {
+            limit = {
+                NOT = { has_country_modifier = kgi_rank_strong }
+            }
+            add_country_modifier = { name = kgi_rank_strong duration = -1 }
+        }
+    }
+    else_if = {
+        limit = { has_country_modifier = kgi_rank_strong }
+        remove_country_modifier = kgi_rank_strong
+    }
+    if = {
+        limit = {
+            1020 = { kgi_rank_weak_active = yes }
+        }
+        if = {
+            limit = {
+                NOT = { has_country_modifier = kgi_rank_weak }
+            }
+            add_country_modifier = { name = kgi_rank_weak duration = -1 }
+        }
+    }
+    else_if = {
+        limit = { has_country_modifier = kgi_rank_weak }
+        remove_country_modifier = kgi_rank_weak
+    }
+    if = {
+        limit = {
+            1020 = { kgi_rank_crisis_active = yes }
+        }
+        if = {
+            limit = {
+                NOT = { has_country_modifier = kgi_rank_crisis }
+            }
+            add_country_modifier = { name = kgi_rank_crisis duration = -1 }
+        }
+    }
+    else_if = {
+        limit = { has_country_modifier = kgi_rank_crisis }
+        remove_country_modifier = kgi_rank_crisis
+    }
+}
+
+kgi_issue_farms = {
+    if = {
+        limit = { kgi_may_issue = yes }
+        1020 = {
+            kgi_close_term = yes
+            if = {
+                limit = {
+                    check_variable = { which = kgi_authority value = 60 }
+                }
+                set_province_flag = kgi_special_authorized
+            }
+            set_province_flag = kgi_order_date
+            set_province_flag = kgi_order_farms
+            kgi_change_authority = { AMOUNT = -10 }
+            province_event = { id = kogi.90 days = 1825 }
+        }
+        add_country_modifier = { name = kgi_order_farms duration = 1825 }
+    }
+}
+
+kgi_reward_farms = {
+    if = {
+        limit = { kgi_can_reward_farms = yes }
+        1020 = {
+            set_province_flag = kgi_special_used
+            clr_province_flag = kgi_special_ready
+            kgi_change_authority = { AMOUNT = -10 }
+        }
+        event_target:kgi_order_site = { set_province_flag = kgi_reclaimed add_base_production = 1 }
+    }
+}
+
+kgi_issue_shipping = {
+    if = {
+        limit = { kgi_may_issue = yes }
+        1020 = {
+            kgi_close_term = yes
+            if = {
+                limit = {
+                    check_variable = { which = kgi_authority value = 60 }
+                }
+                set_province_flag = kgi_special_authorized
+            }
+            set_province_flag = kgi_order_date
+            set_province_flag = kgi_order_shipping
+            kgi_change_authority = { AMOUNT = -10 }
+            province_event = { id = kogi.90 days = 1825 }
+        }
+        add_country_modifier = { name = kgi_order_shipping duration = 1825 }
+    }
+}
+
+kgi_reward_shipping = {
+    if = {
+        limit = { kgi_can_reward_shipping = yes }
+        1020 = {
+            set_province_flag = kgi_special_used
+            clr_province_flag = kgi_special_ready
+            kgi_change_authority = { AMOUNT = -10 }
+        }
+        event_target:kgi_order_site = {
+            remove_province_modifier = kgi_order_harbour
+            add_province_modifier = { name = kgi_order_harbour duration = 5475 }
+        }
+    }
+}
+
+kgi_issue_thrift = {
+    if = {
+        limit = { kgi_may_issue = yes }
+        1020 = {
+            kgi_close_term = yes
+            if = {
+                limit = {
+                    check_variable = { which = kgi_authority value = 60 }
+                }
+                set_province_flag = kgi_special_authorized
+            }
+            set_province_flag = kgi_order_date
+            set_province_flag = kgi_order_thrift
+            kgi_change_authority = { AMOUNT = -10 }
+            province_event = { id = kogi.90 days = 1825 }
+        }
+        add_country_modifier = { name = kgi_order_thrift duration = 1825 }
+    }
+}
+
+kgi_reward_thrift = {
+    if = {
+        limit = { kgi_can_reward_thrift = yes }
+        1020 = {
+            set_province_flag = kgi_special_used
+            clr_province_flag = kgi_special_ready
+            kgi_change_authority = { AMOUNT = -10 }
+        }
+        event_target:kgi_order_site = {
+            area = {
+                limit = {
+                    owner = {
+                        OR = {
+                            tag = ROOT
+                            kgi_daimyo_of = { LORD = ROOT }
+                        }
+                    }
+                }
+                remove_province_modifier = kgi_order_build
+                add_province_modifier = { name = kgi_order_build duration = 3650 }
+            }
+        }
+    }
+}
+
+kgi_issue_army = {
+    if = {
+        limit = { kgi_may_issue = yes }
+        1020 = {
+            kgi_close_term = yes
+            if = {
+                limit = {
+                    check_variable = { which = kgi_authority value = 60 }
+                }
+                set_province_flag = kgi_special_authorized
+            }
+            set_province_flag = kgi_order_date
+            set_province_flag = kgi_order_army
+            kgi_change_authority = { AMOUNT = -10 }
+            province_event = { id = kogi.90 days = 1825 }
+        }
+        add_country_modifier = { name = kgi_order_army duration = 1825 }
+    }
+}
+
+kgi_reward_army = {
+    if = {
+        limit = { kgi_can_reward_army = yes }
+        1020 = {
+            set_province_flag = kgi_special_used
+            clr_province_flag = kgi_special_ready
+            kgi_change_authority = { AMOUNT = -10 }
+        }
+        add_war_exhaustion = -2
+        add_yearly_manpower = 0.25
+    }
+}
+
+kgi_issue_fleet = {
+    if = {
+        limit = { kgi_may_issue = yes }
+        1020 = {
+            kgi_close_term = yes
+            if = {
+                limit = {
+                    check_variable = { which = kgi_authority value = 60 }
+                }
+                set_province_flag = kgi_special_authorized
+            }
+            set_province_flag = kgi_order_date
+            set_province_flag = kgi_order_fleet
+            kgi_change_authority = { AMOUNT = -10 }
+            province_event = { id = kogi.90 days = 1825 }
+        }
+        add_country_modifier = { name = kgi_order_fleet duration = 1825 }
+    }
+}
+
+kgi_reward_fleet = {
+    if = {
+        limit = { kgi_can_reward_fleet = yes }
+        1020 = {
+            set_province_flag = kgi_special_used
+            clr_province_flag = kgi_special_ready
+            kgi_change_authority = { AMOUNT = -10 }
+        }
+        add_navy_tradition = 10
+    }
+}
+
+kgi_issue_relief = {
+    if = {
+        limit = { kgi_may_issue = yes }
+        1020 = {
+            kgi_close_term = yes
+            if = {
+                limit = {
+                    check_variable = { which = kgi_authority value = 60 }
+                }
+                set_province_flag = kgi_special_authorized
+            }
+            set_province_flag = kgi_order_date
+            set_province_flag = kgi_order_relief
+            kgi_change_authority = { AMOUNT = -10 }
+            province_event = { id = kogi.90 days = 1825 }
+        }
+        add_country_modifier = { name = kgi_order_relief duration = 1825 }
+    }
+}
+
+kgi_reward_relief = {
+    if = {
+        limit = { kgi_can_reward_relief = yes }
+        1020 = {
+            set_province_flag = kgi_special_used
+            clr_province_flag = kgi_special_ready
+            kgi_change_authority = { AMOUNT = -10 }
+        }
+        event_target:kgi_order_site = {
+            area = {
+                limit = {
+                    owner = {
+                        OR = {
+                            tag = ROOT
+                            kgi_daimyo_of = { LORD = ROOT }
+                        }
+                    }
+                }
+                add_devastation = -20
+            }
+        }
+    }
+}
+
+kgi_issue_lords = {
+    if = {
+        limit = { kgi_may_issue = yes }
+        1020 = {
+            kgi_close_term = yes
+            if = {
+                limit = {
+                    check_variable = { which = kgi_authority value = 60 }
+                }
+                set_province_flag = kgi_special_authorized
+            }
+            set_province_flag = kgi_order_date
+            set_province_flag = kgi_order_lords
+            kgi_change_authority = { AMOUNT = -10 }
+            province_event = { id = kogi.90 days = 1825 }
+        }
+        add_country_modifier = { name = kgi_order_lords duration = 1825 }
+    }
+}
+
+kgi_reward_lords = {
+    if = {
+        limit = { kgi_can_reward_lords = yes }
+        1020 = {
+            set_province_flag = kgi_special_used
+            clr_province_flag = kgi_special_ready
+            kgi_change_authority = { AMOUNT = -10 }
+        }
+        event_target:kgi_order_host = {
+            remove_country_modifier = kgi_order_favour
+            add_country_modifier = { name = kgi_order_favour duration = 3650 }
+        }
+    }
+}
+
+kgi_complete_store = {
+    if = {
+        limit = {
+            kgi_waiting_farms = yes
+            event_target:kgi_worksite = { owned_by = event_target:kgi_host }
+            event_target:kgi_host = {
+                OR = {
+                    tag = ROOT
+                    kgi_daimyo_of = { LORD = ROOT }
+                }
+            }
+            event_target:kgi_worksite = {
+                NOT = { has_province_flag = kgi_reclaimed }
+            }
+        }
+        event_target:kgi_host = { save_global_event_target_as = kgi_order_host }
+        event_target:kgi_worksite = { save_global_event_target_as = kgi_order_site }
+        1020 = { set_province_flag = kgi_special_ready }
+    }
+    if = {
+        limit = {
+            kgi_waiting_relief = yes
+            event_target:kgi_worksite = { owned_by = event_target:kgi_host }
+            event_target:kgi_host = {
+                OR = {
+                    tag = ROOT
+                    kgi_daimyo_of = { LORD = ROOT }
+                }
+            }
+        }
+        event_target:kgi_host = { save_global_event_target_as = kgi_order_host }
+        event_target:kgi_worksite = { save_global_event_target_as = kgi_order_site }
+        1020 = { set_province_flag = kgi_special_ready }
+    }
+    if = {
+        limit = {
+            kgi_waiting_lords = yes
+            event_target:kgi_worksite = { owned_by = event_target:kgi_host }
+            event_target:kgi_host = {
+                OR = {
+                    tag = ROOT
+                    kgi_daimyo_of = { LORD = ROOT }
+                }
+            }
+            event_target:kgi_host = {
+                kgi_daimyo_of = { LORD = ROOT }
+            }
+        }
+        event_target:kgi_host = { save_global_event_target_as = kgi_order_host }
+        event_target:kgi_worksite = { save_global_event_target_as = kgi_order_site }
+        1020 = { set_province_flag = kgi_special_ready }
+    }
+}
+
+kgi_complete_road = {
+    if = {
+        limit = {
+            kgi_waiting_thrift = yes
+            event_target:kgi_worksite = { owned_by = event_target:kgi_host }
+            event_target:kgi_host = {
+                OR = {
+                    tag = ROOT
+                    kgi_daimyo_of = { LORD = ROOT }
+                }
+            }
+        }
+        event_target:kgi_host = { save_global_event_target_as = kgi_order_host }
+        event_target:kgi_worksite = { save_global_event_target_as = kgi_order_site }
+        1020 = { set_province_flag = kgi_special_ready }
+    }
+    if = {
+        limit = {
+            kgi_waiting_lords = yes
+            event_target:kgi_worksite = { owned_by = event_target:kgi_host }
+            event_target:kgi_host = {
+                OR = {
+                    tag = ROOT
+                    kgi_daimyo_of = { LORD = ROOT }
+                }
+            }
+            event_target:kgi_host = {
+                kgi_daimyo_of = { LORD = ROOT }
+            }
+        }
+        event_target:kgi_host = { save_global_event_target_as = kgi_order_host }
+        event_target:kgi_worksite = { save_global_event_target_as = kgi_order_site }
+        1020 = { set_province_flag = kgi_special_ready }
+    }
+}
+
+kgi_complete_port = {
+    if = {
+        limit = {
+            kgi_waiting_shipping = yes
+            event_target:kgi_worksite = { owned_by = event_target:kgi_host }
+            event_target:kgi_host = {
+                OR = {
+                    tag = ROOT
+                    kgi_daimyo_of = { LORD = ROOT }
+                }
+            }
+        }
+        event_target:kgi_host = { save_global_event_target_as = kgi_order_host }
+        event_target:kgi_worksite = { save_global_event_target_as = kgi_order_site }
+        1020 = { set_province_flag = kgi_special_ready }
+    }
+    if = {
+        limit = {
+            kgi_waiting_lords = yes
+            event_target:kgi_worksite = { owned_by = event_target:kgi_host }
+            event_target:kgi_host = {
+                OR = {
+                    tag = ROOT
+                    kgi_daimyo_of = { LORD = ROOT }
+                }
+            }
+            event_target:kgi_host = {
+                kgi_daimyo_of = { LORD = ROOT }
+            }
+        }
+        event_target:kgi_host = { save_global_event_target_as = kgi_order_host }
+        event_target:kgi_worksite = { save_global_event_target_as = kgi_order_site }
+        1020 = { set_province_flag = kgi_special_ready }
+    }
+}
+
+kgi_complete_expedition = {
+    if = {
+        limit = { kgi_waiting_army = yes }
+        1020 = { set_province_flag = kgi_special_ready }
+    }
+}
+
+kgi_complete_defence = {
+    if = {
+        limit = { kgi_waiting_fleet = yes }
+        1020 = { set_province_flag = kgi_special_ready }
+    }
+}
+
+kgi_clear_orders = {
+    if = {
+        limit = { has_country_modifier = kgi_order_farms }
+        remove_country_modifier = kgi_order_farms
+    }
+    if = {
+        limit = { has_country_modifier = kgi_order_shipping }
+        remove_country_modifier = kgi_order_shipping
+    }
+    if = {
+        limit = { has_country_modifier = kgi_order_thrift }
+        remove_country_modifier = kgi_order_thrift
+    }
+    if = {
+        limit = { has_country_modifier = kgi_order_army }
+        remove_country_modifier = kgi_order_army
+    }
+    if = {
+        limit = { has_country_modifier = kgi_order_fleet }
+        remove_country_modifier = kgi_order_fleet
+    }
+    if = {
+        limit = { has_country_modifier = kgi_order_relief }
+        remove_country_modifier = kgi_order_relief
+    }
+    if = {
+        limit = { has_country_modifier = kgi_order_lords }
+        remove_country_modifier = kgi_order_lords
+    }
+}
+
+kgi_clear_government = {
+    clr_country_flag = kgi_rank_admin
+    clr_country_flag = kgi_view_orders
+    clr_country_flag = kgi_view_accounts
+    kgi_clear_orders = yes
+    if = {
+        limit = { has_country_modifier = kgi_rank_peace }
+        remove_country_modifier = kgi_rank_peace
+    }
+    if = {
+        limit = { has_country_modifier = kgi_rank_strong }
+        remove_country_modifier = kgi_rank_strong
+    }
+    if = {
+        limit = { has_country_modifier = kgi_rank_weak }
+        remove_country_modifier = kgi_rank_weak
+    }
+    if = {
+        limit = { has_country_modifier = kgi_rank_crisis }
+        remove_country_modifier = kgi_rank_crisis
+    }
+}
+
+# Province scope, Kyoto. Do not clear permanent reclamation marks or completed works.
+kgi_close_term = {
+    if = {
+        limit = { has_province_flag = kgi_order_date }
+        owner = { kgi_clear_orders = yes }
+    }
+    clr_province_flag = kgi_order_date
+    clr_province_flag = kgi_special_authorized
+    clr_province_flag = kgi_special_ready
+    clr_province_flag = kgi_special_used
+    clr_province_flag = kgi_order_farms
+    clr_province_flag = kgi_order_shipping
+    clr_province_flag = kgi_order_thrift
+    clr_province_flag = kgi_order_army
+    clr_province_flag = kgi_order_fleet
+    clr_province_flag = kgi_order_relief
+    clr_province_flag = kgi_order_lords
+    if = {
+        limit = { has_saved_global_event_target = kgi_order_host }
+        clear_global_event_target = kgi_order_host
+    }
+    if = {
+        limit = { has_saved_global_event_target = kgi_order_site }
+        clear_global_event_target = kgi_order_site
+    }
+}
+
+kgi_sync_term = {
+    1020 = {
+        if = {
+            limit = {
+                NOT = { has_province_flag = kgi_accounts_started }
+            }
+            kgi_open_year = yes
+        }
+        if = {
+            limit = {
+                has_province_flag = kgi_order_date
+                OR = { kgi_term_live = no kgi_term_available = no }
+            }
+            kgi_close_term = yes
+        }
+    }
+    if = {
+        limit = {
+            1020 = { kgi_term_live = yes }
+        }
+        if = {
+            limit = {
+                1020 = { has_province_flag = kgi_order_farms }
+            }
+            if = {
+                limit = {
+                    NOT = { has_country_modifier = kgi_order_farms }
+                }
+                add_country_modifier = { name = kgi_order_farms duration = 1825 hidden = yes }
+            }
+        }
+        if = {
+            limit = {
+                1020 = { has_province_flag = kgi_order_shipping }
+            }
+            if = {
+                limit = {
+                    NOT = { has_country_modifier = kgi_order_shipping }
+                }
+                add_country_modifier = { name = kgi_order_shipping duration = 1825 hidden = yes }
+            }
+        }
+        if = {
+            limit = {
+                1020 = { has_province_flag = kgi_order_thrift }
+            }
+            if = {
+                limit = {
+                    NOT = { has_country_modifier = kgi_order_thrift }
+                }
+                add_country_modifier = { name = kgi_order_thrift duration = 1825 hidden = yes }
+            }
+        }
+        if = {
+            limit = {
+                1020 = { has_province_flag = kgi_order_army }
+            }
+            if = {
+                limit = {
+                    NOT = { has_country_modifier = kgi_order_army }
+                }
+                add_country_modifier = { name = kgi_order_army duration = 1825 hidden = yes }
+            }
+        }
+        if = {
+            limit = {
+                1020 = { has_province_flag = kgi_order_fleet }
+            }
+            if = {
+                limit = {
+                    NOT = { has_country_modifier = kgi_order_fleet }
+                }
+                add_country_modifier = { name = kgi_order_fleet duration = 1825 hidden = yes }
+            }
+        }
+        if = {
+            limit = {
+                1020 = { has_province_flag = kgi_order_relief }
+            }
+            if = {
+                limit = {
+                    NOT = { has_country_modifier = kgi_order_relief }
+                }
+                add_country_modifier = { name = kgi_order_relief duration = 1825 hidden = yes }
+            }
+        }
+        if = {
+            limit = {
+                1020 = { has_province_flag = kgi_order_lords }
+            }
+            if = {
+                limit = {
+                    NOT = { has_country_modifier = kgi_order_lords }
+                }
+                add_country_modifier = { name = kgi_order_lords duration = 1825 hidden = yes }
+            }
+        }
+    }
+}
+
+kgi_ai_order = {
+    if = {
+        limit = {
+            1020 = {
+                check_variable = { which = kgi_authority value = 40 }
+                has_province_flag = kgi_special_ready
+            }
+        }
+        if = {
+            limit = { kgi_can_reward_farms = yes }
+            kgi_reward_farms = yes
+        }
+        if = {
+            limit = { kgi_can_reward_shipping = yes }
+            kgi_reward_shipping = yes
+        }
+        if = {
+            limit = { kgi_can_reward_thrift = yes }
+            kgi_reward_thrift = yes
+        }
+        if = {
+            limit = { kgi_can_reward_army = yes }
+            kgi_reward_army = yes
+        }
+        if = {
+            limit = { kgi_can_reward_fleet = yes }
+            kgi_reward_fleet = yes
+        }
+        if = {
+            limit = { kgi_can_reward_relief = yes }
+            kgi_reward_relief = yes
+        }
+        if = {
+            limit = { kgi_can_reward_lords = yes }
+            kgi_reward_lords = yes
+        }
+    }
+    if = {
+        limit = {
+            kgi_may_issue = yes
+            1020 = {
+                check_variable = { which = kgi_authority value = 60 }
+            }
+        }
+        if = {
+            limit = {
+                any_war_enemy_country = { has_country_flag = kgi_defend }
+            }
+            kgi_issue_fleet = yes
+        }
+        else_if = {
+            limit = { is_at_war = yes }
+            kgi_issue_army = yes
+        }
+        else_if = {
+            limit = {
+                any_subject_country = { is_subject_of_type = daimyo_vassal liberty_desire = 40 }
+            }
+            kgi_issue_lords = yes
+        }
+        else = {
+            random_list = {
+                30 = { kgi_issue_farms = yes }
+                25 = { kgi_issue_thrift = yes }
+                25 = { kgi_issue_shipping = yes }
+                20 = { kgi_issue_relief = yes }
+            }
+        }
+    }
+}

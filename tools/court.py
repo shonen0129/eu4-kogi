@@ -178,11 +178,15 @@ for variable, label in {
     'kgi_projects': '完了した普請の件数',
     'kgi_reforms': '施行済みの幕府改革の段階',
     'kgi_annual_cases': '今年の裁定による権威加算件数',
+    'kgi_year_start': '年次集計時の公儀の権威',
+    'kgi_year_delta': '年次集計後の権威の増減',
+    'kgi_last_war': '直近の戦役の結果',
 }.items():
     tr(variable, label)
 write('common/scripted_effects/kgi_court.txt','''
 # Kyoto stores the institution so its authority and reforms survive a change of dynasty.
 kgi_change_authority = {
+    if = { limit = { NOT = { has_province_flag = kgi_accounts_started } } kgi_open_year = yes }
     change_variable = { which = kgi_authority value = $AMOUNT$ }
     if = {
         limit = { check_variable = { which = kgi_authority value = 100 } }
@@ -192,6 +196,14 @@ kgi_change_authority = {
         limit = { NOT = { check_variable = { which = kgi_authority value = 0 } } }
         set_variable = { which = kgi_authority value = 0 }
     }
+    set_variable = { which = kgi_year_delta which = kgi_authority }
+    subtract_variable = { which = kgi_year_delta which = kgi_year_start }
+    owner = { if = { limit = { kgi_court = yes } kgi_sync_rank = yes } }
+}
+kgi_open_year = {
+    set_province_flag = kgi_accounts_started
+    set_variable = { which = kgi_year_start which = kgi_authority }
+    set_variable = { which = kgi_year_delta value = 0 }
 }
 kgi_accept_ruling = {
     if = { limit = { NOT = { check_variable = { which = kgi_annual_cases value = 2 } } }
@@ -252,7 +264,11 @@ kgi_enact = {
         set_variable = { which = kgi_authority value = 50 }
         set_variable = { which = kgi_projects value = 0 }
         set_variable = { which = kgi_reforms value = 0 }
+        set_variable = { which = kgi_last_war value = 0 }
+        kgi_close_term = yes
+        kgi_open_year = yes
     }
+    kgi_sync_rank = yes
     save_event_target_as = kgi_judge
     every_subject_country = {
         limit = { is_subject_of_type = daimyo_vassal }
@@ -293,7 +309,7 @@ for key in ['unite_japan','united_japan']:
                 custom_tooltip = kgi_end_tt
                 clr_global_flag = kgi_edict
                 hidden_effect = { kgi_clear_court_bonuses = yes }
-                1020 = { clr_province_flag = kgi_council_date }
+                1020 = { clr_province_flag = kgi_council_date kgi_close_term = yes }
             }
 '''+upstream[p:]
 write(path,upstream)

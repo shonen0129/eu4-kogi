@@ -1,0 +1,217 @@
+# Province scope, Kyoto. The start date is authoritative even on expiry day.
+kgi_term_live = {
+    has_province_flag = kgi_order_date
+    NOT = {
+        had_province_flag = { flag = kgi_order_date days = 1825 }
+    }
+}
+
+kgi_term_available = {
+    has_global_flag = kgi_edict
+    check_variable = { which = kgi_reforms value = 4 }
+}
+
+kgi_may_issue = {
+    kgi_court = yes
+    1020 = {
+        kgi_term_available = yes
+        kgi_term_live = no
+        check_variable = { which = kgi_authority value = 10 }
+    }
+}
+
+kgi_special_open = {
+    kgi_term_available = yes
+    kgi_term_live = yes
+    has_province_flag = kgi_special_authorized
+    NOT = { has_province_flag = kgi_special_used }
+}
+
+# Country scope. PREV inside the host is the actual shogun, even when a daimyo views the panel.
+kgi_held_worksite = {
+    has_saved_global_event_target = kgi_order_site
+    has_saved_global_event_target = kgi_order_host
+    event_target:kgi_order_site = { owned_by = event_target:kgi_order_host }
+    event_target:kgi_order_host = {
+        OR = {
+            tag = PREV
+            kgi_daimyo_of = { LORD = PREV }
+        }
+    }
+}
+
+kgi_rank_peace_active = {
+    check_variable = { which = kgi_authority value = 80 }
+}
+
+kgi_rank_strong_active = {
+    check_variable = { which = kgi_authority value = 60 }
+    NOT = {
+        check_variable = { which = kgi_authority value = 80 }
+    }
+}
+
+kgi_rank_normal_active = {
+    check_variable = { which = kgi_authority value = 30 }
+    NOT = {
+        check_variable = { which = kgi_authority value = 60 }
+    }
+}
+
+kgi_rank_weak_active = {
+    check_variable = { which = kgi_authority value = 10 }
+    NOT = {
+        check_variable = { which = kgi_authority value = 30 }
+    }
+}
+
+kgi_rank_crisis_active = {
+    check_variable = { which = kgi_authority value = 0 }
+    NOT = {
+        check_variable = { which = kgi_authority value = 10 }
+    }
+}
+
+kgi_waiting_farms = {
+    kgi_court = yes
+    1020 = {
+        kgi_special_open = yes
+        has_province_flag = kgi_order_farms
+        NOT = { has_province_flag = kgi_special_ready }
+    }
+}
+
+kgi_can_reward_farms = {
+    kgi_court = yes
+    1020 = {
+        kgi_special_open = yes
+        has_province_flag = kgi_order_farms
+        has_province_flag = kgi_special_ready
+        check_variable = { which = kgi_authority value = 10 }
+    }
+    kgi_held_worksite = yes
+    event_target:kgi_order_site = {
+        NOT = { has_province_flag = kgi_reclaimed }
+    }
+}
+
+kgi_waiting_shipping = {
+    kgi_court = yes
+    1020 = {
+        kgi_special_open = yes
+        has_province_flag = kgi_order_shipping
+        NOT = { has_province_flag = kgi_special_ready }
+    }
+}
+
+kgi_can_reward_shipping = {
+    kgi_court = yes
+    1020 = {
+        kgi_special_open = yes
+        has_province_flag = kgi_order_shipping
+        has_province_flag = kgi_special_ready
+        check_variable = { which = kgi_authority value = 10 }
+    }
+    kgi_held_worksite = yes
+}
+
+kgi_waiting_thrift = {
+    kgi_court = yes
+    1020 = {
+        kgi_special_open = yes
+        has_province_flag = kgi_order_thrift
+        NOT = { has_province_flag = kgi_special_ready }
+    }
+}
+
+kgi_can_reward_thrift = {
+    kgi_court = yes
+    1020 = {
+        kgi_special_open = yes
+        has_province_flag = kgi_order_thrift
+        has_province_flag = kgi_special_ready
+        check_variable = { which = kgi_authority value = 10 }
+    }
+    kgi_held_worksite = yes
+}
+
+kgi_waiting_army = {
+    kgi_court = yes
+    1020 = {
+        kgi_special_open = yes
+        has_province_flag = kgi_order_army
+        NOT = { has_province_flag = kgi_special_ready }
+    }
+}
+
+kgi_can_reward_army = {
+    kgi_court = yes
+    1020 = {
+        kgi_special_open = yes
+        has_province_flag = kgi_order_army
+        has_province_flag = kgi_special_ready
+        check_variable = { which = kgi_authority value = 10 }
+    }
+}
+
+kgi_waiting_fleet = {
+    kgi_court = yes
+    1020 = {
+        kgi_special_open = yes
+        has_province_flag = kgi_order_fleet
+        NOT = { has_province_flag = kgi_special_ready }
+    }
+}
+
+kgi_can_reward_fleet = {
+    kgi_court = yes
+    1020 = {
+        kgi_special_open = yes
+        has_province_flag = kgi_order_fleet
+        has_province_flag = kgi_special_ready
+        check_variable = { which = kgi_authority value = 10 }
+    }
+}
+
+kgi_waiting_relief = {
+    kgi_court = yes
+    1020 = {
+        kgi_special_open = yes
+        has_province_flag = kgi_order_relief
+        NOT = { has_province_flag = kgi_special_ready }
+    }
+}
+
+kgi_can_reward_relief = {
+    kgi_court = yes
+    1020 = {
+        kgi_special_open = yes
+        has_province_flag = kgi_order_relief
+        has_province_flag = kgi_special_ready
+        check_variable = { which = kgi_authority value = 10 }
+    }
+    kgi_held_worksite = yes
+}
+
+kgi_waiting_lords = {
+    kgi_court = yes
+    1020 = {
+        kgi_special_open = yes
+        has_province_flag = kgi_order_lords
+        NOT = { has_province_flag = kgi_special_ready }
+    }
+}
+
+kgi_can_reward_lords = {
+    kgi_court = yes
+    1020 = {
+        kgi_special_open = yes
+        has_province_flag = kgi_order_lords
+        has_province_flag = kgi_special_ready
+        check_variable = { which = kgi_authority value = 10 }
+    }
+    has_saved_global_event_target = kgi_order_host
+    event_target:kgi_order_host = {
+        kgi_daimyo_of = { LORD = PREV }
+    }
+}

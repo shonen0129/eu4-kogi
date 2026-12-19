@@ -13,8 +13,9 @@ on_yearly_pulse = {
         kgi_count_support = yes
     }
     if = { limit = { kgi_court = yes }
-        1020 = { set_variable = { which = kgi_annual_cases value = 0 } }
+        1020 = { set_variable = { which = kgi_annual_cases value = 0 } kgi_open_year = yes }
         if = { limit = { NOT = { kgi_internal_conflict = yes } } 1020 = { kgi_change_authority = { AMOUNT = 2 } } }
+        if = { limit = { ai = yes } kgi_ai_order = yes }
         if = { limit = { any_subject_country = { kgi_domestic = yes ai = yes } } random = { chance = 20 random_subject_country = { limit = { kgi_domestic = yes ai = yes } country_event = { id = kogi.24 } } } }
     }
 }
@@ -48,6 +49,7 @@ on_dependency_gained = {
 on_dependency_lost = {
     FROM = {
         if = { limit = { has_country_modifier = kgi_assurance } remove_country_modifier = kgi_assurance }
+        if = { limit = { has_country_modifier = kgi_order_favour } remove_country_modifier = kgi_order_favour }
     }
 }
 on_province_owner_change = {
@@ -117,7 +119,7 @@ event(78,'京都失陥の記帳','京都の割譲を講和より先に記録す�
     NOT = { has_country_flag = kgi_kyoto_scored }
     1020 = { has_province_flag = kgi_home_@ROOT NOT = { has_province_flag = kgi_kyoto_transfer_booked } owner = { has_country_flag = kgi_enemy_@ROOT } }
 ''',immediate='''
-    1020 = { set_province_flag = kgi_kyoto_transfer_booked kgi_change_authority = { AMOUNT = -12 } }
+    1020 = { set_province_flag = kgi_kyoto_transfer_booked kgi_change_authority = { AMOUNT = -12 } set_variable = { which = kgi_last_war value = 66 } }
     set_country_flag = kgi_kyoto_scored
     every_province = { limit = { has_province_flag = kgi_docket_of_@ROOT } set_province_flag = kgi_kyoto_scored }
     if = { limit = { exists = event_target:kgi_previous_lord } event_target:kgi_previous_lord = { country_event = { id = kogi.79 } } }

@@ -71,6 +71,17 @@ kgi_pick_worksites = {
         if = { limit = { NOT = { tag = ROOT } capital_scope = { kgi_works_in_japan = $IN_JAPAN$ } }
             capital_scope = { save_event_target_as = kgi_site } }
         else = { random_owned_province = { limit = { kgi_works_in_japan = $IN_JAPAN$ } save_event_target_as = kgi_site } }
+        # Prefer an undeveloped site for the once-per-province reclamation grant.
+        if = {
+            limit = {
+                ROOT = { kgi_waiting_farms = yes }
+                event_target:kgi_site = { has_province_flag = kgi_reclaimed }
+            }
+            random_owned_province = {
+                limit = { kgi_works_in_japan = $IN_JAPAN$ NOT = { has_province_flag = kgi_reclaimed } }
+                save_event_target_as = kgi_site
+            }
+        }
         # Bind both map labels, including for inland-only estates. Only a real port can be commissioned.
         event_target:kgi_site = { save_event_target_as = kgi_port_site }
         random_owned_province = { limit = { kgi_works_in_japan = $IN_JAPAN$ has_port = yes } save_event_target_as = kgi_port_site }
@@ -126,9 +137,10 @@ for index,(code,title,site,bonus) in enumerate(projects):
     # The commissioning shogun holds the worksite for a retainer. Older daimyo projects keep their original host.
     valid='kgi_court = yes event_target:kgi_host = { OR = { tag = ROOT is_subject_of = ROOT } } event_target:kgi_worksite = { owned_by = event_target:kgi_host }'
     complete='event_target:kgi_worksite = { add_province_modifier = { name = kgi_'+code+' duration = 5475 } } ' + count_work + ' '
+    report = ' hidden_effect = { kgi_complete_'+code+' = yes }'
     event(14+index,'普請の検分','普請奉行から[kgi_worksite.GetName]の完成報告が届いた。恩賞に10ダカットを約束している。施設の効力は15年間続く。',[
-        ('恩賞を支払う。権威＋4。',valid+' treasury = 10','add_treasury = -10 event_target:kgi_host = { if = { limit = { is_subject_of = ROOT } add_treasury = 10 add_country_modifier = { name = kgi_honoured duration = 1825 } } } '+complete+authority(4),10),
-        ('恩賞を反故にする。権威－5。',valid,complete+'event_target:kgi_host = { if = { limit = { is_subject_of = ROOT } add_opinion = { who = ROOT modifier = kgi_resent } } } '+authority(-5),0),
+        ('恩賞を支払う。権威＋4。',valid+' treasury = 10','add_treasury = -10 event_target:kgi_host = { if = { limit = { is_subject_of = ROOT } add_treasury = 10 add_country_modifier = { name = kgi_honoured duration = 1825 } } } '+complete+authority(4)+report,10),
+        ('恩賞を反故にする。権威－5。',valid,complete+'event_target:kgi_host = { if = { limit = { is_subject_of = ROOT } add_opinion = { who = ROOT modifier = kgi_resent } } } '+authority(-5)+report,0),
         ('領主または幕府の交代により計画を清算する。','NOT = { AND = { '+valid+' } }','',1)])
 retainer_options.append(('任命を見送る。','','',0))
 event(80,'五年の評定 ― 直臣を普請奉行に任じる',
@@ -218,11 +230,14 @@ kgi_refresh_court = {
     if = {
         limit = { kgi_court = yes }
         ''' + '\n'.join(bonuses) + '''
+        kgi_sync_rank = yes
+        kgi_sync_term = yes
     }
     kgi_count_support = yes
 }
 # End the current administration without erasing titles or the reform level in Kyoto.
 kgi_clear_court_bonuses = {
+    kgi_clear_government = yes
     clr_country_flag = kgi_survey_admin
     every_owned_province = { limit = { has_province_modifier = kgi_survey } remove_province_modifier = kgi_survey }
     every_subject_country = { limit = { has_country_modifier = kgi_assurance } remove_country_modifier = kgi_assurance }
@@ -230,12 +245,18 @@ kgi_clear_court_bonuses = {
 }
 kgi_court_pulse = {
     if = {
-        limit = { has_country_flag = kgi_survey_admin NOT = { kgi_survey_active = yes } }
+        limit = { OR = {
+            AND = { has_country_flag = kgi_survey_admin NOT = { kgi_survey_active = yes } }
+            AND = { has_country_flag = kgi_rank_admin NOT = { kgi_court = yes } }
+        } }
         kgi_clear_court_bonuses = yes
     }
     if = { limit = { kgi_shogun = yes } kgi_refresh_court = yes }
     # Scripted independence can bypass on_dependency_lost.
     if = { limit = { has_country_modifier = kgi_assurance } kgi_sync_assurance = yes }
+    if = { limit = { has_country_modifier = kgi_order_favour NOT = { is_subject_of_type = daimyo_vassal overlord = { kgi_court = yes } } }
+        remove_country_modifier = kgi_order_favour
+    }
 }''']
 for stage, reform in enumerate(reforms, 1):
     key = f'kgi_reform_{stage}'

@@ -1,0 +1,27 @@
+kgi_order_harbour = { province_trade_power_modifier = 0.50 }
+
+kgi_order_build = { local_build_cost = -0.15 }
+
+kgi_order_favour = { liberty_desire = -15 }
+
+kgi_rank_peace = { legitimacy = 1 global_unrest = -1 }
+
+kgi_rank_strong = { legitimacy = 0.5 }
+
+kgi_rank_weak = { global_unrest = 1 }
+
+kgi_rank_crisis = { global_unrest = 2 diplomatic_reputation = -1 }
+
+kgi_order_farms = { development_cost = -0.05 }
+
+kgi_order_shipping = { trade_efficiency = 0.05 global_ship_trade_power = 0.15 }
+
+kgi_order_thrift = { advisor_cost = -0.10 build_cost = -0.10 }
+
+kgi_order_army = { manpower_recovery_speed = 0.15 }
+
+kgi_order_fleet = { naval_morale = 0.10 global_ship_recruit_speed = -0.15 }
+
+kgi_order_relief = { global_unrest = -2 }
+
+kgi_order_lords = { reduced_liberty_desire = 10 diplomatic_reputation = 1 }

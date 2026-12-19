@@ -272,6 +272,7 @@ country_event = {
                 kgi_change_authority = { AMOUNT = 4 }
             }
         }
+        hidden_effect = { kgi_complete_port = yes }
     }
     option = {
         name = kogi.14.b
@@ -304,6 +305,7 @@ country_event = {
                 kgi_change_authority = { AMOUNT = -5 }
             }
         }
+        hidden_effect = { kgi_complete_port = yes }
     }
     option = {
         name = kogi.14.c
@@ -443,6 +445,7 @@ country_event = {
                 kgi_change_authority = { AMOUNT = 4 }
             }
         }
+        hidden_effect = { kgi_complete_store = yes }
     }
     option = {
         name = kogi.15.b
@@ -475,6 +478,7 @@ country_event = {
                 kgi_change_authority = { AMOUNT = -5 }
             }
         }
+        hidden_effect = { kgi_complete_store = yes }
     }
     option = {
         name = kogi.15.c
@@ -614,6 +618,7 @@ country_event = {
                 kgi_change_authority = { AMOUNT = 4 }
             }
         }
+        hidden_effect = { kgi_complete_road = yes }
     }
     option = {
         name = kogi.16.b
@@ -646,6 +651,7 @@ country_event = {
                 kgi_change_authority = { AMOUNT = -5 }
             }
         }
+        hidden_effect = { kgi_complete_road = yes }
     }
     option = {
         name = kogi.16.c
@@ -944,6 +950,24 @@ country_event = {
     }
     option = {
         name = kogi.23.a
+        ai_chance = { factor = 1 }
+    }
+}
+
+province_event = {
+    id = kogi.90
+    title = kogi.90.t
+    desc = kogi.90.desc
+    picture = COURT_eventPicture
+    is_triggered_only = yes
+    hidden = yes
+    trigger = {
+        province_id = 1020
+        had_province_flag = { flag = kgi_order_date days = 1825 }
+    }
+    immediate = { kgi_close_term = yes }
+    option = {
+        name = kogi.90.a
         ai_chance = { factor = 1 }
     }
 }
@@ -1468,6 +1492,12 @@ country_event = {
                     country_event = { id = kogi.69 }
                 }
             }
+            else_if = {
+                limit = { has_country_flag = kgi_aux_pledged }
+                1020 = {
+                    set_variable = { which = kgi_last_war value = 71 }
+                }
+            }
         }
         if = {
             limit = { has_country_flag = kgi_levy }
@@ -1659,6 +1689,12 @@ country_event = {
                 kgi_change_authority = { AMOUNT = 5 }
             }
         }
+        hidden_effect = {
+            1020 = {
+                set_variable = { which = kgi_last_war value = 61 }
+            }
+        }
+        hidden_effect = { kgi_complete_defence = yes }
     }
     option = {
         name = kogi.61.a
@@ -1683,6 +1719,11 @@ country_event = {
                     kgi_change_authority = { AMOUNT = 1 }
                 }
             }
+            hidden_effect = {
+                1020 = {
+                    set_variable = { which = kgi_last_war value = 70 }
+                }
+            }
         }
         else = {
             custom_tooltip = kgi_authority_gain_5_tt
@@ -1691,10 +1732,16 @@ country_event = {
                     kgi_change_authority = { AMOUNT = 5 }
                 }
             }
+            hidden_effect = {
+                1020 = {
+                    set_variable = { which = kgi_last_war value = 62 }
+                }
+            }
         }
         event_target:kgi_foe = {
             add_country_modifier = { name = kgi_repeat duration = 3650 hidden = yes }
         }
+        hidden_effect = { kgi_complete_expedition = yes }
     }
     option = {
         name = kogi.62.a
@@ -1713,6 +1760,11 @@ country_event = {
         hidden_effect = {
             1020 = {
                 kgi_change_authority = { AMOUNT = -3 }
+            }
+        }
+        hidden_effect = {
+            1020 = {
+                set_variable = { which = kgi_last_war value = 63 }
             }
         }
     }
@@ -1735,6 +1787,11 @@ country_event = {
                 kgi_change_authority = { AMOUNT = -2 }
             }
         }
+        hidden_effect = {
+            1020 = {
+                set_variable = { which = kgi_last_war value = 64 }
+            }
+        }
     }
     option = {
         name = kogi.64.a
@@ -1753,6 +1810,11 @@ country_event = {
         hidden_effect = {
             1020 = {
                 kgi_change_authority = { AMOUNT = -8 }
+            }
+        }
+        hidden_effect = {
+            1020 = {
+                set_variable = { which = kgi_last_war value = 65 }
             }
         }
     }
@@ -1775,6 +1837,11 @@ country_event = {
                 kgi_change_authority = { AMOUNT = -12 }
             }
         }
+        hidden_effect = {
+            1020 = {
+                set_variable = { which = kgi_last_war value = 66 }
+            }
+        }
     }
     option = {
         name = kogi.66.a
@@ -1793,6 +1860,11 @@ country_event = {
         hidden_effect = {
             1020 = {
                 kgi_change_authority = { AMOUNT = -6 }
+            }
+        }
+        hidden_effect = {
+            1020 = {
+                set_variable = { which = kgi_last_war value = 67 }
             }
         }
     }
@@ -1815,6 +1887,11 @@ country_event = {
                 kgi_change_authority = { AMOUNT = 2 }
             }
         }
+        hidden_effect = {
+            1020 = {
+                set_variable = { which = kgi_last_war value = 68 }
+            }
+        }
     }
     option = {
         name = kogi.68.a
@@ -1833,6 +1910,11 @@ country_event = {
         hidden_effect = {
             1020 = {
                 kgi_change_authority = { AMOUNT = -1 }
+            }
+        }
+        hidden_effect = {
+            1020 = {
+                set_variable = { which = kgi_last_war value = 69 }
             }
         }
     }
@@ -2177,6 +2259,7 @@ country_event = {
         1020 = {
             set_province_flag = kgi_kyoto_transfer_booked
             kgi_change_authority = { AMOUNT = -12 }
+            set_variable = { which = kgi_last_war value = 66 }
         }
         set_country_flag = kgi_kyoto_scored
         every_province = {

@@ -44,11 +44,12 @@ def panel_action(key, title, desc, potential, allow, effect, ai='0', major=False
         tr(key+'_title', title)
         tr(key+'_desc', desc)
 
-def event(num, title, desc, options, immediate='', trigger='', hidden=False):
+def event(num, title, desc, options, immediate='', trigger='', hidden=False, province=False):
     eid = f'kogi.{num}'
     tr(eid+'.t', title)
     tr(eid+'.desc', desc)
-    lines = [f'country_event = {{\n    id = {eid}\n    title = {eid}.t\n    desc = {eid}.desc\n    picture = COURT_eventPicture\n    is_triggered_only = yes']
+    kind = 'province_event' if province else 'country_event'
+    lines = [f'{kind} = {{\n    id = {eid}\n    title = {eid}.t\n    desc = {eid}.desc\n    picture = COURT_eventPicture\n    is_triggered_only = yes']
     if hidden: lines.append('    hidden = yes')
     if trigger: lines.append('    trigger = { '+trigger+' }')
     if immediate: lines.append('    immediate = { '+immediate+' }')
@@ -85,11 +86,11 @@ def authority(n):
         tr(key, '公儀の権威' + change)
     return described_effect(key, '1020 = { kgi_change_authority = { AMOUNT = '+str(n)+' } }')
 
-descriptor = 'name="Kogi - Shogunate of Japan"\nversion="0.2.9"\nsupported_version="1.37.5.0"\ntags={ "Gameplay" "Events" }\n'
+descriptor = 'name="Kogi - Shogunate of Japan"\nversion="0.3.0"\nsupported_version="1.37.5.0"\ntags={ "Gameplay" "Events" }\n'
 write('descriptor.mod',descriptor)
 (out/'kogi_shogunate.mod').write_text(descriptor+'path="mod/kogi_shogunate"\n')
 
-for unit in ('court','politics','war','lifecycle','panel'):
+for unit in ('court','politics','orders','war','lifecycle','panel'):
     script = source_dir / (unit+'.py')
     exec(compile(script.read_text(), str(script), 'exec'))
 

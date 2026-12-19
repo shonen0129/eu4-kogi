@@ -40,8 +40,9 @@ variables = set(re.findall(r'\bwhich\s*=\s*(kgi_\w+)', '\n'.join(texts.values())
 assert variables <= set(keys), variables - set(keys)
 for value in re.findall(r'^ \w[\w.]*:\d+ "(.+)"$',locpath.read_text('utf-8-sig'),re.M):
     assert 'kgi_' not in re.sub(r'\[[^\]]+\]', '', value), value
-for name in definitions_in('event_modifiers/kgi_court.txt'):
-    assert {name, 'desc_'+name} <= set(keys), name
+for path in ('event_modifiers/kgi_court.txt','event_modifiers/kgi_orders.txt'):
+    for name in definitions_in(path):
+        assert {name, 'desc_'+name} <= set(keys), name
 
 # EU4 expands scripted effects in previews, including every iteration of a recount.
 def check_preview(entries, source):
@@ -54,7 +55,9 @@ def check_preview(entries, source):
         if isinstance(value, list):
             check_preview(value, source)
 
-for name, fields in definitions_in('new_diplomatic_actions/kgi_actions.txt').items():
+actions = definitions_in('new_diplomatic_actions/kgi_actions.txt')
+assert {'kgi_guarantee','kgi_appoint','kgi_petition','kgi_censure'} <= set(actions)
+for name, fields in actions.items():
     check_preview(fields, name)
 for kind, fields in parse_all(TOKENS.findall(texts[mod/'events/kgi_court.txt'])):
     if kind == 'country_event' and dict(fields).get('hidden') != 'yes':
@@ -122,6 +125,82 @@ assert dict(change['if'])['limit'] == minimum_stage(3)
 for branch, loss in [('if', '-5'), ('else', '-10')]:
     assert dict(change[branch])['kgi_change_authority'] == [('AMOUNT', loss)]
 
+# An order and its special measure have separate payment points. Both must
+# recheck their own conditions, even when a button was drawn on an older frame.
+order_rules = definitions_in('scripted_triggers/kgi_orders.txt')
+order_effects = definitions_in('scripted_effects/kgi_orders.txt')
+order_modifiers = definitions_in('event_modifiers/kgi_orders.txt')
+order_bonuses = {
+    'farms': {'development_cost': '-0.05'},
+    'shipping': {'trade_efficiency': '0.05', 'global_ship_trade_power': '0.15'},
+    'thrift': {'advisor_cost': '-0.10', 'build_cost': '-0.10'},
+    'army': {'manpower_recovery_speed': '0.15'},
+    'fleet': {'naval_morale': '0.10', 'global_ship_recruit_speed': '-0.15'},
+    'relief': {'global_unrest': '-2'},
+    'lords': {'reduced_liberty_desire': '10', 'diplomatic_reputation': '1'},
+}
+order_codes = tuple(order_bonuses)
+assert ('kgi_sync_rank','yes') in court and ('kgi_sync_term','yes') in court
+assert ('kgi_clear_government','yes') in cleanup
+assert ('kgi_court','yes') in order_rules['kgi_may_issue']
+assert ('kgi_term_available','yes') in dict(order_rules['kgi_may_issue'])['1020']
+assert ('check_variable',[('which','kgi_authority'),('value','10')]) in dict(order_rules['kgi_may_issue'])['1020']
+assert ('kgi_term_live','yes') in order_rules['kgi_special_open']
+expiry = [('had_province_flag', [('flag','kgi_order_date'),('days','1825')])]
+assert dict(order_rules['kgi_term_live'])['NOT'] == expiry
+# Lock both sides of every band, including the neutral band without a modifier.
+upper = None
+for code, floor, values in [
+    ('peace',80,{'legitimacy':'1','global_unrest':'-1'}),
+    ('strong',60,{'legitimacy':'0.5'}),
+    ('normal',30,{}),
+    ('weak',10,{'global_unrest':'1'}),
+    ('crisis',0,{'global_unrest':'2','diplomatic_reputation':'-1'}),
+]:
+    key = 'kgi_rank_'+code
+    lower = [('check_variable', [('which','kgi_authority'),('value',str(floor))])]
+    assert order_rules[key+'_active'] == lower + ([('NOT',upper)] if upper else [])
+    assert dict(order_modifiers.get(key,[])) == values
+    upper = lower
+
+assert order_rules['kgi_term_available'] == [('has_global_flag', 'kgi_edict')] + minimum_stage(4)
+assert ('kgi_term_live','no') in dict(order_rules['kgi_may_issue'])['1020']
+assert ('has_province_flag','kgi_special_authorized') in order_rules['kgi_special_open']
+assert ('NOT',[('has_province_flag','kgi_special_used')]) in order_rules['kgi_special_open']
+cost = ('kgi_change_authority', [('AMOUNT','-10')])
+for code in order_codes:
+    modifier = 'kgi_order_'+code
+    assert dict(order_modifiers[modifier]) == order_bonuses[code]
+    issue = dict(dict(order_effects['kgi_issue_'+code])['if'])
+    assert issue['limit'] == [('kgi_may_issue','yes')]
+    assert dict(issue['add_country_modifier']) == {'name':modifier,'duration':'1825'}
+    term = issue['1020']
+    assert ('set_province_flag',modifier) in term and term.count(cost) == 1
+    qualify = dict(term)['if']
+    assert dict(qualify)['limit'] == [('check_variable',[('which','kgi_authority'),('value','60')])]
+    assert ('set_province_flag','kgi_special_authorized') in qualify
+    assert term.index(('if',qualify)) < term.index(cost)
+    assert dict(dict(term)['province_event']) == {'id':'kogi.90','days':'1825'}
+    assert ('kgi_court','yes') in order_rules['kgi_can_reward_'+code]
+    ready = dict(order_rules['kgi_can_reward_'+code])['1020']
+    assert ('kgi_special_open','yes') in ready and ('has_province_flag',modifier) in ready
+    assert ('has_province_flag','kgi_special_ready') in ready
+    assert ('check_variable',[('which','kgi_authority'),('value','10')]) in ready
+    reward = dict(dict(order_effects['kgi_reward_'+code])['if'])
+    assert reward['limit'] == [('kgi_can_reward_'+code,'yes')]
+    assert reward['1020'].count(cost) == 1
+    assert ('set_province_flag','kgi_special_used') in reward['1020']
+    assert ('clr_province_flag',modifier) in order_effects['kgi_close_term']
+assert 'add_base_production' in effect_keys(order_effects['kgi_reward_farms'])
+event_data = {dict(v)['id']: v for k,v in parse_all(TOKENS.findall(texts[mod/'events/kgi_court.txt']))
+              if k in ('country_event','province_event')}
+for number, goal in [(14,'port'),(15,'store'),(16,'road'),(61,'defence'),(62,'expedition')]:
+    assert 'kgi_complete_'+goal in effect_keys(event_data[f'kogi.{number}'])
+assert ('kgi_close_term','yes') in dict(event_data['kogi.90'])['immediate']
+assert dict(event_data['kogi.90'])['trigger'] == [('province_id','1020')] + expiry
+for number in (63,64,65,66,67,68,69):
+    assert {'kgi_complete_defence','kgi_complete_expedition'}.isdisjoint(effect_keys(event_data[f'kogi.{number}']))
+
 # Each EU4 scripted widget has one layout node and one matching script binding.
 def widgets(entries):
     for kind,fields in entries:
@@ -158,6 +237,11 @@ assert sprite['name'] == '"GFX_kgi_council"'
 texture = (mod/sprite['texturefile'].strip('"')).read_bytes()
 assert texture[:4] == b'DDS ' and struct.unpack_from('<II',texture,12) == (40,41)
 bindings = parse_all(TOKENS.findall((mod/'common/custom_gui/kgi_panel.txt').read_text()))
+buttons = {dict(v)['name']:dict(v) for k,v in bindings if k == 'custom_button'}
+for code in order_codes:
+    for button, action in [('kgi_choose_'+code, 'kgi_issue_'+code),
+                           ('kgi_active_'+code+'_special', 'kgi_reward_'+code)]:
+        assert buttons[button]['effect'] == [('hidden_effect',[(action,'yes')])]
 for kind, fields in bindings:
     if kind == 'custom_button':
         check_preview(fields, dict(fields)['name'])
@@ -169,6 +253,7 @@ for key,kind in layout_widgets:
 assert not any(bad in s for s in texts.values() for bad in ['kcheck.','COURT PASS','COURT TEST'])
 print(f'{len(texts)} script files, {len(definitions)} events, {len(keys)} localization keys verified')
 version=re.search(r'(?m)^version="([0-9.]+)"$',(mod/'descriptor.mod').read_text())[1]
+assert (mod/'導入と遊び方.txt').read_text().splitlines()[0].endswith('　'+version)
 files=[out/'kogi_shogunate.mod']+sorted(p for p in mod.rglob('*') if p.is_file() and not p.name.startswith('.'))
 contents = {f.relative_to(out).as_posix(): f.read_bytes() for f in files}
 def package(suffix, entries):

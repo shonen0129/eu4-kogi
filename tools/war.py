@@ -189,6 +189,8 @@ rules=[
     ('has_country_flag = kgi_aux_pledged NOT = { has_country_flag = kgi_left } has_country_flag = kgi_outcome_win',68),
     ('has_country_flag = kgi_aux_pledged OR = { has_country_flag = kgi_outcome_loss has_country_flag = kgi_left }',69)]
 settle='\n'.join(('if' if i==0 else 'else_if')+' = { limit = { '+c+' } '+notify(n)+' }' for i,(c,n) in enumerate(rules))
+# A pledged ally can finish with a white peace and no authority change.
+settle+='\nelse_if = { limit = { has_country_flag = kgi_aux_pledged } 1020 = { set_variable = { which = kgi_last_war value = 71 } } }'
 settle='if = { limit = { has_country_flag = kgi_aux_pledged any_war_enemy_country = { has_country_flag = kgi_friend_@ROOT } } set_country_flag = kgi_left }\n'+settle
 settle='if = { limit = { has_country_flag = kgi_kyoto_scored } }\nelse = { '+settle+' }'
 settle+='\nif = { limit = { has_country_flag = kgi_levy } event_target:kgi_lord = { country_event = { id = kogi.58 } } }\nkgi_clear_front = yes'
@@ -205,6 +207,10 @@ event(76,'陣容の更新','新たに参戦した国を確認する。',[],hidde
 # Save the contributing house against the foe in a context with the foe as ROOT.
 # This lets concurrent levies and postwar receipts survive delayed event branches and saves.
 
+def outcome(result, amount):
+    return authority(amount) + ' hidden_effect = { 1020 = { set_variable = { which = kgi_last_war value = '+str(result)+' } } }'
+
+war_records = {70: '遠征の再達成　＋1', 71: '援軍の白紙和平　0'}
 for i,(title,message,n) in enumerate([
     ('外敵を退けた','保護下の日本領を守り抜いた。',5),
     ('遠征の公約を達成','領土または償金の公約を果たした。同じ相手から十年以内に再度得る権威は＋1。',5),
@@ -215,9 +221,12 @@ for i,(title,message,n) in enumerate([
     ('海外遠征の敗北','幕府は遠征先で講和条件を呑んだ。',-6),
     ('援軍の公約を果たした','同盟側の勝利まで援軍を続けた。',2),
     ('援軍の公約に失敗','同盟側が敗北したか、幕府が単独で戦線を離れた。',-1)],61):
-    eff=authority(n)
+    war_records[i] = title + '　' + ('＋' if n > 0 else '－') + str(abs(n))
+    eff=outcome(i,n)
     if i==62:
-        eff='if = { limit = { event_target:kgi_foe = { has_country_modifier = kgi_repeat } } '+authority(1)+' } else = { '+eff+' } event_target:kgi_foe = { add_country_modifier = { name = kgi_repeat duration = 3650 hidden = yes } }'
+        eff='if = { limit = { event_target:kgi_foe = { has_country_modifier = kgi_repeat } } '+outcome(70,1)+' } else = { '+eff+' } event_target:kgi_foe = { add_country_modifier = { name = kgi_repeat duration = 3650 hidden = yes } }'
+    if i in (61,62):
+        eff += ' hidden_effect = { kgi_complete_'+('defence' if i==61 else 'expedition')+' = yes }'
     event(i,title,message+' 公儀の権威は現在 [1020.kgi_authority.GetValue]／100。',[('帳面に記せ。','','',1)],immediate=eff)
 tr('kgi_repeat','直近の公儀遠征')
 tr('desc_kgi_repeat','同じ相手との遠征で再び公約を果たしても、十年以内は公儀の権威の上昇が1に限られる。')

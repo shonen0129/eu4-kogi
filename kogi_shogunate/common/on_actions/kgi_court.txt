@@ -26,6 +26,7 @@ on_yearly_pulse = {
         limit = { kgi_court = yes }
         1020 = {
             set_variable = { which = kgi_annual_cases value = 0 }
+            kgi_open_year = yes
         }
         if = {
             limit = {
@@ -34,6 +35,10 @@ on_yearly_pulse = {
             1020 = {
                 kgi_change_authority = { AMOUNT = 2 }
             }
+        }
+        if = {
+            limit = { ai = yes }
+            kgi_ai_order = yes
         }
         if = {
             limit = {
@@ -107,6 +112,10 @@ on_dependency_lost = {
         if = {
             limit = { has_country_modifier = kgi_assurance }
             remove_country_modifier = kgi_assurance
+        }
+        if = {
+            limit = { has_country_modifier = kgi_order_favour }
+            remove_country_modifier = kgi_order_favour
         }
     }
 }

@@ -257,8 +257,139 @@ custom_text_box = {
 }
 
 custom_text_box = {
+    name = kgi_header_peace
+    potential = {
+        1020 = { kgi_rank_peace_active = yes }
+    }
+}
+
+custom_text_box = {
+    name = kgi_header_strong
+    potential = {
+        1020 = { kgi_rank_strong_active = yes }
+    }
+}
+
+custom_text_box = {
+    name = kgi_header_normal
+    potential = {
+        1020 = { kgi_rank_normal_active = yes }
+    }
+}
+
+custom_text_box = {
+    name = kgi_header_weak
+    potential = {
+        1020 = { kgi_rank_weak_active = yes }
+    }
+}
+
+custom_text_box = {
+    name = kgi_header_crisis
+    potential = {
+        1020 = { kgi_rank_crisis_active = yes }
+    }
+}
+
+custom_button = {
+    name = kgi_rank_hover
+    potential = { always = yes }
+    trigger = {
+        hidden_trigger = { always = no }
+    }
+    effect = {}
+    tooltip = kgi_rank_tip
+}
+
+custom_button = {
+    name = kgi_tab_reforms
+    potential = {
+        1020 = { kgi_term_available = yes }
+    }
+    trigger = {
+        hidden_trigger = {
+            NOT = {
+                AND = {
+                    NOT = { has_country_flag = kgi_view_orders }
+                    NOT = { has_country_flag = kgi_view_accounts }
+                }
+            }
+        }
+    }
+    effect = {
+        hidden_effect = { clr_country_flag = kgi_view_orders clr_country_flag = kgi_view_accounts }
+    }
+    tooltip = kgi_tab_reforms_tt
+}
+
+custom_button = {
+    name = kgi_tab_orders
+    potential = {
+        1020 = { kgi_term_available = yes }
+    }
+    trigger = {
+        hidden_trigger = {
+            NOT = {
+                AND = { has_country_flag = kgi_view_orders }
+            }
+        }
+    }
+    effect = {
+        hidden_effect = {
+            clr_country_flag = kgi_view_orders
+            clr_country_flag = kgi_view_accounts
+            set_country_flag = kgi_view_orders
+        }
+    }
+    tooltip = kgi_tab_orders_tt
+}
+
+custom_button = {
+    name = kgi_tab_accounts
+    potential = {
+        1020 = { kgi_term_available = yes }
+    }
+    trigger = {
+        hidden_trigger = {
+            NOT = {
+                AND = { has_country_flag = kgi_view_accounts }
+            }
+        }
+    }
+    effect = {
+        hidden_effect = {
+            clr_country_flag = kgi_view_orders
+            clr_country_flag = kgi_view_accounts
+            set_country_flag = kgi_view_accounts
+        }
+    }
+    tooltip = kgi_tab_accounts_tt
+}
+
+custom_text_box = {
+    name = kgi_panel_reform_heading
+    potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
+        1020 = { kgi_term_available = no }
+    }
+}
+
+custom_text_box = {
     name = kgi_panel_votes
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             NOT = {
                 check_variable = { which = kgi_reforms value = 4 }
@@ -273,6 +404,13 @@ custom_text_box = {
 custom_text_box = {
     name = kgi_panel_no_voters
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             NOT = {
                 check_variable = { which = kgi_reforms value = 4 }
@@ -287,8 +425,28 @@ custom_text_box = {
 }
 
 custom_text_box = {
+    name = kgi_panel_stage_1_title
+    potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
+    }
+}
+
+custom_text_box = {
     name = kgi_panel_stage_1_cost
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         NOT = {
             1020 = {
                 is_variable_equal = { which = kgi_reforms value = 0 }
@@ -301,6 +459,13 @@ custom_text_box = {
 custom_text_box = {
     name = kgi_panel_stage_1_override_cost
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             is_variable_equal = { which = kgi_reforms value = 0 }
             owner = { kgi_reform_needs_override = yes }
@@ -311,6 +476,13 @@ custom_text_box = {
 custom_text_box = {
     name = kgi_panel_stage_1_done
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             check_variable = { which = kgi_reforms value = 1 }
         }
@@ -320,6 +492,13 @@ custom_text_box = {
 custom_button = {
     name = kgi_panel_stage_1_hover_19
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             check_variable = { which = kgi_reforms value = 1 }
         }
@@ -334,6 +513,13 @@ custom_button = {
 custom_button = {
     name = kgi_panel_stage_1_hover_119
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             check_variable = { which = kgi_reforms value = 1 }
         }
@@ -348,6 +534,13 @@ custom_button = {
 custom_button = {
     name = kgi_panel_stage_1_hover_219
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             check_variable = { which = kgi_reforms value = 1 }
         }
@@ -362,6 +555,13 @@ custom_button = {
 custom_button = {
     name = kgi_panel_stage_1_hover_319
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             check_variable = { which = kgi_reforms value = 1 }
         }
@@ -376,6 +576,13 @@ custom_button = {
 custom_text_box = {
     name = kgi_panel_stage_1_pending
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         NOT = { kgi_court = yes }
         1020 = {
             is_variable_equal = { which = kgi_reforms value = 0 }
@@ -386,6 +593,13 @@ custom_text_box = {
 custom_button = {
     name = kgi_reform_1_gui
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         kgi_court = yes
         1020 = {
             is_variable_equal = { which = kgi_reforms value = 0 }
@@ -418,6 +632,13 @@ custom_button = {
 custom_button = {
     name = kgi_reform_1_override_gui
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         kgi_court = yes
         1020 = {
             is_variable_equal = { which = kgi_reforms value = 0 }
@@ -448,8 +669,28 @@ custom_button = {
 }
 
 custom_text_box = {
+    name = kgi_panel_stage_2_title
+    potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
+    }
+}
+
+custom_text_box = {
     name = kgi_panel_stage_2_cost
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         NOT = {
             1020 = {
                 is_variable_equal = { which = kgi_reforms value = 1 }
@@ -462,6 +703,13 @@ custom_text_box = {
 custom_text_box = {
     name = kgi_panel_stage_2_override_cost
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             is_variable_equal = { which = kgi_reforms value = 1 }
             owner = { kgi_reform_needs_override = yes }
@@ -472,6 +720,13 @@ custom_text_box = {
 custom_text_box = {
     name = kgi_panel_stage_2_done
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             check_variable = { which = kgi_reforms value = 2 }
         }
@@ -481,6 +736,13 @@ custom_text_box = {
 custom_button = {
     name = kgi_panel_stage_2_hover_19
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             check_variable = { which = kgi_reforms value = 2 }
         }
@@ -495,6 +757,13 @@ custom_button = {
 custom_button = {
     name = kgi_panel_stage_2_hover_119
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             check_variable = { which = kgi_reforms value = 2 }
         }
@@ -509,6 +778,13 @@ custom_button = {
 custom_button = {
     name = kgi_panel_stage_2_hover_219
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             check_variable = { which = kgi_reforms value = 2 }
         }
@@ -523,6 +799,13 @@ custom_button = {
 custom_button = {
     name = kgi_panel_stage_2_hover_319
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             check_variable = { which = kgi_reforms value = 2 }
         }
@@ -537,6 +820,13 @@ custom_button = {
 custom_text_box = {
     name = kgi_panel_stage_2_locked
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             NOT = {
                 check_variable = { which = kgi_reforms value = 1 }
@@ -548,6 +838,13 @@ custom_text_box = {
 custom_text_box = {
     name = kgi_panel_stage_2_pending
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         NOT = { kgi_court = yes }
         1020 = {
             is_variable_equal = { which = kgi_reforms value = 1 }
@@ -558,6 +855,13 @@ custom_text_box = {
 custom_button = {
     name = kgi_reform_2_gui
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         kgi_court = yes
         1020 = {
             is_variable_equal = { which = kgi_reforms value = 1 }
@@ -590,6 +894,13 @@ custom_button = {
 custom_button = {
     name = kgi_reform_2_override_gui
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         kgi_court = yes
         1020 = {
             is_variable_equal = { which = kgi_reforms value = 1 }
@@ -620,8 +931,28 @@ custom_button = {
 }
 
 custom_text_box = {
+    name = kgi_panel_stage_3_title
+    potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
+    }
+}
+
+custom_text_box = {
     name = kgi_panel_stage_3_cost
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         NOT = {
             1020 = {
                 is_variable_equal = { which = kgi_reforms value = 2 }
@@ -634,6 +965,13 @@ custom_text_box = {
 custom_text_box = {
     name = kgi_panel_stage_3_override_cost
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             is_variable_equal = { which = kgi_reforms value = 2 }
             owner = { kgi_reform_needs_override = yes }
@@ -644,6 +982,13 @@ custom_text_box = {
 custom_text_box = {
     name = kgi_panel_stage_3_done
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             check_variable = { which = kgi_reforms value = 3 }
         }
@@ -653,6 +998,13 @@ custom_text_box = {
 custom_button = {
     name = kgi_panel_stage_3_hover_19
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             check_variable = { which = kgi_reforms value = 3 }
         }
@@ -667,6 +1019,13 @@ custom_button = {
 custom_button = {
     name = kgi_panel_stage_3_hover_119
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             check_variable = { which = kgi_reforms value = 3 }
         }
@@ -681,6 +1040,13 @@ custom_button = {
 custom_button = {
     name = kgi_panel_stage_3_hover_219
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             check_variable = { which = kgi_reforms value = 3 }
         }
@@ -695,6 +1061,13 @@ custom_button = {
 custom_button = {
     name = kgi_panel_stage_3_hover_319
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             check_variable = { which = kgi_reforms value = 3 }
         }
@@ -709,6 +1082,13 @@ custom_button = {
 custom_text_box = {
     name = kgi_panel_stage_3_locked
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             NOT = {
                 check_variable = { which = kgi_reforms value = 2 }
@@ -720,6 +1100,13 @@ custom_text_box = {
 custom_text_box = {
     name = kgi_panel_stage_3_pending
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         NOT = { kgi_court = yes }
         1020 = {
             is_variable_equal = { which = kgi_reforms value = 2 }
@@ -730,6 +1117,13 @@ custom_text_box = {
 custom_button = {
     name = kgi_reform_3_gui
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         kgi_court = yes
         1020 = {
             is_variable_equal = { which = kgi_reforms value = 2 }
@@ -762,6 +1156,13 @@ custom_button = {
 custom_button = {
     name = kgi_reform_3_override_gui
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         kgi_court = yes
         1020 = {
             is_variable_equal = { which = kgi_reforms value = 2 }
@@ -792,8 +1193,28 @@ custom_button = {
 }
 
 custom_text_box = {
+    name = kgi_panel_stage_4_title
+    potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
+    }
+}
+
+custom_text_box = {
     name = kgi_panel_stage_4_cost
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         NOT = {
             1020 = {
                 is_variable_equal = { which = kgi_reforms value = 3 }
@@ -806,6 +1227,13 @@ custom_text_box = {
 custom_text_box = {
     name = kgi_panel_stage_4_override_cost
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             is_variable_equal = { which = kgi_reforms value = 3 }
             owner = { kgi_reform_needs_override = yes }
@@ -816,6 +1244,13 @@ custom_text_box = {
 custom_text_box = {
     name = kgi_panel_stage_4_done
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             check_variable = { which = kgi_reforms value = 4 }
         }
@@ -825,6 +1260,13 @@ custom_text_box = {
 custom_button = {
     name = kgi_panel_stage_4_hover_19
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             check_variable = { which = kgi_reforms value = 4 }
         }
@@ -839,6 +1281,13 @@ custom_button = {
 custom_button = {
     name = kgi_panel_stage_4_hover_119
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             check_variable = { which = kgi_reforms value = 4 }
         }
@@ -853,6 +1302,13 @@ custom_button = {
 custom_button = {
     name = kgi_panel_stage_4_hover_219
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             check_variable = { which = kgi_reforms value = 4 }
         }
@@ -867,6 +1323,13 @@ custom_button = {
 custom_button = {
     name = kgi_panel_stage_4_hover_319
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             check_variable = { which = kgi_reforms value = 4 }
         }
@@ -881,6 +1344,13 @@ custom_button = {
 custom_text_box = {
     name = kgi_panel_stage_4_locked
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         1020 = {
             NOT = {
                 check_variable = { which = kgi_reforms value = 3 }
@@ -892,6 +1362,13 @@ custom_text_box = {
 custom_text_box = {
     name = kgi_panel_stage_4_pending
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         NOT = { kgi_court = yes }
         1020 = {
             is_variable_equal = { which = kgi_reforms value = 3 }
@@ -902,6 +1379,13 @@ custom_text_box = {
 custom_button = {
     name = kgi_reform_4_gui
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         kgi_court = yes
         1020 = {
             is_variable_equal = { which = kgi_reforms value = 3 }
@@ -934,6 +1418,13 @@ custom_button = {
 custom_button = {
     name = kgi_reform_4_override_gui
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         kgi_court = yes
         1020 = {
             is_variable_equal = { which = kgi_reforms value = 3 }
@@ -964,20 +1455,207 @@ custom_button = {
 }
 
 custom_text_box = {
+    name = kgi_panel_vote_rule
+    potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
+        1020 = { kgi_term_available = no }
+    }
+}
+
+custom_text_box = {
+    name = kgi_policy_unset
+    potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
+        1020 = { kgi_term_available = yes }
+        1020 = { kgi_term_live = no }
+    }
+}
+
+custom_text_box = {
+    name = kgi_policy_brief_farms
+    potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
+        1020 = { kgi_term_available = yes }
+        1020 = { kgi_term_live = yes has_province_flag = kgi_order_farms }
+    }
+}
+
+custom_text_box = {
+    name = kgi_policy_brief_shipping
+    potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
+        1020 = { kgi_term_available = yes }
+        1020 = { kgi_term_live = yes has_province_flag = kgi_order_shipping }
+    }
+}
+
+custom_text_box = {
+    name = kgi_policy_brief_thrift
+    potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
+        1020 = { kgi_term_available = yes }
+        1020 = { kgi_term_live = yes has_province_flag = kgi_order_thrift }
+    }
+}
+
+custom_text_box = {
+    name = kgi_policy_brief_army
+    potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
+        1020 = { kgi_term_available = yes }
+        1020 = { kgi_term_live = yes has_province_flag = kgi_order_army }
+    }
+}
+
+custom_text_box = {
+    name = kgi_policy_brief_fleet
+    potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
+        1020 = { kgi_term_available = yes }
+        1020 = { kgi_term_live = yes has_province_flag = kgi_order_fleet }
+    }
+}
+
+custom_text_box = {
+    name = kgi_policy_brief_relief
+    potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
+        1020 = { kgi_term_available = yes }
+        1020 = { kgi_term_live = yes has_province_flag = kgi_order_relief }
+    }
+}
+
+custom_text_box = {
+    name = kgi_policy_brief_lords
+    potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
+        1020 = { kgi_term_available = yes }
+        1020 = { kgi_term_live = yes has_province_flag = kgi_order_lords }
+    }
+}
+
+custom_text_box = {
+    name = kgi_policy_ready
+    potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
+        1020 = { kgi_term_available = yes }
+        1020 = { kgi_special_open = yes has_province_flag = kgi_special_ready }
+    }
+}
+
+custom_text_box = {
+    name = kgi_panel_works_heading
+    potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
+    }
+}
+
+custom_text_box = {
     name = kgi_panel_due
-    potential = { kgi_council_due = yes }
+    potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
+        kgi_council_due = yes
+    }
 }
 
 custom_text_box = {
     name = kgi_panel_wait
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         NOT = { kgi_council_due = yes }
     }
 }
 
 custom_button = {
     name = kgi_convene_gui
-    potential = { kgi_court = yes }
+    potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
+        kgi_court = yes
+    }
     trigger = {
         custom_trigger_tooltip = { tooltip = kgi_council_due_tt kgi_council_due = yes }
         custom_trigger_tooltip = {
@@ -1033,6 +1711,13 @@ custom_button = {
 custom_button = {
     name = kgi_volunteer_gui
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         is_subject_of_type = daimyo_vassal
         overlord = { kgi_court = yes }
     }
@@ -1061,6 +1746,7 @@ custom_button = {
 custom_button = {
     name = kgi_accounts_gui
     potential = {
+        1020 = { kgi_term_available = no }
         OR = {
             kgi_court = yes
             AND = {
@@ -1090,8 +1776,34 @@ custom_button = {
 }
 
 custom_button = {
+    name = kgi_open_ledger
+    potential = {
+        1020 = { kgi_term_available = yes }
+        NOT = { has_country_flag = kgi_view_orders }
+        NOT = { has_country_flag = kgi_view_accounts }
+        always = yes
+    }
+    trigger = { always = yes }
+    effect = {
+        hidden_effect = {
+            clr_country_flag = kgi_view_orders
+            clr_country_flag = kgi_view_accounts
+            set_country_flag = kgi_view_accounts
+        }
+    }
+    tooltip = kgi_tab_accounts_tt
+}
+
+custom_button = {
     name = kgi_open_stores_gui
     potential = {
+        OR = {
+            1020 = { kgi_term_available = no }
+            AND = {
+                NOT = { has_country_flag = kgi_view_orders }
+                NOT = { has_country_flag = kgi_view_accounts }
+            }
+        }
         OR = {
             kgi_court = yes
             AND = {
@@ -1125,4 +1837,1312 @@ custom_button = {
         }
     }
     tooltip = kgi_open_stores_desc
+}
+
+custom_text_box = {
+    name = kgi_choose_farms_title
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+    }
+}
+
+custom_text_box = {
+    name = kgi_choose_farms_brief
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+    }
+}
+
+custom_button = {
+    name = kgi_choose_farms
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+        always = yes
+    }
+    trigger = {
+        custom_trigger_tooltip = { tooltip = kgi_shogun_only_tt kgi_court = yes }
+        custom_trigger_tooltip = { tooltip = kgi_issue_cost_tt kgi_may_issue = yes }
+    }
+    effect = {
+        hidden_effect = { kgi_issue_farms = yes }
+    }
+    tooltip = kgi_choose_farms_tt
+}
+
+custom_text_box = {
+    name = kgi_choose_shipping_title
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+    }
+}
+
+custom_text_box = {
+    name = kgi_choose_shipping_brief
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+    }
+}
+
+custom_button = {
+    name = kgi_choose_shipping
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+        always = yes
+    }
+    trigger = {
+        custom_trigger_tooltip = { tooltip = kgi_shogun_only_tt kgi_court = yes }
+        custom_trigger_tooltip = { tooltip = kgi_issue_cost_tt kgi_may_issue = yes }
+    }
+    effect = {
+        hidden_effect = { kgi_issue_shipping = yes }
+    }
+    tooltip = kgi_choose_shipping_tt
+}
+
+custom_text_box = {
+    name = kgi_choose_thrift_title
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+    }
+}
+
+custom_text_box = {
+    name = kgi_choose_thrift_brief
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+    }
+}
+
+custom_button = {
+    name = kgi_choose_thrift
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+        always = yes
+    }
+    trigger = {
+        custom_trigger_tooltip = { tooltip = kgi_shogun_only_tt kgi_court = yes }
+        custom_trigger_tooltip = { tooltip = kgi_issue_cost_tt kgi_may_issue = yes }
+    }
+    effect = {
+        hidden_effect = { kgi_issue_thrift = yes }
+    }
+    tooltip = kgi_choose_thrift_tt
+}
+
+custom_text_box = {
+    name = kgi_choose_army_title
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+    }
+}
+
+custom_text_box = {
+    name = kgi_choose_army_brief
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+    }
+}
+
+custom_button = {
+    name = kgi_choose_army
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+        always = yes
+    }
+    trigger = {
+        custom_trigger_tooltip = { tooltip = kgi_shogun_only_tt kgi_court = yes }
+        custom_trigger_tooltip = { tooltip = kgi_issue_cost_tt kgi_may_issue = yes }
+    }
+    effect = {
+        hidden_effect = { kgi_issue_army = yes }
+    }
+    tooltip = kgi_choose_army_tt
+}
+
+custom_text_box = {
+    name = kgi_choose_fleet_title
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+    }
+}
+
+custom_text_box = {
+    name = kgi_choose_fleet_brief
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+    }
+}
+
+custom_button = {
+    name = kgi_choose_fleet
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+        always = yes
+    }
+    trigger = {
+        custom_trigger_tooltip = { tooltip = kgi_shogun_only_tt kgi_court = yes }
+        custom_trigger_tooltip = { tooltip = kgi_issue_cost_tt kgi_may_issue = yes }
+    }
+    effect = {
+        hidden_effect = { kgi_issue_fleet = yes }
+    }
+    tooltip = kgi_choose_fleet_tt
+}
+
+custom_text_box = {
+    name = kgi_choose_relief_title
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+    }
+}
+
+custom_text_box = {
+    name = kgi_choose_relief_brief
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+    }
+}
+
+custom_button = {
+    name = kgi_choose_relief
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+        always = yes
+    }
+    trigger = {
+        custom_trigger_tooltip = { tooltip = kgi_shogun_only_tt kgi_court = yes }
+        custom_trigger_tooltip = { tooltip = kgi_issue_cost_tt kgi_may_issue = yes }
+    }
+    effect = {
+        hidden_effect = { kgi_issue_relief = yes }
+    }
+    tooltip = kgi_choose_relief_tt
+}
+
+custom_text_box = {
+    name = kgi_choose_lords_title
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+    }
+}
+
+custom_text_box = {
+    name = kgi_choose_lords_brief
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+    }
+}
+
+custom_button = {
+    name = kgi_choose_lords
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+        always = yes
+    }
+    trigger = {
+        custom_trigger_tooltip = { tooltip = kgi_shogun_only_tt kgi_court = yes }
+        custom_trigger_tooltip = { tooltip = kgi_issue_cost_tt kgi_may_issue = yes }
+    }
+    effect = {
+        hidden_effect = { kgi_issue_lords = yes }
+    }
+    tooltip = kgi_choose_lords_tt
+}
+
+custom_text_box = {
+    name = kgi_choose_cost
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+    }
+}
+
+custom_text_box = {
+    name = kgi_choose_high
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+        1020 = {
+            check_variable = { which = kgi_authority value = 60 }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_choose_low
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = no }
+        1020 = {
+            NOT = {
+                check_variable = { which = kgi_authority value = 60 }
+            }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_heading
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+    }
+}
+
+custom_text_box = {
+    name = kgi_term_year_1
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = {
+            NOT = {
+                had_province_flag = { flag = kgi_order_date days = 365 }
+            }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_term_year_2
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = {
+            had_province_flag = { flag = kgi_order_date days = 365 }
+            NOT = {
+                had_province_flag = { flag = kgi_order_date days = 730 }
+            }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_term_year_3
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = {
+            had_province_flag = { flag = kgi_order_date days = 730 }
+            NOT = {
+                had_province_flag = { flag = kgi_order_date days = 1095 }
+            }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_term_year_4
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = {
+            had_province_flag = { flag = kgi_order_date days = 1095 }
+            NOT = {
+                had_province_flag = { flag = kgi_order_date days = 1460 }
+            }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_term_year_5
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = {
+            had_province_flag = { flag = kgi_order_date days = 1460 }
+            NOT = {
+                had_province_flag = { flag = kgi_order_date days = 1825 }
+            }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_special_heading
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_farms_title
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_farms }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_farms_benefit
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_farms }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_farms_goal
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_farms }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_farms_reward
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_farms }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_farms_target
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_farms }
+        1020 = { has_province_flag = kgi_special_ready }
+        has_saved_global_event_target = kgi_order_site
+    }
+}
+
+custom_button = {
+    name = kgi_active_farms_special
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_farms }
+        1020 = { has_province_flag = kgi_special_ready }
+        1020 = { kgi_special_open = yes }
+    }
+    trigger = {
+        custom_trigger_tooltip = { tooltip = kgi_shogun_only_tt kgi_court = yes }
+        custom_trigger_tooltip = { tooltip = kgi_special_cost_tt kgi_can_reward_farms = yes }
+    }
+    effect = {
+        hidden_effect = { kgi_reward_farms = yes }
+    }
+    tooltip = kgi_active_farms_special_tt
+}
+
+custom_text_box = {
+    name = kgi_active_shipping_title
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_shipping }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_shipping_benefit
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_shipping }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_shipping_goal
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_shipping }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_shipping_reward
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_shipping }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_shipping_target
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_shipping }
+        1020 = { has_province_flag = kgi_special_ready }
+        has_saved_global_event_target = kgi_order_site
+    }
+}
+
+custom_button = {
+    name = kgi_active_shipping_special
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_shipping }
+        1020 = { has_province_flag = kgi_special_ready }
+        1020 = { kgi_special_open = yes }
+    }
+    trigger = {
+        custom_trigger_tooltip = { tooltip = kgi_shogun_only_tt kgi_court = yes }
+        custom_trigger_tooltip = { tooltip = kgi_special_cost_tt kgi_can_reward_shipping = yes }
+    }
+    effect = {
+        hidden_effect = { kgi_reward_shipping = yes }
+    }
+    tooltip = kgi_active_shipping_special_tt
+}
+
+custom_text_box = {
+    name = kgi_active_thrift_title
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_thrift }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_thrift_benefit
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_thrift }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_thrift_goal
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_thrift }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_thrift_reward
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_thrift }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_thrift_target
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_thrift }
+        1020 = { has_province_flag = kgi_special_ready }
+        has_saved_global_event_target = kgi_order_site
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_thrift_area
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_thrift }
+    }
+}
+
+custom_button = {
+    name = kgi_active_thrift_special
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_thrift }
+        1020 = { has_province_flag = kgi_special_ready }
+        1020 = { kgi_special_open = yes }
+    }
+    trigger = {
+        custom_trigger_tooltip = { tooltip = kgi_shogun_only_tt kgi_court = yes }
+        custom_trigger_tooltip = { tooltip = kgi_special_cost_tt kgi_can_reward_thrift = yes }
+    }
+    effect = {
+        hidden_effect = { kgi_reward_thrift = yes }
+    }
+    tooltip = kgi_active_thrift_special_tt
+}
+
+custom_text_box = {
+    name = kgi_active_army_title
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_army }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_army_benefit
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_army }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_army_goal
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_army }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_army_reward
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_army }
+    }
+}
+
+custom_button = {
+    name = kgi_active_army_special
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_army }
+        1020 = { has_province_flag = kgi_special_ready }
+        1020 = { kgi_special_open = yes }
+    }
+    trigger = {
+        custom_trigger_tooltip = { tooltip = kgi_shogun_only_tt kgi_court = yes }
+        custom_trigger_tooltip = { tooltip = kgi_special_cost_tt kgi_can_reward_army = yes }
+    }
+    effect = {
+        hidden_effect = { kgi_reward_army = yes }
+    }
+    tooltip = kgi_active_army_special_tt
+}
+
+custom_text_box = {
+    name = kgi_active_fleet_title
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_fleet }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_fleet_benefit
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_fleet }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_fleet_goal
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_fleet }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_fleet_reward
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_fleet }
+    }
+}
+
+custom_button = {
+    name = kgi_active_fleet_special
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_fleet }
+        1020 = { has_province_flag = kgi_special_ready }
+        1020 = { kgi_special_open = yes }
+    }
+    trigger = {
+        custom_trigger_tooltip = { tooltip = kgi_shogun_only_tt kgi_court = yes }
+        custom_trigger_tooltip = { tooltip = kgi_special_cost_tt kgi_can_reward_fleet = yes }
+    }
+    effect = {
+        hidden_effect = { kgi_reward_fleet = yes }
+    }
+    tooltip = kgi_active_fleet_special_tt
+}
+
+custom_text_box = {
+    name = kgi_active_relief_title
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_relief }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_relief_benefit
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_relief }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_relief_goal
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_relief }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_relief_reward
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_relief }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_relief_target
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_relief }
+        1020 = { has_province_flag = kgi_special_ready }
+        has_saved_global_event_target = kgi_order_site
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_relief_area
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_relief }
+    }
+}
+
+custom_button = {
+    name = kgi_active_relief_special
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_relief }
+        1020 = { has_province_flag = kgi_special_ready }
+        1020 = { kgi_special_open = yes }
+    }
+    trigger = {
+        custom_trigger_tooltip = { tooltip = kgi_shogun_only_tt kgi_court = yes }
+        custom_trigger_tooltip = { tooltip = kgi_special_cost_tt kgi_can_reward_relief = yes }
+    }
+    effect = {
+        hidden_effect = { kgi_reward_relief = yes }
+    }
+    tooltip = kgi_active_relief_special_tt
+}
+
+custom_text_box = {
+    name = kgi_active_lords_title
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_lords }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_lords_benefit
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_lords }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_lords_goal
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_lords }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_lords_reward
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_lords }
+    }
+}
+
+custom_text_box = {
+    name = kgi_active_lords_target
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_lords }
+        1020 = { has_province_flag = kgi_special_ready }
+        has_saved_global_event_target = kgi_order_host
+    }
+}
+
+custom_button = {
+    name = kgi_active_lords_special
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_order_lords }
+        1020 = { has_province_flag = kgi_special_ready }
+        1020 = { kgi_special_open = yes }
+    }
+    trigger = {
+        custom_trigger_tooltip = { tooltip = kgi_shogun_only_tt kgi_court = yes }
+        custom_trigger_tooltip = { tooltip = kgi_special_cost_tt kgi_can_reward_lords = yes }
+    }
+    effect = {
+        hidden_effect = { kgi_reward_lords = yes }
+    }
+    tooltip = kgi_active_lords_special_tt
+}
+
+custom_text_box = {
+    name = kgi_special_weak
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = {
+            NOT = { has_province_flag = kgi_special_authorized }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_special_wait
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { kgi_special_open = yes }
+        NOT = {
+            1020 = { has_province_flag = kgi_special_ready }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_special_done
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { has_province_flag = kgi_special_used }
+    }
+}
+
+custom_text_box = {
+    name = kgi_special_go
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { kgi_special_open = yes }
+        1020 = { has_province_flag = kgi_special_ready }
+        1020 = {
+            owner = {
+                OR = {
+                    kgi_can_reward_farms = yes
+                    kgi_can_reward_shipping = yes
+                    kgi_can_reward_thrift = yes
+                    kgi_can_reward_army = yes
+                    kgi_can_reward_fleet = yes
+                    kgi_can_reward_relief = yes
+                    kgi_can_reward_lords = yes
+                }
+            }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_special_invalid
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_orders
+        1020 = { kgi_term_live = yes }
+        1020 = { kgi_special_open = yes }
+        1020 = { has_province_flag = kgi_special_ready }
+        1020 = {
+            owner = {
+                NOT = {
+                    OR = {
+                        kgi_can_reward_farms = yes
+                        kgi_can_reward_shipping = yes
+                        kgi_can_reward_thrift = yes
+                        kgi_can_reward_army = yes
+                        kgi_can_reward_fleet = yes
+                        kgi_can_reward_relief = yes
+                        kgi_can_reward_lords = yes
+                    }
+                }
+            }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_heading
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_net
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_peace_band
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_peace_yes
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = { kgi_rank_peace_active = yes }
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_peace_no
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = { kgi_rank_peace_active = no }
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_peace_effects
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_strong_band
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_strong_yes
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = { kgi_rank_strong_active = yes }
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_strong_no
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = { kgi_rank_strong_active = no }
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_strong_effects
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_normal_band
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_normal_yes
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = { kgi_rank_normal_active = yes }
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_normal_no
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = { kgi_rank_normal_active = no }
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_normal_effects
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_weak_band
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_weak_yes
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = { kgi_rank_weak_active = yes }
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_weak_no
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = { kgi_rank_weak_active = no }
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_weak_effects
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_crisis_band
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_crisis_yes
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = { kgi_rank_crisis_active = yes }
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_crisis_no
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = { kgi_rank_crisis_active = no }
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_crisis_effects
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+    }
+}
+
+custom_text_box = {
+    name = kgi_record_heading
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+    }
+}
+
+custom_text_box = {
+    name = kgi_no_record
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = {
+            NOT = {
+                check_variable = { which = kgi_last_war value = 1 }
+            }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_record_70
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = {
+            is_variable_equal = { which = kgi_last_war value = 70 }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_record_71
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = {
+            is_variable_equal = { which = kgi_last_war value = 71 }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_record_61
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = {
+            is_variable_equal = { which = kgi_last_war value = 61 }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_record_62
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = {
+            is_variable_equal = { which = kgi_last_war value = 62 }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_record_63
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = {
+            is_variable_equal = { which = kgi_last_war value = 63 }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_record_64
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = {
+            is_variable_equal = { which = kgi_last_war value = 64 }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_record_65
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = {
+            is_variable_equal = { which = kgi_last_war value = 65 }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_record_66
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = {
+            is_variable_equal = { which = kgi_last_war value = 66 }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_record_67
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = {
+            is_variable_equal = { which = kgi_last_war value = 67 }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_record_68
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = {
+            is_variable_equal = { which = kgi_last_war value = 68 }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_record_69
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+        1020 = {
+            is_variable_equal = { which = kgi_last_war value = 69 }
+        }
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_rules
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+    }
+}
+
+custom_text_box = {
+    name = kgi_ledger_special
+    potential = {
+        1020 = { kgi_term_available = yes }
+        has_country_flag = kgi_view_accounts
+    }
 }
