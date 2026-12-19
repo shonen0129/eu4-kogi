@@ -49,6 +49,24 @@ for name in ('declarewar', 'threaten_war'):
 sengoku = dict(definitions_in('cb_types/00_cb_types.txt')['cb_sengoku'])
 assert ('NOT', [('kgi_private_war', 'yes')]) in sengoku['prerequisites']
 
+# The survey is cumulative. Refreshes must never repeat the one-time land registration.
+modifiers = definitions_in('event_modifiers/kgi_court.txt')
+assert dict(modifiers['kgi_survey']) == {'local_tax_modifier': '0.10', 'local_unrest': '-1'}
+assert dict(modifiers['kgi_assurance']) == {'liberty_desire': '-5'}
+assert ('check_variable', [('which', 'kgi_reforms'), ('value', '1')]) in dict(triggers['kgi_survey_active'])['1020']
+effects = definitions_in('scripted_effects/kgi_reforms.txt')
+def effect_keys(entries):
+    for key,value in entries:
+        yield key
+        if isinstance(value, list):
+            yield from effect_keys(value)
+
+refresh = set(effect_keys(effects['kgi_refresh_court']))
+assert {'kgi_sync_survey', 'kgi_sync_assurance'} <= refresh
+assert not refresh.intersection({'set_province_flag', 'kgi_change_authority', 'add_liberty_desire'})
+assert 'set_province_flag' in effect_keys(effects['kgi_enact_reform_1'])
+assert {'remove_country_modifier', 'remove_province_modifier'} <= set(effect_keys(effects['kgi_clear_court_bonuses']))
+
 # Each EU4 scripted widget has one layout node and one matching script binding.
 def widgets(entries):
     for kind,fields in entries:

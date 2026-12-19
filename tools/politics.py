@@ -6,9 +6,15 @@ kgi_road = { local_friendly_movement_speed = 0.20 supply_limit_modifier = 0.20 }
 kgi_store = { local_unrest = -2 local_manpower_modifier = 0.15 }
 kgi_defiance = { diplomatic_reputation = -1 }
 kgi_honoured = { diplomatic_reputation = 1 }
+kgi_survey = { local_tax_modifier = 0.10 local_unrest = -1 }
+kgi_assurance = { liberty_desire = -5 }
 kgi_service = { land_forcelimit_modifier = 0.05 }
 kgi_compact = { diplomatic_reputation = 1 vassal_income = 0.10 }
 ''')
+tr('kgi_survey','幕府の検地')
+tr('desc_kgi_survey','幕府が田畑の広さと石高を調べ、年貢の納め先を定めた。幕府直轄の中核州である間、検地の効果を受ける。')
+tr('kgi_assurance','所領安堵')
+tr('desc_kgi_assurance','将軍が諸家の所領を公に認めたことで、幕府への信頼が高まっている。')
 for key,name in {'port':'公儀の指定港','road':'街道と宿駅','store':'公儀の備蓄蔵','defiance':'公儀への不服従','honoured':'公儀への奉公','service':'軍役帳','compact':'幕藩体制'}.items(): tr('kgi_'+key,name)
 write('common/opinion_modifiers/kgi_opinion.txt','''
 kgi_favour = { opinion = 20 yearly_decay = 2 }
@@ -121,8 +127,10 @@ class Reform(NamedTuple):
     modifier: str = ''
 
 reforms = [
-    Reform('所領安堵帳', '所領安堵帳を整える', 1, 55,
-           '施行時に国内大名が持つ日本の所領を安堵する。対象州を裁定で他家に引き渡すと権威－5。国内大名が0家なら対象州なし。私戦は天下惣無事令の発布時から禁止。',
+    Reform('検地と所領安堵', '検地を行い、諸家の所領を安堵する', 1, 55,
+           '幕府の直轄中核州は州税収＋10%、州の不穏度－1。海外や施行後に中核化した州も対象。\\n'
+           '国内外の直属大名は独立欲求－5%。\\n'
+           '施行時に大名が持つ日本の所領を記録する。安堵した州を裁定で他家に引き渡すと権威－5。',
            on_enact='every_subject_country = { limit = { kgi_domestic = yes } every_owned_province = { limit = { region = japan_region } set_province_flag = kgi_title_@ROOT } }'),
     Reform('諸家の軍役', '諸家の軍役を定める', 2, 60,
            '幕府の陸軍扶養限界＋5%（軍役帳）。遠征の軍役を命じられた大名は15ダカットで金納できる。',
@@ -147,12 +155,65 @@ for stage, reform in enumerate(reforms, 1):
             }}
             add_country_modifier = {{ name = {reform.modifier} duration = -1 }}
         }}''')
-reform_effects = ['''kgi_refresh_court = {
-    kgi_count_support = yes
+reform_effects = ['''
+# Province scope. The owner can change independently of the province's original title.
+kgi_sync_survey = {
+    if = {
+        limit = { is_core = owner owner = { kgi_survey_active = yes } }
+        if = {
+            limit = { NOT = { has_province_modifier = kgi_survey } }
+            add_province_modifier = { name = kgi_survey duration = -1 }
+        }
+    }
+    else_if = {
+        limit = { has_province_modifier = kgi_survey }
+        remove_province_modifier = kgi_survey
+    }
+}
+# Country scope. Give the subject a standing modifier so ordinary vassals are unaffected.
+kgi_sync_assurance = {
+    if = {
+        limit = { is_subject_of_type = daimyo_vassal overlord = { kgi_survey_active = yes } }
+        if = {
+            limit = { NOT = { has_country_modifier = kgi_assurance } }
+            add_country_modifier = { name = kgi_assurance duration = -1 }
+        }
+    }
+    else_if = {
+        limit = { has_country_modifier = kgi_assurance }
+        remove_country_modifier = kgi_assurance
+    }
+}
+# Only the current shogun's land and subjects need to be reconciled on load or refresh.
+kgi_refresh_court = {
+    if = {
+        limit = { kgi_survey_active = yes }
+        if = { limit = { NOT = { has_country_flag = kgi_survey_admin } } set_country_flag = kgi_survey_admin }
+        every_owned_province = { kgi_sync_survey = yes }
+        every_subject_country = { kgi_sync_assurance = yes }
+    }
     if = {
         limit = { kgi_court = yes }
         ''' + '\n'.join(bonuses) + '''
     }
+    kgi_count_support = yes
+}
+# End the current administration without erasing titles or the reform level in Kyoto.
+kgi_clear_court_bonuses = {
+    clr_country_flag = kgi_survey_admin
+    every_owned_province = { limit = { has_province_modifier = kgi_survey } remove_province_modifier = kgi_survey }
+    every_subject_country = { limit = { has_country_modifier = kgi_assurance } remove_country_modifier = kgi_assurance }
+    if = { limit = { has_country_modifier = kgi_compact } remove_country_modifier = kgi_compact }
+    if = { limit = { has_country_modifier = kgi_service } remove_country_modifier = kgi_service }
+}
+kgi_court_pulse = {
+    if = {
+        limit = { has_country_flag = kgi_survey_admin NOT = { kgi_survey_active = yes } }
+        kgi_clear_court_bonuses = yes
+    }
+    if = { limit = { kgi_shogun = yes } kgi_refresh_court = yes }
+    # Scripted independence can bypass on_dependency_lost.
+    if = { limit = { has_country_modifier = kgi_assurance } kgi_sync_assurance = yes }
 }''']
 for stage, reform in enumerate(reforms, 1):
     key = f'kgi_reform_{stage}'

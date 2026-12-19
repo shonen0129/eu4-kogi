@@ -7,6 +7,10 @@ kgi_court = {
     kgi_shogun = yes
     has_global_flag = kgi_edict
 }
+kgi_survey_active = {
+    kgi_court = yes
+    1020 = { check_variable = { which = kgi_reforms value = 1 } }
+}
 # The peace edict follows allegiance, even when a house has no land in Japan.
 kgi_daimyo_of = {
     is_subject_of_type = daimyo_vassal
@@ -267,8 +271,7 @@ for key in ['unite_japan','united_japan']:
                 limit = { has_global_flag = kgi_edict }
                 custom_tooltip = kgi_end_tt
                 clr_global_flag = kgi_edict
-                if = { limit = { has_country_modifier = kgi_compact } remove_country_modifier = kgi_compact }
-                if = { limit = { has_country_modifier = kgi_service } remove_country_modifier = kgi_service }
+                hidden_effect = { kgi_clear_court_bonuses = yes }
                 1020 = { clr_province_flag = kgi_council_date }
             }
 '''+upstream[p:]

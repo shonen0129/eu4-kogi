@@ -2,6 +2,13 @@ kgi_shogun = { has_reform = shogunate owns = 1020 }
 
 kgi_court = { kgi_shogun = yes has_global_flag = kgi_edict }
 
+kgi_survey_active = {
+    kgi_court = yes
+    1020 = {
+        check_variable = { which = kgi_reforms value = 1 }
+    }
+}
+
 # The peace edict follows allegiance, even when a house has no land in Japan.
 kgi_daimyo_of = { is_subject_of_type = daimyo_vassal is_subject_of = $LORD$ }
 

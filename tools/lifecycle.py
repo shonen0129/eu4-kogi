@@ -1,9 +1,9 @@
 write('common/on_actions/kgi_court.txt','''
 on_startup = {
-    if = { limit = { kgi_shogun = yes } kgi_refresh_court = yes }
+    kgi_court_pulse = yes
 }
 on_monthly_pulse = {
-    if = { limit = { kgi_shogun = yes } kgi_refresh_court = yes }
+    kgi_court_pulse = yes
     if = { limit = { kgi_court = yes is_at_war = yes } country_event = { id = kogi.49 } }
 }
 on_yearly_pulse = {
@@ -28,7 +28,20 @@ on_separate_war_lost = {
 on_separate_war_won = {
     if = { limit = { kgi_court = yes FROM = { has_country_flag = kgi_front has_country_flag = kgi_aux } } FROM = { set_country_flag = kgi_left } }
 }
+on_core = {
+    if = { limit = { has_global_flag = kgi_edict } kgi_sync_survey = yes }
+}
+# ROOT is the overlord, FROM is the subject.
+on_dependency_gained = {
+    FROM = { kgi_sync_assurance = yes }
+}
+on_dependency_lost = {
+    FROM = {
+        if = { limit = { has_country_modifier = kgi_assurance } remove_country_modifier = kgi_assurance }
+    }
+}
 on_province_owner_change = {
+    if = { limit = { has_global_flag = kgi_edict } kgi_sync_survey = yes }
     if = { limit = { province_id = 1020 has_global_flag = kgi_edict }
         clr_province_flag = kgi_kyoto_transfer_booked
         FROM = { save_event_target_as = kgi_previous_lord }
@@ -36,10 +49,7 @@ on_province_owner_change = {
         if = { limit = { NOT = { has_province_flag = kgi_kyoto_transfer_booked } }
             every_country = { limit = { has_country_flag = kgi_front } country_event = { id = kogi.78 } }
         }
-        FROM = {
-            if = { limit = { has_country_modifier = kgi_service } remove_country_modifier = kgi_service }
-            if = { limit = { has_country_modifier = kgi_compact } remove_country_modifier = kgi_compact }
-        }
+        FROM = { kgi_clear_court_bonuses = yes }
         # Carry the existing register across a change of shogun, including through an interregnum.
         if = { limit = { check_variable = { which = kgi_reforms value = 1 } }
             owner = {
@@ -49,7 +59,11 @@ on_province_owner_change = {
                 }
             }
         }
-        owner = { country_event = { id = kogi.31 days = 1 } }
+        owner = {
+            # Vanilla may promote a daimyo via scripted independence without a dependency-lost hook.
+            kgi_sync_assurance = yes
+            country_event = { id = kogi.31 days = 1 }
+        }
     }
 }
 ''')

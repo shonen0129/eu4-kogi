@@ -34,8 +34,7 @@ country_decisions = {
                 limit = { has_global_flag = kgi_edict }
                 custom_tooltip = kgi_end_tt
                 clr_global_flag = kgi_edict
-                if = { limit = { has_country_modifier = kgi_compact } remove_country_modifier = kgi_compact }
-                if = { limit = { has_country_modifier = kgi_service } remove_country_modifier = kgi_service }
+                hidden_effect = { kgi_clear_court_bonuses = yes }
                 1020 = { clr_province_flag = kgi_council_date }
             }
 
@@ -130,8 +129,7 @@ country_decisions = {
                 limit = { has_global_flag = kgi_edict }
                 custom_tooltip = kgi_end_tt
                 clr_global_flag = kgi_edict
-                if = { limit = { has_country_modifier = kgi_compact } remove_country_modifier = kgi_compact }
-                if = { limit = { has_country_modifier = kgi_service } remove_country_modifier = kgi_service }
+                hidden_effect = { kgi_clear_court_bonuses = yes }
                 1020 = { clr_province_flag = kgi_council_date }
             }
 

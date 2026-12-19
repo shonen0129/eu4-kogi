@@ -1,5 +1,56 @@
+# Province scope. The owner can change independently of the province's original title.
+kgi_sync_survey = {
+    if = {
+        limit = {
+            is_core = owner
+            owner = { kgi_survey_active = yes }
+        }
+        if = {
+            limit = {
+                NOT = { has_province_modifier = kgi_survey }
+            }
+            add_province_modifier = { name = kgi_survey duration = -1 }
+        }
+    }
+    else_if = {
+        limit = { has_province_modifier = kgi_survey }
+        remove_province_modifier = kgi_survey
+    }
+}
+
+# Country scope. Give the subject a standing modifier so ordinary vassals are unaffected.
+kgi_sync_assurance = {
+    if = {
+        limit = {
+            is_subject_of_type = daimyo_vassal
+            overlord = { kgi_survey_active = yes }
+        }
+        if = {
+            limit = {
+                NOT = { has_country_modifier = kgi_assurance }
+            }
+            add_country_modifier = { name = kgi_assurance duration = -1 }
+        }
+    }
+    else_if = {
+        limit = { has_country_modifier = kgi_assurance }
+        remove_country_modifier = kgi_assurance
+    }
+}
+
+# Only the current shogun's land and subjects need to be reconciled on load or refresh.
 kgi_refresh_court = {
-    kgi_count_support = yes
+    if = {
+        limit = { kgi_survey_active = yes }
+        if = {
+            limit = {
+                NOT = { has_country_flag = kgi_survey_admin }
+            }
+            set_country_flag = kgi_survey_admin
+        }
+        every_owned_province = { kgi_sync_survey = yes }
+        every_subject_country = { kgi_sync_assurance = yes }
+    }
     if = {
         limit = { kgi_court = yes }
         if = {
@@ -20,6 +71,47 @@ kgi_refresh_court = {
             }
             add_country_modifier = { name = kgi_compact duration = -1 }
         }
+    }
+    kgi_count_support = yes
+}
+
+# End the current administration without erasing titles or the reform level in Kyoto.
+kgi_clear_court_bonuses = {
+    clr_country_flag = kgi_survey_admin
+    every_owned_province = {
+        limit = { has_province_modifier = kgi_survey }
+        remove_province_modifier = kgi_survey
+    }
+    every_subject_country = {
+        limit = { has_country_modifier = kgi_assurance }
+        remove_country_modifier = kgi_assurance
+    }
+    if = {
+        limit = { has_country_modifier = kgi_compact }
+        remove_country_modifier = kgi_compact
+    }
+    if = {
+        limit = { has_country_modifier = kgi_service }
+        remove_country_modifier = kgi_service
+    }
+}
+
+kgi_court_pulse = {
+    if = {
+        limit = {
+            has_country_flag = kgi_survey_admin
+            NOT = { kgi_survey_active = yes }
+        }
+        kgi_clear_court_bonuses = yes
+    }
+    if = {
+        limit = { kgi_shogun = yes }
+        kgi_refresh_court = yes
+    }
+    # Scripted independence can bypass on_dependency_lost.
+    if = {
+        limit = { has_country_modifier = kgi_assurance }
+        kgi_sync_assurance = yes
     }
 }
 

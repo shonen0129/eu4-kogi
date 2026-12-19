@@ -8,6 +8,10 @@ kgi_defiance = { diplomatic_reputation = -1 }
 
 kgi_honoured = { diplomatic_reputation = 1 }
 
+kgi_survey = { local_tax_modifier = 0.10 local_unrest = -1 }
+
+kgi_assurance = { liberty_desire = -5 }
+
 kgi_service = { land_forcelimit_modifier = 0.05 }
 
 kgi_compact = { diplomatic_reputation = 1 vassal_income = 0.10 }
