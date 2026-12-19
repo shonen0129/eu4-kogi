@@ -7,6 +7,11 @@ kgi_court = {
     kgi_shogun = yes
     has_global_flag = kgi_edict
 }
+# The peace edict follows allegiance, even when a house has no land in Japan.
+kgi_daimyo_of = {
+    is_subject_of_type = daimyo_vassal
+    is_subject_of = $LORD$
+}
 kgi_domestic = {
     is_subject_of_type = daimyo_vassal
     any_owned_province = { region = japan_region }
@@ -102,11 +107,10 @@ kgi_reform_needs_override = {
 }
 # Diplomatic action scopes: ROOT = actor, FROM = recipient.
 kgi_private_war = {
-    kgi_domestic = yes
-    FROM = { kgi_domestic = yes }
+    is_subject_of_type = daimyo_vassal
     overlord = {
         kgi_court = yes
-        FROM = { is_subject_of = PREV }
+        FROM = { kgi_daimyo_of = { LORD = PREV } }
     }
 }
 kgi_proclamation_ready = {
@@ -142,17 +146,17 @@ kgi_proclamation_ready = {
 }
 kgi_internal_conflict = {
     any_subject_country = {
-        kgi_domestic = yes
+        is_subject_of_type = daimyo_vassal
         OR = {
             has_country_modifier = kgi_defiance
-            any_war_enemy_country = { kgi_domestic = yes is_subject_of = ROOT }
+            any_war_enemy_country = { kgi_daimyo_of = { LORD = ROOT } }
         }
     }
 }
 ''')
 tr('kgi_majority_tt','国内大名が3家以上なら、少なくとも3家かつ全体の3分の2以上が支持。残り1～2家なら全家が支持。0家なら起請文は不要（現在 [Root.kgi_support.GetValue]／[Root.kgi_houses.GetValue] 家）。')
 tr('kgi_reach_tt','幕府と起請文を守る大名が、北海道エリアを除く日本地方43州のうち29州以上を中核州として所有・支配（現在 [Root.kgi_reach.GetValue] 州）。')
-tr('kgi_ban_tt','天下惣無事令により私戦は禁止されています。領土の要求は将軍に提訴できます。')
+tr('kgi_ban_tt','天下惣無事令により、同じ将軍に仕える大名同士は宣戦や戦争の威嚇を行えません。')
 tr('kgi_corecost_tt','北海道エリアを除く日本地方に直轄の中核州を12州以上所有し、自ら支配している。')
 tr('kgi_authority_label','公儀の権威')
 write('common/scripted_effects/kgi_court.txt','''
@@ -226,20 +230,22 @@ kgi_enact = {
         set_variable = { which = kgi_projects value = 0 }
         set_variable = { which = kgi_reforms value = 0 }
     }
+    save_event_target_as = kgi_judge
     every_subject_country = {
-        limit = { kgi_domestic = yes }
+        limit = { is_subject_of_type = daimyo_vassal }
         country_event = { id = kogi.2 }
+        if = { limit = { is_at_war = yes } country_event = { id = kogi.25 } }
     }
     country_event = { id = kogi.3 }
 }
 ''')
-tr('kgi_peace_notice','国内大名間の新規宣戦を禁止。既存の私戦の主戦国には停戦を勧告し、評定と公儀の権威を解禁する。')
+tr('kgi_peace_notice','発布と同時に、海外の大名を含む全直属大名の間で宣戦と戦争の威嚇を禁じる。交戦中の両家には停戦を命じ、公儀評定と公儀の権威を解禁する。')
 decision('kgi_issue_edict','天下惣無事令を発する','畿内を押さえ、全国に停戦を命じるだけの実力を得た将軍が発布できる。起請文による支持は [Root.kgi_support.GetValue]／[Root.kgi_houses.GetValue] 家。幕府と署名家が支配する中核州は [Root.kgi_reach.GetValue]／43 州。大名の外交画面で所領を安堵し、起請文を求められる。','kgi_preparing_edict = yes','kgi_proclamation_ready = yes','custom_tooltip = kgi_peace_notice hidden_effect = { kgi_count_support = yes if = { limit = { kgi_proclamation_ready = yes } kgi_enact = yes } }','1',True)
 action('kgi_guarantee','所領を安堵し、起請文を求める','外交点10でこの家の所領を安堵し、惣無事令への支持を取り付ける。幕府への意見が＋100以上、独立欲求が25%未満の間、その家と支配する国内中核州を発布条件に算入する。','kgi_preparing_edict = yes FROM = { kgi_domestic = yes is_subject_of = ROOT }','dip_power = 10 FROM = { kgi_can_sign = yes }','FROM = { kgi_record_oath = yes } kgi_count_support = yes')
-event(2,'幕府より天下惣無事の布令','同じ幕府に仕える家への宣戦は以後禁じられる。境目の争いは将軍に訴え、平時には公儀の事業への参加を願い出られる。',[('布令を領内に伝えよ。','','',1)])
-event(3,'天下惣無事令','将軍の名で天下惣無事令を布告した。公儀の権威は50。地図右下、ミニマップ左の金の軍配から公儀評定を開ける。評定では直属大名に国内外の普請を委ねられる。海外直轄領には幕府の直臣を派遣でき、国内大名がいなければ日本の直轄領も整えられる。',[('全国に布令を伝えよ。','','',1)])
+event(2,'幕府より天下惣無事の布令','以後、所領の場所を問わず、同じ将軍に仕える大名同士の私戦を禁じる。国内大名は日本の境目争いを将軍に訴えられる。いずれの家も公儀の普請に志願できる。',[('布令を領内に伝えよ。','','',1)])
+event(3,'天下惣無事令','将軍の名で天下惣無事令を布告した。これより国内外の直属大名同士の私戦を禁じる。公儀の権威は50。地図右下、ミニマップ左の金の軍配から公儀評定を開ける。評定では直属大名に国内外の普請を委ねられる。海外直轄領には幕府の直臣を派遣でき、国内大名がいなければ日本の直轄領も整えられる。',[('全国に布令を伝えよ。','','',1)])
 panel_action('kgi_accounts','公儀の帳面を開く','公儀の権威 [1020.kgi_authority.GetValue]／100。完了した事業 [1020.kgi_projects.GetValue] 件、公布済みの改革 [1020.kgi_reforms.GetValue] 段階。','OR = { kgi_court = yes AND = { kgi_domestic = yes overlord = { kgi_court = yes } } }','always = yes','country_event = { id = kogi.4 }')
-event(4,'公儀の帳面','権威　[1020.kgi_authority.GetValue]／100\\n完了した事業　[1020.kgi_projects.GetValue] 件\\n公布済みの改革　[1020.kgi_reforms.GetValue]／4\\n\\n私戦・裁定拒否のない年は権威＋2。外敵との交戦中でも国内の平穏は評価する。事業の完遂は＋4、将軍の代替わりは－10。',[('帳面を閉じる。','','',1)])
+event(4,'公儀の帳面','権威　[1020.kgi_authority.GetValue]／100\\n完了した事業　[1020.kgi_projects.GetValue] 件\\n公布済みの改革　[1020.kgi_reforms.GetValue]／4\\n\\n直属大名同士の私戦や命令拒否のない年は権威＋2。対外戦争中も加算する。事業の完遂は＋4、将軍の代替わりは－10。',[('帳面を閉じる。','','',1)])
 # Preserve vanilla diplomatic hooks and effects; these two conditions use the same rule.
 path = 'common/diplomatic_actions/00_diplomatic_actions.txt'
 upstream = (base/path).read_text(encoding='cp1252')

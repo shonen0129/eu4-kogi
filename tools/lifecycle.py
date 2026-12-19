@@ -73,26 +73,22 @@ event(24,'領地の訴え','大名は近隣の係争州を評定に送る。',[]
 # Foreign participation in any of their wars conservatively rules out forced peace.
 stop='''save_event_target_as = kgi_attacker
     every_war_enemy_country = {
-        limit = { kgi_domestic = yes is_subject_of = event_target:kgi_judge is_in_war = { attacker_leader = ROOT defender_leader = THIS } }
+        limit = { kgi_daimyo_of = { LORD = event_target:kgi_judge } is_in_war = { attacker_leader = ROOT defender_leader = THIS } }
         save_event_target_as = kgi_defender
         ROOT = { country_event = { id = kogi.26 } }
     }'''
 event(25,'停戦命令の送達','大名の私戦を確認する。',[],hidden=True,immediate=stop)
 safe='''event_target:kgi_judge = { kgi_court = yes }
-    event_target:kgi_attacker = { is_subject_of = event_target:kgi_judge
+    event_target:kgi_attacker = { kgi_daimyo_of = { LORD = event_target:kgi_judge }
         is_in_war = { attacker_leader = event_target:kgi_attacker defender_leader = event_target:kgi_defender }
         NOT = { any_war_enemy_country = { NOT = { is_subject_of = event_target:kgi_judge } } } }
-    event_target:kgi_defender = { is_subject_of = event_target:kgi_judge
+    event_target:kgi_defender = { kgi_daimyo_of = { LORD = event_target:kgi_judge }
         NOT = { any_war_enemy_country = { NOT = { is_subject_of = event_target:kgi_judge } } } }'''
 for n in [26,27]:
     event(n,'私戦への停戦命令','[kgi_judge.GetName]は[kgi_attacker.GetName]と[kgi_defender.GetName]に停戦を求めた。両主戦国が受諾すれば現境界で講和する。',[
         ('停戦を受諾する。',safe,'event_target:kgi_defender = { country_event = { id = kogi.27 } }' if n==26 else 'white_peace = event_target:kgi_attacker',6),
         ('命令を拒み、戦を続ける。',safe,'add_country_modifier = { name = kgi_defiance duration = 1825 } '+authority(-3),1),
         ('関係国が変わった。講和は各家に委ねる。','NOT = { AND = { '+safe+' } }','',1)])
-path=mod/'common/scripted_effects/kgi_court.txt'
-s=path.read_text().replace('country_event = { id = kogi.3 }','save_event_target_as = kgi_judge\n    every_subject_country = { limit = { kgi_domestic = yes is_at_war = yes } country_event = { id = kogi.25 } }\n    country_event = { id = kogi.3 }')
-path.write_text(s)
-
 event(78,'京都失陥の記帳','京都の割譲を講和より先に記録する。旧幕府が滅亡しても公儀の帳面に残る。',[],hidden=True,trigger='''
     NOT = { has_country_flag = kgi_kyoto_scored }
     1020 = { has_province_flag = kgi_home_@ROOT NOT = { has_province_flag = kgi_kyoto_transfer_booked } owner = { has_country_flag = kgi_enemy_@ROOT } }

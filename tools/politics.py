@@ -9,7 +9,7 @@ kgi_honoured = { diplomatic_reputation = 1 }
 kgi_service = { land_forcelimit_modifier = 0.05 }
 kgi_compact = { diplomatic_reputation = 1 vassal_income = 0.10 }
 ''')
-for key,name in {'port':'公儀の指定港','road':'街道と宿駅','store':'公儀の備蓄蔵','defiance':'裁定への不服従','honoured':'公儀への奉公','service':'軍役帳','compact':'幕藩体制'}.items(): tr('kgi_'+key,name)
+for key,name in {'port':'公儀の指定港','road':'街道と宿駅','store':'公儀の備蓄蔵','defiance':'公儀への不服従','honoured':'公儀への奉公','service':'軍役帳','compact':'幕藩体制'}.items(): tr('kgi_'+key,name)
 write('common/opinion_modifiers/kgi_opinion.txt','''
 kgi_favour = { opinion = 20 yearly_decay = 2 }
 kgi_resent = { opinion = -25 yearly_decay = 2 }
@@ -122,13 +122,13 @@ class Reform(NamedTuple):
 
 reforms = [
     Reform('所領安堵帳', '所領安堵帳を整える', 1, 55,
-           '施行時に国内大名が持つ日本地方の州を安堵する。安堵した州の引き渡しを執行すると権威－5。施行時に国内大名が0家なら対象州なし。',
+           '施行時に国内大名が持つ日本の所領を安堵する。対象州を裁定で他家に引き渡すと権威－5。国内大名が0家なら対象州なし。私戦は天下惣無事令の発布時から禁止。',
            on_enact='every_subject_country = { limit = { kgi_domestic = yes } every_owned_province = { limit = { region = japan_region } set_province_flag = kgi_title_@ROOT } }'),
     Reform('諸家の軍役', '諸家の軍役を定める', 2, 60,
            '幕府の陸軍扶養限界＋5%（軍役帳）。遠征の軍役を命じられた大名は15ダカットで金納できる。',
            modifier='kgi_service'),
     Reform('武家諸法度', '武家諸法度を公布する', 3, 65,
-           '外交行動「法度違反を譴責する」を解禁。裁定を拒んだ国内大名の不服従を解き、過料10ダカットを徴収できる。'),
+           '外交行動「法度違反を譴責する」を解禁。裁定や停戦命令を拒んだ直属大名の不服従を解き、過料10ダカットを徴収できる。'),
     Reform('幕藩体制', '幕藩体制を確立する', 4, 70,
            '幕府の外交評判＋1、属国収入＋10%。',
            modifier='kgi_compact'),
@@ -191,7 +191,7 @@ write('common/scripted_effects/kgi_reforms.txt', '\n'.join(reform_effects))
 
 # Boundary suits use a specific defendant and a real, eligible province. Recheck at execution.
 claim='region = japan_region is_capital = no OR = { is_core = ROOT is_claim = ROOT } any_neighbor_province = { owned_by = ROOT } NOT = { has_province_modifier = kgi_settlement }'
-action('kgi_petition','境目の裁定を願い出る','この家が領有する、隣接した自家の中核州・請求州を提訴する。首都は対象外。','kgi_private_war = yes','NOT = { has_country_modifier = kgi_petition_timer } FROM = { any_owned_province = { '+claim+' } }','save_event_target_as = kgi_claimant FROM = { save_event_target_as = kgi_holder random_owned_province = { limit = { '+claim+' } save_event_target_as = kgi_dispute add_province_modifier = { name = kgi_settlement duration = 3650 } } } add_country_modifier = { name = kgi_petition_timer duration = 730 } overlord = { save_event_target_as = kgi_judge country_event = { id = kogi.20 } }')
+action('kgi_petition','境目の裁定を願い出る','この家が日本に持つ所領のうち、隣接した自家の中核州・請求州を提訴する。首都は対象外。','kgi_private_war = yes kgi_domestic = yes FROM = { kgi_domestic = yes }','NOT = { has_country_modifier = kgi_petition_timer } FROM = { any_owned_province = { '+claim+' } }','save_event_target_as = kgi_claimant FROM = { save_event_target_as = kgi_holder random_owned_province = { limit = { '+claim+' } save_event_target_as = kgi_dispute add_province_modifier = { name = kgi_settlement duration = 3650 } } } add_country_modifier = { name = kgi_petition_timer duration = 730 } overlord = { save_event_target_as = kgi_judge country_event = { id = kogi.20 } }')
 live='kgi_court = yes event_target:kgi_holder = { is_subject_of = ROOT } event_target:kgi_claimant = { is_subject_of = ROOT } event_target:kgi_dispute = { owned_by = event_target:kgi_holder is_capital = no }'
 event(20,'境目相論の評定','[kgi_claimant.GetName]が[kgi_holder.GetName]の領地[kgi_dispute.GetName]を訴えた。安堵の約束を破る場合は権威を5失う。',[
     ('現領主を安堵する。',live,'event_target:kgi_claimant = { country_event = { id = kogi.21 } }',4),
@@ -205,7 +205,7 @@ for n,accept in [(21,''),(22,'''event_target:kgi_judge = { country_event = { id 
         ('命令を拒む。',casevalid,'add_country_modifier = { name = kgi_defiance duration = 1825 } '+authority(-3),1),
         ('この裁定は失効した。','NOT = { AND = { '+casevalid+' } }','',1)])
 event(23,'裁定の執行','双方が裁定を受諾し、領地を移管した。',[],hidden=True,immediate='if = { limit = { '+live+' } event_target:kgi_dispute = { if = { limit = { has_province_flag = kgi_title_@ROOT } '+authority(-5)+' } cede_province = event_target:kgi_claimant } }')
-action('kgi_censure','法度違反を譴責する','裁定拒否を取り消させ、10ダカットの過料を科す。','kgi_court = yes FROM = { kgi_domestic = yes is_subject_of = ROOT has_country_modifier = kgi_defiance }','1020 = { check_variable = { which = kgi_reforms value = 3 } } FROM = { treasury = 10 }','FROM = { remove_country_modifier = kgi_defiance add_treasury = -10 add_opinion = { who = ROOT modifier = kgi_resent } } add_treasury = 10')
+action('kgi_censure','法度違反を譴責する','裁定や停戦命令への不服従を解き、10ダカットの過料を科す。','kgi_court = yes FROM = { kgi_daimyo_of = { LORD = ROOT } has_country_modifier = kgi_defiance }','1020 = { check_variable = { which = kgi_reforms value = 3 } } FROM = { treasury = 10 }','FROM = { remove_country_modifier = kgi_defiance add_treasury = -10 add_opinion = { who = ROOT modifier = kgi_resent } } add_treasury = 10')
 for k,t in [('kgi_settlement','境目の係争記録'),('kgi_petition_timer','境目相論を提訴済み')]:
     tr(k,t)
 with (mod/'common/event_modifiers/kgi_court.txt').open('a') as f:

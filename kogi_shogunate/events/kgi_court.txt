@@ -1849,8 +1849,7 @@ country_event = {
         save_event_target_as = kgi_attacker
         every_war_enemy_country = {
             limit = {
-                kgi_domestic = yes
-                is_subject_of = event_target:kgi_judge
+                kgi_daimyo_of = { LORD = event_target:kgi_judge }
                 is_in_war = { attacker_leader = ROOT defender_leader = THIS }
             }
             save_event_target_as = kgi_defender
@@ -1876,7 +1875,7 @@ country_event = {
         trigger = {
             event_target:kgi_judge = { kgi_court = yes }
             event_target:kgi_attacker = {
-                is_subject_of = event_target:kgi_judge
+                kgi_daimyo_of = { LORD = event_target:kgi_judge }
                 is_in_war = {
                     attacker_leader = event_target:kgi_attacker
                     defender_leader = event_target:kgi_defender
@@ -1888,7 +1887,7 @@ country_event = {
                 }
             }
             event_target:kgi_defender = {
-                is_subject_of = event_target:kgi_judge
+                kgi_daimyo_of = { LORD = event_target:kgi_judge }
                 NOT = {
                     any_war_enemy_country = {
                         NOT = { is_subject_of = event_target:kgi_judge }
@@ -1906,7 +1905,7 @@ country_event = {
         trigger = {
             event_target:kgi_judge = { kgi_court = yes }
             event_target:kgi_attacker = {
-                is_subject_of = event_target:kgi_judge
+                kgi_daimyo_of = { LORD = event_target:kgi_judge }
                 is_in_war = {
                     attacker_leader = event_target:kgi_attacker
                     defender_leader = event_target:kgi_defender
@@ -1918,7 +1917,7 @@ country_event = {
                 }
             }
             event_target:kgi_defender = {
-                is_subject_of = event_target:kgi_judge
+                kgi_daimyo_of = { LORD = event_target:kgi_judge }
                 NOT = {
                     any_war_enemy_country = {
                         NOT = { is_subject_of = event_target:kgi_judge }
@@ -1939,7 +1938,7 @@ country_event = {
                 AND = {
                     event_target:kgi_judge = { kgi_court = yes }
                     event_target:kgi_attacker = {
-                        is_subject_of = event_target:kgi_judge
+                        kgi_daimyo_of = { LORD = event_target:kgi_judge }
                         is_in_war = {
                             attacker_leader = event_target:kgi_attacker
                             defender_leader = event_target:kgi_defender
@@ -1951,7 +1950,7 @@ country_event = {
                         }
                     }
                     event_target:kgi_defender = {
-                        is_subject_of = event_target:kgi_judge
+                        kgi_daimyo_of = { LORD = event_target:kgi_judge }
                         NOT = {
                             any_war_enemy_country = {
                                 NOT = { is_subject_of = event_target:kgi_judge }
@@ -1976,7 +1975,7 @@ country_event = {
         trigger = {
             event_target:kgi_judge = { kgi_court = yes }
             event_target:kgi_attacker = {
-                is_subject_of = event_target:kgi_judge
+                kgi_daimyo_of = { LORD = event_target:kgi_judge }
                 is_in_war = {
                     attacker_leader = event_target:kgi_attacker
                     defender_leader = event_target:kgi_defender
@@ -1988,7 +1987,7 @@ country_event = {
                 }
             }
             event_target:kgi_defender = {
-                is_subject_of = event_target:kgi_judge
+                kgi_daimyo_of = { LORD = event_target:kgi_judge }
                 NOT = {
                     any_war_enemy_country = {
                         NOT = { is_subject_of = event_target:kgi_judge }
@@ -2004,7 +2003,7 @@ country_event = {
         trigger = {
             event_target:kgi_judge = { kgi_court = yes }
             event_target:kgi_attacker = {
-                is_subject_of = event_target:kgi_judge
+                kgi_daimyo_of = { LORD = event_target:kgi_judge }
                 is_in_war = {
                     attacker_leader = event_target:kgi_attacker
                     defender_leader = event_target:kgi_defender
@@ -2016,7 +2015,7 @@ country_event = {
                 }
             }
             event_target:kgi_defender = {
-                is_subject_of = event_target:kgi_judge
+                kgi_daimyo_of = { LORD = event_target:kgi_judge }
                 NOT = {
                     any_war_enemy_country = {
                         NOT = { is_subject_of = event_target:kgi_judge }
@@ -2037,7 +2036,7 @@ country_event = {
                 AND = {
                     event_target:kgi_judge = { kgi_court = yes }
                     event_target:kgi_attacker = {
-                        is_subject_of = event_target:kgi_judge
+                        kgi_daimyo_of = { LORD = event_target:kgi_judge }
                         is_in_war = {
                             attacker_leader = event_target:kgi_attacker
                             defender_leader = event_target:kgi_defender
@@ -2049,7 +2048,7 @@ country_event = {
                         }
                     }
                     event_target:kgi_defender = {
-                        is_subject_of = event_target:kgi_judge
+                        kgi_daimyo_of = { LORD = event_target:kgi_judge }
                         NOT = {
                             any_war_enemy_country = {
                                 NOT = { is_subject_of = event_target:kgi_judge }

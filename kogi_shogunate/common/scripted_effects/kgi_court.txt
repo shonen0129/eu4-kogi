@@ -111,14 +111,14 @@ kgi_enact = {
         set_variable = { which = kgi_projects value = 0 }
         set_variable = { which = kgi_reforms value = 0 }
     }
-    every_subject_country = {
-        limit = { kgi_domestic = yes }
-        country_event = { id = kogi.2 }
-    }
     save_event_target_as = kgi_judge
     every_subject_country = {
-        limit = { kgi_domestic = yes is_at_war = yes }
-        country_event = { id = kogi.25 }
+        limit = { is_subject_of_type = daimyo_vassal }
+        country_event = { id = kogi.2 }
+        if = {
+            limit = { is_at_war = yes }
+            country_event = { id = kogi.25 }
+        }
     }
     country_event = { id = kogi.3 }
 }

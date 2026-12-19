@@ -31,6 +31,24 @@ for name,fields in dict(parse_all(TOKENS.findall(decision_file)))['country_decis
     if ('ai','yes') not in dict(fields)['potential']:
         player_decisions.append(name)
 assert player_decisions == ['kgi_issue_edict'], player_decisions
+# All three routes to a private war must use the same edict, even at reform level zero.
+def definitions_in(relative_path):
+    return dict(parse_all(TOKENS.findall(texts[mod/'common'/relative_path])))
+
+triggers = definitions_in('scripted_triggers/kgi_court.txt')
+assert ('has_global_flag', 'kgi_edict') in triggers['kgi_court']
+assert dict(triggers['kgi_daimyo_of']) == {'is_subject_of_type': 'daimyo_vassal', 'is_subject_of': '$LORD$'}
+ban = dict(triggers['kgi_private_war'])
+assert set(ban) == {'is_subject_of_type', 'overlord'} and ban['is_subject_of_type'] == 'daimyo_vassal'
+assert dict(ban['overlord']) == {'kgi_court': 'yes', 'FROM': [('kgi_daimyo_of', [('LORD', 'PREV')])]}
+diplomacy = definitions_in('diplomatic_actions/00_diplomatic_actions.txt')
+for name in ('declarewar', 'threaten_war'):
+    rules = [dict(v) for k,v in diplomacy[name] if k == 'condition' and dict(v).get('tooltip') == 'kgi_ban_tt']
+    assert len(rules) == 1 and rules[0]['potential'] == [('kgi_private_war', 'yes')]
+    assert rules[0]['allow'] == [('always', 'no')]
+sengoku = dict(definitions_in('cb_types/00_cb_types.txt')['cb_sengoku'])
+assert ('NOT', [('kgi_private_war', 'yes')]) in sengoku['prerequisites']
+
 # Each EU4 scripted widget has one layout node and one matching script binding.
 def widgets(entries):
     for kind,fields in entries:

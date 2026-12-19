@@ -2,6 +2,9 @@ kgi_shogun = { has_reform = shogunate owns = 1020 }
 
 kgi_court = { kgi_shogun = yes has_global_flag = kgi_edict }
 
+# The peace edict follows allegiance, even when a house has no land in Japan.
+kgi_daimyo_of = { is_subject_of_type = daimyo_vassal is_subject_of = $LORD$ }
+
 kgi_domestic = {
     is_subject_of_type = daimyo_vassal
     any_owned_province = { region = japan_region }
@@ -158,11 +161,12 @@ kgi_reform_needs_override = {
 
 # Diplomatic action scopes: ROOT = actor, FROM = recipient.
 kgi_private_war = {
-    kgi_domestic = yes
-    FROM = { kgi_domestic = yes }
+    is_subject_of_type = daimyo_vassal
     overlord = {
         kgi_court = yes
-        FROM = { is_subject_of = PREV }
+        FROM = {
+            kgi_daimyo_of = { LORD = PREV }
+        }
     }
 }
 
@@ -205,10 +209,12 @@ kgi_proclamation_ready = {
 
 kgi_internal_conflict = {
     any_subject_country = {
-        kgi_domestic = yes
+        is_subject_of_type = daimyo_vassal
         OR = {
             has_country_modifier = kgi_defiance
-            any_war_enemy_country = { kgi_domestic = yes is_subject_of = ROOT }
+            any_war_enemy_country = {
+                kgi_daimyo_of = { LORD = ROOT }
+            }
         }
     }
 }
