@@ -9,13 +9,14 @@ kgi_honoured = { diplomatic_reputation = 1 }
 kgi_survey = { local_tax_modifier = 0.10 local_unrest = -1 }
 kgi_assurance = { liberty_desire = -5 }
 kgi_service = { land_forcelimit_modifier = 0.05 }
-kgi_compact = { diplomatic_reputation = 1 vassal_income = 0.10 }
+kgi_laws = { stability_cost_modifier = -0.10 }
+kgi_compact = { diplomatic_reputation = 1 vassal_income = 0.10 governing_capacity_modifier = 0.10 }
 ''')
 tr('kgi_survey','幕府の検地')
 tr('desc_kgi_survey','幕府が田畑の広さと石高を調べ、年貢の納め先を定めた。幕府直轄の中核州である間、検地の効果を受ける。')
 tr('kgi_assurance','所領安堵')
 tr('desc_kgi_assurance','将軍が諸家の所領を公に認めたことで、幕府への信頼が高まっている。')
-for key,name in {'port':'公儀の指定港','road':'街道と宿駅','store':'公儀の備蓄蔵','defiance':'公儀への不服従','honoured':'公儀への奉公','service':'軍役帳','compact':'幕藩体制'}.items(): tr('kgi_'+key,name)
+for key,name in {'port':'公儀の指定港','road':'街道と宿駅','store':'公儀の備蓄蔵','defiance':'公儀への不服従','honoured':'公儀への奉公','service':'軍役帳','laws':'武家諸法度','compact':'幕藩体制'}.items(): tr('kgi_'+key,name)
 for key,desc in {
     'port':'公儀の普請で港と航路が整い、商船の往来が増えている。',
     'road':'街道と宿駅が整い、軍勢の移動と兵糧の調達が容易になった。',
@@ -23,7 +24,8 @@ for key,desc in {
     'defiance':'将軍の裁定または停戦命令を拒んだため、公儀の信頼を失っている。',
     'honoured':'公儀の普請を成し遂げ、将軍から恩賞を受けた。',
     'service':'諸家が負担する軍役を定め、幕府が動員できる兵を増やした。',
-    'compact':'幕府と諸藩の役割が定まり、将軍の外交上の信用と属国からの収入が増している。',
+    'laws':'武家の守るべき法を定め、幕府の統治が安定した。将軍の代替わりで失う公儀の権威が10から5に減る。',
+    'compact':'幕府の行政機構が整い、より広い領土を治められる。将軍の外交上の信用と属国からの収入も増している。',
     'settlement':'この州の境目争いはすでに評定に持ち込まれた。記録が残る間は再び提訴できない。',
     'petition_timer':'先の訴えから二年がたつまで、新たな境目争いを提訴できない。',
 }.items():
@@ -153,9 +155,11 @@ reforms = [
            '幕府の陸軍扶養限界＋5%（軍役帳）。遠征の軍役を命じられた大名は15ダカットで金納できる。',
            modifier='kgi_service'),
     Reform('武家諸法度', '武家諸法度を公布する', 3, 65,
-           '外交行動「法度違反を譴責する」を解禁。裁定や停戦命令を拒んだ直属大名の不服従を解き、過料10ダカットを徴収できる。'),
+           '幕府の安定度コスト－10%。将軍の代替わりで失う公儀の権威が10から5に減る。\\n'
+           '外交行動「法度違反を譴責する」を解禁。裁定や停戦命令を拒んだ直属大名の不服従を解き、過料10ダカットを徴収できる。',
+           modifier='kgi_laws'),
     Reform('幕藩体制', '幕藩体制を確立する', 4, 70,
-           '幕府の外交評判＋1、属国収入＋10%。',
+           '幕府の領土管理限界＋10%、外交評判＋1、属国収入＋10%。',
            modifier='kgi_compact'),
 ]
 override_authority = 80
@@ -163,6 +167,7 @@ reform_cost = 10
 opposition_penalty = 10
 # Restore only missing standing bonuses. Land registration and enactment costs are one-off.
 bonuses = []
+remove_bonuses = []
 for stage, reform in enumerate(reforms, 1):
     if reform.modifier:
         bonuses.append(f'''if = {{
@@ -172,6 +177,7 @@ for stage, reform in enumerate(reforms, 1):
             }}
             add_country_modifier = {{ name = {reform.modifier} duration = -1 }}
         }}''')
+        remove_bonuses.append(f'if = {{ limit = {{ has_country_modifier = {reform.modifier} }} remove_country_modifier = {reform.modifier} }}')
 reform_effects = ['''
 # Province scope. The owner can change independently of the province's original title.
 kgi_sync_survey = {
@@ -220,8 +226,7 @@ kgi_clear_court_bonuses = {
     clr_country_flag = kgi_survey_admin
     every_owned_province = { limit = { has_province_modifier = kgi_survey } remove_province_modifier = kgi_survey }
     every_subject_country = { limit = { has_country_modifier = kgi_assurance } remove_country_modifier = kgi_assurance }
-    if = { limit = { has_country_modifier = kgi_compact } remove_country_modifier = kgi_compact }
-    if = { limit = { has_country_modifier = kgi_service } remove_country_modifier = kgi_service }
+    ''' + '\n'.join(remove_bonuses) + '''
 }
 kgi_court_pulse = {
     if = {

@@ -270,7 +270,7 @@ action('kgi_guarantee','所領を安堵し、起請文を求める','外交点10
 event(2,'幕府より天下惣無事の布令','以後、所領の場所を問わず、同じ将軍に仕える大名同士の私戦を禁じる。国内大名は日本の境目争いを将軍に訴えられる。いずれの家も公儀の普請に志願できる。',[('布令を領内に伝えよ。','','',1)])
 event(3,'天下惣無事令','将軍の名で天下惣無事令を布告した。これより国内外の直属大名同士の私戦を禁じる。公儀の権威は50。地図右下、ミニマップ左の金の軍配から公儀評定を開ける。評定では直属大名に国内外の普請を委ねられる。海外直轄領には幕府の直臣を派遣でき、国内大名がいなければ日本の直轄領も整えられる。',[('全国に布令を伝えよ。','','',1)])
 panel_action('kgi_accounts','公儀の帳面を開く','公儀の権威 [1020.kgi_authority.GetValue]／100。完了した事業 [1020.kgi_projects.GetValue] 件、公布済みの改革 [1020.kgi_reforms.GetValue] 段階。','OR = { kgi_court = yes AND = { kgi_domestic = yes overlord = { kgi_court = yes } } }','always = yes','country_event = { id = kogi.4 }')
-event(4,'公儀の帳面','権威　[1020.kgi_authority.GetValue]／100\\n完了した事業　[1020.kgi_projects.GetValue] 件\\n公布済みの改革　[1020.kgi_reforms.GetValue]／4\\n\\n直属大名同士の私戦や命令拒否のない年は権威＋2。対外戦争中も加算する。事業の完遂は＋4、将軍の代替わりは－10。',[('帳面を閉じる。','','',1)])
+event(4,'公儀の帳面','権威　[1020.kgi_authority.GetValue]／100\\n完了した事業　[1020.kgi_projects.GetValue] 件\\n公布済みの改革　[1020.kgi_reforms.GetValue]／4\\n\\n直属大名同士の私戦や命令拒否のない年は権威＋2。対外戦争中も加算する。普請の恩賞を支払うと権威＋4。\\n将軍の代替わりは権威－10（武家諸法度の公布後は－5）。',[('帳面を閉じる。','','',1)])
 # Preserve vanilla diplomatic hooks and effects; these two conditions use the same rule.
 path = 'common/diplomatic_actions/00_diplomatic_actions.txt'
 upstream = (base/path).read_text(encoding='cp1252')

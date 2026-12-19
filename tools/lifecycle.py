@@ -19,7 +19,17 @@ on_yearly_pulse = {
     }
 }
 on_new_monarch = {
-    if = { limit = { kgi_court = yes } 1020 = { kgi_change_authority = { AMOUNT = -10 } } }
+    if = {
+        limit = { kgi_court = yes }
+        1020 = {
+            # Read the reform level directly, even before an older save's modifiers refresh.
+            if = {
+                limit = { check_variable = { which = kgi_reforms value = 3 } }
+                kgi_change_authority = { AMOUNT = -5 }
+            }
+            else = { kgi_change_authority = { AMOUNT = -10 } }
+        }
+    }
 }
 on_main_war_won = { kgi_note_result = yes }
 on_separate_war_lost = {

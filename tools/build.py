@@ -85,7 +85,7 @@ def authority(n):
         tr(key, '公儀の権威' + change)
     return described_effect(key, '1020 = { kgi_change_authority = { AMOUNT = '+str(n)+' } }')
 
-descriptor = 'name="Kogi - Shogunate of Japan"\nversion="0.2.8"\nsupported_version="1.37.5.0"\ntags={ "Gameplay" "Events" }\n'
+descriptor = 'name="Kogi - Shogunate of Japan"\nversion="0.2.9"\nsupported_version="1.37.5.0"\ntags={ "Gameplay" "Events" }\n'
 write('descriptor.mod',descriptor)
 (out/'kogi_shogunate.mod').write_text(descriptor+'path="mod/kogi_shogunate"\n')
 

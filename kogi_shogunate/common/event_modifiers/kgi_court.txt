@@ -14,7 +14,9 @@ kgi_assurance = { liberty_desire = -5 }
 
 kgi_service = { land_forcelimit_modifier = 0.05 }
 
-kgi_compact = { diplomatic_reputation = 1 vassal_income = 0.10 }
+kgi_laws = { stability_cost_modifier = -0.10 }
+
+kgi_compact = { diplomatic_reputation = 1 vassal_income = 0.10 governing_capacity_modifier = 0.10 }
 
 kgi_settlement = {}
 

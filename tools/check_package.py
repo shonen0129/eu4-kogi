@@ -95,6 +95,33 @@ assert not refresh.intersection({'set_province_flag', 'kgi_change_authority', 'a
 assert 'set_province_flag' in effect_keys(effects['kgi_enact_reform_1'])
 assert {'remove_country_modifier', 'remove_province_modifier'} <= set(effect_keys(effects['kgi_clear_court_bonuses']))
 
+# Standing effects must stack on the shogun even if there is no subject to iterate over.
+assert dict(modifiers['kgi_service']) == {'land_forcelimit_modifier': '0.05'}
+assert dict(modifiers['kgi_laws']) == {'stability_cost_modifier': '-0.10'}
+assert dict(modifiers['kgi_compact']) == {
+    'diplomatic_reputation': '1', 'vassal_income': '0.10', 'governing_capacity_modifier': '0.10',
+}
+court = next(v for k,v in effects['kgi_refresh_court']
+             if k == 'if' and dict(v)['limit'] == [('kgi_court', 'yes')])
+cleanup = effects['kgi_clear_court_bonuses']
+def minimum_stage(stage):
+    return [('check_variable', [('which', 'kgi_reforms'), ('value', str(stage))])]
+
+for stage, name in enumerate(('kgi_service', 'kgi_laws', 'kgi_compact'), 2):
+    grant = ('add_country_modifier', [('name', name), ('duration', '-1')])
+    limits = [dict(v)['limit'] for k,v in court if k == 'if' and grant in v]
+    expected = [('1020', minimum_stage(stage)), ('NOT', [('has_country_modifier', name)])]
+    assert limits == [expected], name
+    assert any(k == 'if' and ('remove_country_modifier', name) in v for k,v in cleanup), name
+
+on_actions = definitions_in('on_actions/kgi_court.txt')
+succession = dict(dict(on_actions['on_new_monarch'])['if'])
+assert succession['limit'] == [('kgi_court', 'yes')]
+change = dict(succession['1020'])
+assert dict(change['if'])['limit'] == minimum_stage(3)
+for branch, loss in [('if', '-5'), ('else', '-10')]:
+    assert dict(change[branch])['kgi_change_authority'] == [('AMOUNT', loss)]
+
 # Each EU4 scripted widget has one layout node and one matching script binding.
 def widgets(entries):
     for kind,fields in entries:
