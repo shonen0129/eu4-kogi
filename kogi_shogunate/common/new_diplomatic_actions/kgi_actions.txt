@@ -12,8 +12,11 @@ kgi_guarantee = {
         FROM = { kgi_can_sign = yes }
     }
     on_accept = {
-        FROM = { kgi_record_oath = yes }
-        kgi_count_support = yes
+        custom_tooltip = kgi_oath_effect_tt
+        hidden_effect = {
+            FROM = { kgi_record_oath = yes }
+            kgi_count_support = yes
+        }
     }
 }
 
@@ -27,13 +30,18 @@ kgi_appoint = {
         FROM = { is_subject_of_type = daimyo_vassal is_subject_of = ROOT }
     }
     is_allowed = {
-        FROM = {
-            NOT = { has_country_flag = kgi_nominee }
+        custom_trigger_tooltip = {
+            tooltip = kgi_nominee_tt
+            FROM = {
+                NOT = { has_country_flag = kgi_nominee }
+            }
         }
     }
     on_accept = {
-        every_subject_country = { clr_country_flag = kgi_nominee }
-        FROM = { set_country_flag = kgi_nominee }
+        hidden_effect = {
+            every_subject_country = { clr_country_flag = kgi_nominee }
+            FROM = { set_country_flag = kgi_nominee }
+        }
     }
 }
 
@@ -96,8 +104,11 @@ kgi_censure = {
         }
     }
     is_allowed = {
-        1020 = {
-            check_variable = { which = kgi_reforms value = 3 }
+        custom_trigger_tooltip = {
+            tooltip = kgi_censure_law_tt
+            1020 = {
+                check_variable = { which = kgi_reforms value = 3 }
+            }
         }
         FROM = { treasury = 10 }
     }

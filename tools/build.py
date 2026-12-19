@@ -74,10 +74,18 @@ def action(key,title,desc,visible,allow,effect):
     on_accept = {{ {effect} }}
 }}''')
 
-def authority(n):
-    return '1020 = { kgi_change_authority = { AMOUNT = '+str(n)+' } }'
+def described_effect(tooltip, effect):
+    # Keep EU4 from printing variable updates and intermediate calculations.
+    return f'custom_tooltip = {tooltip} hidden_effect = {{ {effect} }}'
 
-descriptor = 'name="Kogi - Shogunate of Japan"\nversion="0.2.7"\nsupported_version="1.37.5.0"\ntags={ "Gameplay" "Events" }\n'
+def authority(n):
+    key = f'kgi_authority_{"gain" if n > 0 else "loss"}_{abs(n)}_tt'
+    if key not in loc:
+        change = f'§G＋{n}§!' if n > 0 else f'§R－{abs(n)}§!'
+        tr(key, '公儀の権威' + change)
+    return described_effect(key, '1020 = { kgi_change_authority = { AMOUNT = '+str(n)+' } }')
+
+descriptor = 'name="Kogi - Shogunate of Japan"\nversion="0.2.8"\nsupported_version="1.37.5.0"\ntags={ "Gameplay" "Events" }\n'
 write('descriptor.mod',descriptor)
 (out/'kogi_shogunate.mod').write_text(descriptor+'path="mod/kogi_shogunate"\n')
 

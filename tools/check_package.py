@@ -35,6 +35,34 @@ assert player_decisions == ['kgi_issue_edict'], player_decisions
 def definitions_in(relative_path):
     return dict(parse_all(TOKENS.findall(texts[mod/'common'/relative_path])))
 
+# Numeric lookups in [Root.…GetValue] are intentional. Raw keys in visible text are not.
+variables = set(re.findall(r'\bwhich\s*=\s*(kgi_\w+)', '\n'.join(texts.values())))
+assert variables <= set(keys), variables - set(keys)
+for value in re.findall(r'^ \w[\w.]*:\d+ "(.+)"$',locpath.read_text('utf-8-sig'),re.M):
+    assert 'kgi_' not in re.sub(r'\[[^\]]+\]', '', value), value
+for name in definitions_in('event_modifiers/kgi_court.txt'):
+    assert {name, 'desc_'+name} <= set(keys), name
+
+# EU4 expands scripted effects in previews, including every iteration of a recount.
+def check_preview(entries, source):
+    for key, value in entries:
+        if key in ('hidden_effect', 'hidden_trigger', 'custom_trigger_tooltip', 'potential'):
+            continue
+        assert key not in ('kgi_count_support', 'kgi_change_authority', 'kgi_accept_ruling'), (source, key)
+        if key == 'which':
+            assert value not in variables, (source, value)
+        if isinstance(value, list):
+            check_preview(value, source)
+
+for name, fields in definitions_in('new_diplomatic_actions/kgi_actions.txt').items():
+    check_preview(fields, name)
+for kind, fields in parse_all(TOKENS.findall(texts[mod/'events/kgi_court.txt'])):
+    if kind == 'country_event' and dict(fields).get('hidden') != 'yes':
+        check_preview(fields, dict(fields)['id'])
+for name, fields in dict(parse_all(TOKENS.findall(decision_file)))['country_decisions']:
+    if name in player_decisions:
+        check_preview(fields, name)
+
 triggers = definitions_in('scripted_triggers/kgi_court.txt')
 assert ('has_global_flag', 'kgi_edict') in triggers['kgi_court']
 assert dict(triggers['kgi_daimyo_of']) == {'is_subject_of_type': 'daimyo_vassal', 'is_subject_of': '$LORD$'}
@@ -103,6 +131,9 @@ assert sprite['name'] == '"GFX_kgi_council"'
 texture = (mod/sprite['texturefile'].strip('"')).read_bytes()
 assert texture[:4] == b'DDS ' and struct.unpack_from('<II',texture,12) == (40,41)
 bindings = parse_all(TOKENS.findall((mod/'common/custom_gui/kgi_panel.txt').read_text()))
+for kind, fields in bindings:
+    if kind == 'custom_button':
+        check_preview(fields, dict(fields)['name'])
 gui_types = {'custom_window':'windowType','custom_button':'guiButtonType','custom_text_box':'instantTextBoxType'}
 assert sorted(layout_widgets) == sorted((dict(fields)['name'],gui_types[kind]) for kind,fields in bindings)
 assert len(dict(layout_widgets)) == len(layout_widgets)

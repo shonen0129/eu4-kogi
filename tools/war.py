@@ -138,9 +138,10 @@ event(51,'遠征の目的を公示する','[kgi_foe.GetName]との戦につい�
 event(52,'遠征の軍役','直轄軍で費用を賄うか、大名一 家に奉公を命じるか。軍役を命じた家には戦後に20ダカットの恩賞を約す。'.replace(' ',''),[
     ('直轄の兵と財で戦う。','','',3),
     ('諸家に軍役を求める。',ongoing+' any_subject_country = { kgi_domestic = yes }','random_subject_country = { limit = { kgi_domestic = yes } save_event_target_as = kgi_muster } event_target:kgi_foe = { set_country_flag = kgi_levy } event_target:kgi_muster = { country_event = { id = kogi.59 } }',2)])
+tr('kgi_service_law_tt','幕府が「諸家の軍役」を施行している。')
 event(59,'将軍より出兵の陣触','[kgi_lord.GetName]から人員の供出を命じられた。幕府は戦後20ダカットの恩賞を約している。',[
     ('兵を供出する。','event_target:kgi_lord = { war_with = event_target:kgi_foe } manpower = 1','add_manpower = -1 event_target:kgi_lord = { add_manpower = 1 }',5),
-    ('軍役帳に従い、15ダカットを金納する。','event_target:kgi_lord = { war_with = event_target:kgi_foe } treasury = 15 1020 = { check_variable = { which = kgi_reforms value = 2 } }','add_treasury = -15 event_target:kgi_lord = { add_treasury = 15 }',2),
+    ('軍役帳に従い、15ダカットを金納する。','event_target:kgi_lord = { war_with = event_target:kgi_foe } treasury = 15 custom_trigger_tooltip = { tooltip = kgi_service_law_tt 1020 = { check_variable = { which = kgi_reforms value = 2 } } }','add_treasury = -15 event_target:kgi_lord = { add_treasury = 15 }',2),
     ('動員を辞退する。','','event_target:kgi_foe = { clr_country_flag = kgi_levy }',1)])
 event(53,'同盟への援軍を公約するか','[kgi_foe.GetName]との戦では他国が主戦国となる。公約時は同盟の勝利で権威＋2、敗北・単独離脱で－1、白紙和平で0。',[
     ('終戦まで援軍を送ると誓う。',ongoing,'event_target:kgi_foe = { set_country_flag = kgi_aux_pledged } event_target:kgi_docket = { set_province_flag = kgi_docket_pledged }',2),('公約は控える。','','',2)])
@@ -219,6 +220,7 @@ for i,(title,message,n) in enumerate([
         eff='if = { limit = { event_target:kgi_foe = { has_country_modifier = kgi_repeat } } '+authority(1)+' } else = { '+eff+' } event_target:kgi_foe = { add_country_modifier = { name = kgi_repeat duration = 3650 hidden = yes } }'
     event(i,title,message+' 公儀の権威は現在 [1020.kgi_authority.GetValue]／100。',[('帳面に記せ。','','',1)],immediate=eff)
 tr('kgi_repeat','直近の公儀遠征')
+tr('desc_kgi_repeat','同じ相手との遠征で再び公約を果たしても、十年以内は公儀の権威の上昇が1に限られる。')
 with (mod/'common/event_modifiers/kgi_court.txt').open('a') as f: f.write('kgi_repeat = {}\n')
 event(60,'軍役の記帳','供出した家を記録する。',[],hidden=True,immediate='event_target:kgi_muster = { country_event = { id = kogi.71 } }')
 for i,e in enumerate(events):

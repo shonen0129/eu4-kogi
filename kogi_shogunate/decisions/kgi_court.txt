@@ -23,16 +23,21 @@ country_decisions = {
             overlord = { kgi_court = yes }
         }
         allow = {
-            NOT = { has_country_flag = kgi_volunteer_flag }
+            custom_trigger_tooltip = {
+                tooltip = kgi_can_volunteer_tt
+                NOT = { has_country_flag = kgi_volunteer_flag }
+            }
         }
-        effect = { set_country_flag = kgi_volunteer_flag }
+        effect = {
+            hidden_effect = { set_country_flag = kgi_volunteer_flag }
+        }
         ai_will_do = { factor = 1 }
     }
     kgi_convene = {
         major = yes
         potential = { ai = yes kgi_court = yes }
         allow = {
-            kgi_council_due = yes
+            custom_trigger_tooltip = { tooltip = kgi_council_due_tt kgi_council_due = yes }
             custom_trigger_tooltip = {
                 tooltip = kgi_council_funds_tt
                 OR = {

@@ -30,63 +30,65 @@ kgi_accept_ruling = {
 }
 
 kgi_count_support = {
-    set_variable = { which = kgi_houses value = 0 }
-    set_variable = { which = kgi_support value = 0 }
-    set_variable = { which = kgi_sworn_margin value = 0 }
-    set_variable = { which = kgi_reach value = 0 }
-    set_variable = { which = kgi_votes value = 0 }
-    set_variable = { which = kgi_balance value = 0 }
-    every_subject_country = {
-        limit = { kgi_domestic = yes }
-        if = {
-            limit = {
-                kgi_votes_for_reform = { LORD = PREV }
-            }
-            PREV = {
-                change_variable = { which = kgi_votes value = 1 }
-                change_variable = { which = kgi_balance value = 1 }
-            }
-        }
-        else = {
-            PREV = {
-                change_variable = { which = kgi_balance value = -1 }
-            }
-        }
-        PREV = {
-            change_variable = { which = kgi_houses value = 1 }
-        }
-        if = {
-            limit = {
-                kgi_sworn_house = { LORD = PREV }
-            }
-            PREV = {
-                change_variable = { which = kgi_support value = 1 }
-                change_variable = { which = kgi_sworn_margin value = 1 }
-            }
-        }
-        # signed - 2 * unsigned >= 0 means at least two thirds have signed.
-        else = {
-            PREV = {
-                change_variable = { which = kgi_sworn_margin value = -2 }
-            }
-        }
-    }
-    if = {
-        limit = { kgi_preparing_edict = yes }
-        japan_region = {
-            limit = {
-                NOT = { area = hokkaido_area }
-                controlled_by = owner
-                is_core = owner
-                owner = {
-                    OR = {
-                        tag = ROOT
-                        kgi_sworn_house = { LORD = ROOT }
-                    }
+    hidden_effect = {
+        set_variable = { which = kgi_houses value = 0 }
+        set_variable = { which = kgi_support value = 0 }
+        set_variable = { which = kgi_sworn_margin value = 0 }
+        set_variable = { which = kgi_reach value = 0 }
+        set_variable = { which = kgi_votes value = 0 }
+        set_variable = { which = kgi_balance value = 0 }
+        every_subject_country = {
+            limit = { kgi_domestic = yes }
+            if = {
+                limit = {
+                    kgi_votes_for_reform = { LORD = PREV }
+                }
+                PREV = {
+                    change_variable = { which = kgi_votes value = 1 }
+                    change_variable = { which = kgi_balance value = 1 }
                 }
             }
-            ROOT = {
-                change_variable = { which = kgi_reach value = 1 }
+            else = {
+                PREV = {
+                    change_variable = { which = kgi_balance value = -1 }
+                }
+            }
+            PREV = {
+                change_variable = { which = kgi_houses value = 1 }
+            }
+            if = {
+                limit = {
+                    kgi_sworn_house = { LORD = PREV }
+                }
+                PREV = {
+                    change_variable = { which = kgi_support value = 1 }
+                    change_variable = { which = kgi_sworn_margin value = 1 }
+                }
+            }
+            # signed - 2 * unsigned >= 0 means at least two thirds have signed.
+            else = {
+                PREV = {
+                    change_variable = { which = kgi_sworn_margin value = -2 }
+                }
+            }
+        }
+        if = {
+            limit = { kgi_preparing_edict = yes }
+            japan_region = {
+                limit = {
+                    NOT = { area = hokkaido_area }
+                    controlled_by = owner
+                    is_core = owner
+                    owner = {
+                        OR = {
+                            tag = ROOT
+                            kgi_sworn_house = { LORD = ROOT }
+                        }
+                    }
+                }
+                ROOT = {
+                    change_variable = { which = kgi_reach value = 1 }
+                }
             }
         }
     }

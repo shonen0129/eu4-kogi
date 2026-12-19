@@ -979,7 +979,7 @@ custom_button = {
     name = kgi_convene_gui
     potential = { kgi_court = yes }
     trigger = {
-        kgi_council_due = yes
+        custom_trigger_tooltip = { tooltip = kgi_council_due_tt kgi_council_due = yes }
         custom_trigger_tooltip = {
             tooltip = kgi_council_funds_tt
             OR = {
@@ -995,7 +995,7 @@ custom_button = {
         if = {
             limit = {
                 kgi_court = yes
-                kgi_council_due = yes
+                custom_trigger_tooltip = { tooltip = kgi_council_due_tt kgi_council_due = yes }
                 custom_trigger_tooltip = {
                     tooltip = kgi_council_funds_tt
                     OR = {
@@ -1037,16 +1037,22 @@ custom_button = {
         overlord = { kgi_court = yes }
     }
     trigger = {
-        NOT = { has_country_flag = kgi_volunteer_flag }
+        custom_trigger_tooltip = {
+            tooltip = kgi_can_volunteer_tt
+            NOT = { has_country_flag = kgi_volunteer_flag }
+        }
     }
     effect = {
         if = {
             limit = {
                 is_subject_of_type = daimyo_vassal
                 overlord = { kgi_court = yes }
-                NOT = { has_country_flag = kgi_volunteer_flag }
+                custom_trigger_tooltip = {
+                    tooltip = kgi_can_volunteer_tt
+                    NOT = { has_country_flag = kgi_volunteer_flag }
+                }
             }
-            set_country_flag = kgi_volunteer_flag
+            hidden_effect = { set_country_flag = kgi_volunteer_flag }
         }
     }
     tooltip = kgi_volunteer_desc

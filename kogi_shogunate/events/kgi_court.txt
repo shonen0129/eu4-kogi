@@ -260,11 +260,17 @@ country_event = {
         event_target:kgi_worksite = {
             add_province_modifier = { name = kgi_port duration = 5475 }
         }
-        1020 = {
-            change_variable = { which = kgi_projects value = 1 }
+        custom_tooltip = kgi_work_complete_tt
+        hidden_effect = {
+            1020 = {
+                change_variable = { which = kgi_projects value = 1 }
+            }
         }
-        1020 = {
-            kgi_change_authority = { AMOUNT = 4 }
+        custom_tooltip = kgi_authority_gain_4_tt
+        hidden_effect = {
+            1020 = {
+                kgi_change_authority = { AMOUNT = 4 }
+            }
         }
     }
     option = {
@@ -280,8 +286,11 @@ country_event = {
         event_target:kgi_worksite = {
             add_province_modifier = { name = kgi_port duration = 5475 }
         }
-        1020 = {
-            change_variable = { which = kgi_projects value = 1 }
+        custom_tooltip = kgi_work_complete_tt
+        hidden_effect = {
+            1020 = {
+                change_variable = { which = kgi_projects value = 1 }
+            }
         }
         event_target:kgi_host = {
             if = {
@@ -289,8 +298,11 @@ country_event = {
                 add_opinion = { who = ROOT modifier = kgi_resent }
             }
         }
-        1020 = {
-            kgi_change_authority = { AMOUNT = -5 }
+        custom_tooltip = kgi_authority_loss_5_tt
+        hidden_effect = {
+            1020 = {
+                kgi_change_authority = { AMOUNT = -5 }
+            }
         }
     }
     option = {
@@ -419,11 +431,17 @@ country_event = {
         event_target:kgi_worksite = {
             add_province_modifier = { name = kgi_store duration = 5475 }
         }
-        1020 = {
-            change_variable = { which = kgi_projects value = 1 }
+        custom_tooltip = kgi_work_complete_tt
+        hidden_effect = {
+            1020 = {
+                change_variable = { which = kgi_projects value = 1 }
+            }
         }
-        1020 = {
-            kgi_change_authority = { AMOUNT = 4 }
+        custom_tooltip = kgi_authority_gain_4_tt
+        hidden_effect = {
+            1020 = {
+                kgi_change_authority = { AMOUNT = 4 }
+            }
         }
     }
     option = {
@@ -439,8 +457,11 @@ country_event = {
         event_target:kgi_worksite = {
             add_province_modifier = { name = kgi_store duration = 5475 }
         }
-        1020 = {
-            change_variable = { which = kgi_projects value = 1 }
+        custom_tooltip = kgi_work_complete_tt
+        hidden_effect = {
+            1020 = {
+                change_variable = { which = kgi_projects value = 1 }
+            }
         }
         event_target:kgi_host = {
             if = {
@@ -448,8 +469,11 @@ country_event = {
                 add_opinion = { who = ROOT modifier = kgi_resent }
             }
         }
-        1020 = {
-            kgi_change_authority = { AMOUNT = -5 }
+        custom_tooltip = kgi_authority_loss_5_tt
+        hidden_effect = {
+            1020 = {
+                kgi_change_authority = { AMOUNT = -5 }
+            }
         }
     }
     option = {
@@ -578,11 +602,17 @@ country_event = {
         event_target:kgi_worksite = {
             add_province_modifier = { name = kgi_road duration = 5475 }
         }
-        1020 = {
-            change_variable = { which = kgi_projects value = 1 }
+        custom_tooltip = kgi_work_complete_tt
+        hidden_effect = {
+            1020 = {
+                change_variable = { which = kgi_projects value = 1 }
+            }
         }
-        1020 = {
-            kgi_change_authority = { AMOUNT = 4 }
+        custom_tooltip = kgi_authority_gain_4_tt
+        hidden_effect = {
+            1020 = {
+                kgi_change_authority = { AMOUNT = 4 }
+            }
         }
     }
     option = {
@@ -598,8 +628,11 @@ country_event = {
         event_target:kgi_worksite = {
             add_province_modifier = { name = kgi_road duration = 5475 }
         }
-        1020 = {
-            change_variable = { which = kgi_projects value = 1 }
+        custom_tooltip = kgi_work_complete_tt
+        hidden_effect = {
+            1020 = {
+                change_variable = { which = kgi_projects value = 1 }
+            }
         }
         event_target:kgi_host = {
             if = {
@@ -607,8 +640,11 @@ country_event = {
                 add_opinion = { who = ROOT modifier = kgi_resent }
             }
         }
-        1020 = {
-            kgi_change_authority = { AMOUNT = -5 }
+        custom_tooltip = kgi_authority_loss_5_tt
+        hidden_effect = {
+            1020 = {
+                kgi_change_authority = { AMOUNT = -5 }
+            }
         }
     }
     option = {
@@ -747,7 +783,10 @@ country_event = {
         ai_chance = { factor = 2 }
         add_treasury = -20
         event_target:kgi_claimant = { add_treasury = 20 }
-        1020 = { kgi_accept_ruling = yes }
+        custom_tooltip = kgi_ruling_reward_tt
+        hidden_effect = {
+            1020 = { kgi_accept_ruling = yes }
+        }
     }
     option = {
         name = kogi.20.d
@@ -780,7 +819,10 @@ country_event = {
             event_target:kgi_dispute = { owned_by = event_target:kgi_holder is_capital = no }
         }
         ai_chance = { factor = 5 }
-        1020 = { kgi_accept_ruling = yes }
+        custom_tooltip = kgi_ruling_reward_tt
+        hidden_effect = {
+            1020 = { kgi_accept_ruling = yes }
+        }
     }
     option = {
         name = kogi.21.b
@@ -792,8 +834,11 @@ country_event = {
         }
         ai_chance = { factor = 1 }
         add_country_modifier = { name = kgi_defiance duration = 1825 }
-        1020 = {
-            kgi_change_authority = { AMOUNT = -3 }
+        custom_tooltip = kgi_authority_loss_3_tt
+        hidden_effect = {
+            1020 = {
+                kgi_change_authority = { AMOUNT = -3 }
+            }
         }
     }
     option = {
@@ -830,7 +875,10 @@ country_event = {
         event_target:kgi_judge = {
             country_event = { id = kogi.23 }
         }
-        1020 = { kgi_accept_ruling = yes }
+        custom_tooltip = kgi_ruling_reward_tt
+        hidden_effect = {
+            1020 = { kgi_accept_ruling = yes }
+        }
     }
     option = {
         name = kogi.22.b
@@ -842,8 +890,11 @@ country_event = {
         }
         ai_chance = { factor = 1 }
         add_country_modifier = { name = kgi_defiance duration = 1825 }
-        1020 = {
-            kgi_change_authority = { AMOUNT = -3 }
+        custom_tooltip = kgi_authority_loss_3_tt
+        hidden_effect = {
+            1020 = {
+                kgi_change_authority = { AMOUNT = -3 }
+            }
         }
     }
     option = {
@@ -880,8 +931,11 @@ country_event = {
             event_target:kgi_dispute = {
                 if = {
                     limit = { has_province_flag = kgi_title_@ROOT }
-                    1020 = {
-                        kgi_change_authority = { AMOUNT = -5 }
+                    custom_tooltip = kgi_authority_loss_5_tt
+                    hidden_effect = {
+                        1020 = {
+                            kgi_change_authority = { AMOUNT = -5 }
+                        }
                     }
                 }
                 cede_province = event_target:kgi_claimant
@@ -1161,8 +1215,11 @@ country_event = {
         trigger = {
             event_target:kgi_lord = { war_with = event_target:kgi_foe }
             treasury = 15
-            1020 = {
-                check_variable = { which = kgi_reforms value = 2 }
+            custom_trigger_tooltip = {
+                tooltip = kgi_service_law_tt
+                1020 = {
+                    check_variable = { which = kgi_reforms value = 2 }
+                }
             }
         }
         ai_chance = { factor = 2 }
@@ -1488,8 +1545,11 @@ country_event = {
         event_target:kgi_creditor = {
             add_opinion = { who = ROOT modifier = kgi_resent }
         }
-        1020 = {
-            kgi_change_authority = { AMOUNT = -5 }
+        custom_tooltip = kgi_authority_loss_5_tt
+        hidden_effect = {
+            1020 = {
+                kgi_change_authority = { AMOUNT = -5 }
+            }
         }
     }
     option = {
@@ -1593,8 +1653,11 @@ country_event = {
     picture = COURT_eventPicture
     is_triggered_only = yes
     immediate = {
-        1020 = {
-            kgi_change_authority = { AMOUNT = 5 }
+        custom_tooltip = kgi_authority_gain_5_tt
+        hidden_effect = {
+            1020 = {
+                kgi_change_authority = { AMOUNT = 5 }
+            }
         }
     }
     option = {
@@ -1614,13 +1677,19 @@ country_event = {
             limit = {
                 event_target:kgi_foe = { has_country_modifier = kgi_repeat }
             }
-            1020 = {
-                kgi_change_authority = { AMOUNT = 1 }
+            custom_tooltip = kgi_authority_gain_1_tt
+            hidden_effect = {
+                1020 = {
+                    kgi_change_authority = { AMOUNT = 1 }
+                }
             }
         }
         else = {
-            1020 = {
-                kgi_change_authority = { AMOUNT = 5 }
+            custom_tooltip = kgi_authority_gain_5_tt
+            hidden_effect = {
+                1020 = {
+                    kgi_change_authority = { AMOUNT = 5 }
+                }
             }
         }
         event_target:kgi_foe = {
@@ -1640,8 +1709,11 @@ country_event = {
     picture = COURT_eventPicture
     is_triggered_only = yes
     immediate = {
-        1020 = {
-            kgi_change_authority = { AMOUNT = -3 }
+        custom_tooltip = kgi_authority_loss_3_tt
+        hidden_effect = {
+            1020 = {
+                kgi_change_authority = { AMOUNT = -3 }
+            }
         }
     }
     option = {
@@ -1657,8 +1729,11 @@ country_event = {
     picture = COURT_eventPicture
     is_triggered_only = yes
     immediate = {
-        1020 = {
-            kgi_change_authority = { AMOUNT = -2 }
+        custom_tooltip = kgi_authority_loss_2_tt
+        hidden_effect = {
+            1020 = {
+                kgi_change_authority = { AMOUNT = -2 }
+            }
         }
     }
     option = {
@@ -1674,8 +1749,11 @@ country_event = {
     picture = COURT_eventPicture
     is_triggered_only = yes
     immediate = {
-        1020 = {
-            kgi_change_authority = { AMOUNT = -8 }
+        custom_tooltip = kgi_authority_loss_8_tt
+        hidden_effect = {
+            1020 = {
+                kgi_change_authority = { AMOUNT = -8 }
+            }
         }
     }
     option = {
@@ -1691,8 +1769,11 @@ country_event = {
     picture = COURT_eventPicture
     is_triggered_only = yes
     immediate = {
-        1020 = {
-            kgi_change_authority = { AMOUNT = -12 }
+        custom_tooltip = kgi_authority_loss_12_tt
+        hidden_effect = {
+            1020 = {
+                kgi_change_authority = { AMOUNT = -12 }
+            }
         }
     }
     option = {
@@ -1708,8 +1789,11 @@ country_event = {
     picture = COURT_eventPicture
     is_triggered_only = yes
     immediate = {
-        1020 = {
-            kgi_change_authority = { AMOUNT = -6 }
+        custom_tooltip = kgi_authority_loss_6_tt
+        hidden_effect = {
+            1020 = {
+                kgi_change_authority = { AMOUNT = -6 }
+            }
         }
     }
     option = {
@@ -1725,8 +1809,11 @@ country_event = {
     picture = COURT_eventPicture
     is_triggered_only = yes
     immediate = {
-        1020 = {
-            kgi_change_authority = { AMOUNT = 2 }
+        custom_tooltip = kgi_authority_gain_2_tt
+        hidden_effect = {
+            1020 = {
+                kgi_change_authority = { AMOUNT = 2 }
+            }
         }
     }
     option = {
@@ -1742,8 +1829,11 @@ country_event = {
     picture = COURT_eventPicture
     is_triggered_only = yes
     immediate = {
-        1020 = {
-            kgi_change_authority = { AMOUNT = -1 }
+        custom_tooltip = kgi_authority_loss_1_tt
+        hidden_effect = {
+            1020 = {
+                kgi_change_authority = { AMOUNT = -1 }
+            }
         }
     }
     option = {
@@ -1927,8 +2017,11 @@ country_event = {
         }
         ai_chance = { factor = 1 }
         add_country_modifier = { name = kgi_defiance duration = 1825 }
-        1020 = {
-            kgi_change_authority = { AMOUNT = -3 }
+        custom_tooltip = kgi_authority_loss_3_tt
+        hidden_effect = {
+            1020 = {
+                kgi_change_authority = { AMOUNT = -3 }
+            }
         }
     }
     option = {
@@ -2025,8 +2118,11 @@ country_event = {
         }
         ai_chance = { factor = 1 }
         add_country_modifier = { name = kgi_defiance duration = 1825 }
-        1020 = {
-            kgi_change_authority = { AMOUNT = -3 }
+        custom_tooltip = kgi_authority_loss_3_tt
+        hidden_effect = {
+            1020 = {
+                kgi_change_authority = { AMOUNT = -3 }
+            }
         }
     }
     option = {

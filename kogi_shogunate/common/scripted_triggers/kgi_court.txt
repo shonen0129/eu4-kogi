@@ -86,7 +86,10 @@ kgi_can_sign = {
     kgi_domestic = yes
     is_subject_of = ROOT
     kgi_willing_to_swear = { LORD = ROOT }
-    NOT = { has_country_flag = kgi_guaranteed_@ROOT }
+    custom_trigger_tooltip = {
+        tooltip = kgi_unsigned_tt
+        NOT = { has_country_flag = kgi_guaranteed_@ROOT }
+    }
 }
 
 kgi_sworn_house = {

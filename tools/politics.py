@@ -16,6 +16,18 @@ tr('desc_kgi_survey','幕府が田畑の広さと石高を調べ、年貢の納�
 tr('kgi_assurance','所領安堵')
 tr('desc_kgi_assurance','将軍が諸家の所領を公に認めたことで、幕府への信頼が高まっている。')
 for key,name in {'port':'公儀の指定港','road':'街道と宿駅','store':'公儀の備蓄蔵','defiance':'公儀への不服従','honoured':'公儀への奉公','service':'軍役帳','compact':'幕藩体制'}.items(): tr('kgi_'+key,name)
+for key,desc in {
+    'port':'公儀の普請で港と航路が整い、商船の往来が増えている。',
+    'road':'街道と宿駅が整い、軍勢の移動と兵糧の調達が容易になった。',
+    'store':'備蓄した米で領内の暮らしを支えている。荒廃度が5以上なら、蔵を開いて復旧に充てられる。',
+    'defiance':'将軍の裁定または停戦命令を拒んだため、公儀の信頼を失っている。',
+    'honoured':'公儀の普請を成し遂げ、将軍から恩賞を受けた。',
+    'service':'諸家が負担する軍役を定め、幕府が動員できる兵を増やした。',
+    'compact':'幕府と諸藩の役割が定まり、将軍の外交上の信用と属国からの収入が増している。',
+    'settlement':'この州の境目争いはすでに評定に持ち込まれた。記録が残る間は再び提訴できない。',
+    'petition_timer':'先の訴えから二年がたつまで、新たな境目争いを提訴できない。',
+}.items():
+    tr('desc_kgi_'+key,desc)
 write('common/opinion_modifiers/kgi_opinion.txt','''
 kgi_favour = { opinion = 20 yearly_decay = 2 }
 kgi_resent = { opinion = -25 yearly_decay = 2 }
@@ -24,15 +36,18 @@ kgi_favouritism = { opinion = -10 yearly_decay = 2 }
 tr('kgi_favour','公儀による恩顧')
 tr('kgi_resent','公儀への不満')
 tr('kgi_favouritism','普請奉行の偏り')
-action('kgi_appoint','次の普請奉行に指名する','次の評定の事業をこの家に委ねる。評定前に指名し直せる。','kgi_court = yes FROM = { is_subject_of_type = daimyo_vassal is_subject_of = ROOT }','FROM = { NOT = { has_country_flag = kgi_nominee } }','every_subject_country = { clr_country_flag = kgi_nominee } FROM = { set_country_flag = kgi_nominee }')
-panel_action('kgi_volunteer','公儀の普請を願い出る','将軍に次の事業への参加を願い出る。将軍の指名がないときは志願した家が優先される。','is_subject_of_type = daimyo_vassal overlord = { kgi_court = yes }','NOT = { has_country_flag = kgi_volunteer_flag }','set_country_flag = kgi_volunteer_flag','1')
+tr('kgi_nominee_tt','この家は次の普請奉行に指名されていない。')
+tr('kgi_can_volunteer_tt','この家はまだ普請奉行に志願していない。')
+tr('kgi_council_due_tt','初めての評定か、前回の着工から5年以上が経過している。')
+action('kgi_appoint','次の普請奉行に指名する','次の評定の事業をこの家に委ねる。評定前に指名し直せる。','kgi_court = yes FROM = { is_subject_of_type = daimyo_vassal is_subject_of = ROOT }','custom_trigger_tooltip = { tooltip = kgi_nominee_tt FROM = { NOT = { has_country_flag = kgi_nominee } } }','hidden_effect = { every_subject_country = { clr_country_flag = kgi_nominee } FROM = { set_country_flag = kgi_nominee } }')
+panel_action('kgi_volunteer','公儀の普請を願い出る','将軍に次の事業への参加を願い出る。将軍の指名がないときは志願した家が優先される。','is_subject_of_type = daimyo_vassal overlord = { kgi_court = yes }','custom_trigger_tooltip = { tooltip = kgi_can_volunteer_tt NOT = { has_country_flag = kgi_volunteer_flag } }','hidden_effect = { set_country_flag = kgi_volunteer_flag }','1')
 tr('kgi_council_funds_tt','幕府の資金が30ダカット以上、または直属大名がいて幕府の資金が15ダカット以上。')
 choose_house = 'kgi_choose_works_daimyo = yes country_event = { id = kogi.82 }'
 choose_retainer = 'save_event_target_as = kgi_host country_event = { id = kogi.82 }'
 panel_action('kgi_convene','五年の評定を開く',
     '直属大名を奉行に指名し、その家の日本または海外の所領を整備できる。幕府の海外直轄領には直臣を派遣でき、国内大名が0家なら日本の直轄領も選べる。着手金は幕府が30ダカット、または大名と各15ダカット。二年後の恩賞は10ダカット。',
     'kgi_court = yes',
-    """kgi_council_due = yes
+    """custom_trigger_tooltip = { tooltip = kgi_council_due_tt kgi_council_due = yes }
        custom_trigger_tooltip = { tooltip = kgi_council_funds_tt
            OR = { treasury = 30 AND = { treasury = 15 any_subject_country = { is_subject_of_type = daimyo_vassal } } }
        }""",
@@ -79,6 +94,8 @@ for index,(code,title,site,bonus) in enumerate(projects):
     opts.append((f'[{site.removeprefix("event_target:")}.GetName]で{title}（{bonus}）',cond,site+' = { save_event_target_as = kgi_worksite } country_event = { id = kogi.'+str(11+index)+' }',1))
 opts.append(('今回は見送る。','','',0))
 event(10,'五年の評定','普請奉行の候補は[kgi_host.GetName]。候補地と事業を選んで着手金を決める。',opts,trigger='kgi_court = yes')
+tr('kgi_work_complete_tt','完了した普請が§G1件§!増える。')
+count_work = described_effect('kgi_work_complete_tt', '1020 = { change_variable = { which = kgi_projects value = 1 } }')
 retainer_options = []
 for index,(code,title,site,bonus) in enumerate(projects):
     schedule = f'''1020 = {{ clr_province_flag = kgi_council_date set_province_flag = kgi_council_date }}
@@ -106,7 +123,7 @@ for index,(code,title,site,bonus) in enumerate(projects):
         ('着工を延期する。','','',0)])
     # The commissioning shogun holds the worksite for a retainer. Older daimyo projects keep their original host.
     valid='kgi_court = yes event_target:kgi_host = { OR = { tag = ROOT is_subject_of = ROOT } } event_target:kgi_worksite = { owned_by = event_target:kgi_host }'
-    complete='event_target:kgi_worksite = { add_province_modifier = { name = kgi_'+code+' duration = 5475 } } 1020 = { change_variable = { which = kgi_projects value = 1 } } '
+    complete='event_target:kgi_worksite = { add_province_modifier = { name = kgi_'+code+' duration = 5475 } } ' + count_work + ' '
     event(14+index,'普請の検分','普請奉行から[kgi_worksite.GetName]の完成報告が届いた。恩賞に10ダカットを約束している。施設の効力は15年間続く。',[
         ('恩賞を支払う。権威＋4。',valid+' treasury = 10','add_treasury = -10 event_target:kgi_host = { if = { limit = { is_subject_of = ROOT } add_treasury = 10 add_country_modifier = { name = kgi_honoured duration = 1825 } } } '+complete+authority(4),10),
         ('恩賞を反故にする。権威－5。',valid,complete+'event_target:kgi_host = { if = { limit = { is_subject_of = ROOT } add_opinion = { who = ROOT modifier = kgi_resent } } } '+authority(-5),0),
@@ -254,19 +271,22 @@ write('common/scripted_effects/kgi_reforms.txt', '\n'.join(reform_effects))
 claim='region = japan_region is_capital = no OR = { is_core = ROOT is_claim = ROOT } any_neighbor_province = { owned_by = ROOT } NOT = { has_province_modifier = kgi_settlement }'
 action('kgi_petition','境目の裁定を願い出る','この家が日本に持つ所領のうち、隣接した自家の中核州・請求州を提訴する。首都は対象外。','kgi_private_war = yes kgi_domestic = yes FROM = { kgi_domestic = yes }','NOT = { has_country_modifier = kgi_petition_timer } FROM = { any_owned_province = { '+claim+' } }','save_event_target_as = kgi_claimant FROM = { save_event_target_as = kgi_holder random_owned_province = { limit = { '+claim+' } save_event_target_as = kgi_dispute add_province_modifier = { name = kgi_settlement duration = 3650 } } } add_country_modifier = { name = kgi_petition_timer duration = 730 } overlord = { save_event_target_as = kgi_judge country_event = { id = kogi.20 } }')
 live='kgi_court = yes event_target:kgi_holder = { is_subject_of = ROOT } event_target:kgi_claimant = { is_subject_of = ROOT } event_target:kgi_dispute = { owned_by = event_target:kgi_holder is_capital = no }'
+tr('kgi_ruling_reward_tt','裁定の受諾で公儀の権威§G＋3§!（年2件まで）。')
+ruling_reward = described_effect('kgi_ruling_reward_tt', '1020 = { kgi_accept_ruling = yes }')
 event(20,'境目相論の評定','[kgi_claimant.GetName]が[kgi_holder.GetName]の領地[kgi_dispute.GetName]を訴えた。安堵の約束を破る場合は権威を5失う。',[
     ('現領主を安堵する。',live,'event_target:kgi_claimant = { country_event = { id = kogi.21 } }',4),
     ('旧領を認め、引き渡しを命じる。',live,'event_target:kgi_holder = { country_event = { id = kogi.22 } }',2),
-    ('現境界を維持し、請求側に20を補償する。',live+' treasury = 20','add_treasury = -20 event_target:kgi_claimant = { add_treasury = 20 } '+'1020 = { kgi_accept_ruling = yes }',2),
+    ('現境界を維持し、請求側に20を補償する。',live+' treasury = 20','add_treasury = -20 event_target:kgi_claimant = { add_treasury = 20 } '+ruling_reward,2),
     ('事情が変わったため、訴えを取り下げる。','NOT = { AND = { '+live+' } }','',1)])
 casevalid='event_target:kgi_judge = { kgi_court = yes } event_target:kgi_holder = { is_subject_of = event_target:kgi_judge } event_target:kgi_claimant = { is_subject_of = event_target:kgi_judge } event_target:kgi_dispute = { owned_by = event_target:kgi_holder is_capital = no }'
 for n,accept in [(21,''),(22,'''event_target:kgi_judge = { country_event = { id = kogi.23 } }''')]:
     event(n,'将軍の裁定が届く','[kgi_dispute.GetName]について、'+('当家の請求を退ける' if n==21 else '相手側に領地を引き渡す')+'との裁定である。',[
-        ('裁定に従う。',casevalid,accept+'1020 = { kgi_accept_ruling = yes }',5),
+        ('裁定に従う。',casevalid,accept+ruling_reward,5),
         ('命令を拒む。',casevalid,'add_country_modifier = { name = kgi_defiance duration = 1825 } '+authority(-3),1),
         ('この裁定は失効した。','NOT = { AND = { '+casevalid+' } }','',1)])
 event(23,'裁定の執行','双方が裁定を受諾し、領地を移管した。',[],hidden=True,immediate='if = { limit = { '+live+' } event_target:kgi_dispute = { if = { limit = { has_province_flag = kgi_title_@ROOT } '+authority(-5)+' } cede_province = event_target:kgi_claimant } }')
-action('kgi_censure','法度違反を譴責する','裁定や停戦命令への不服従を解き、10ダカットの過料を科す。','kgi_court = yes FROM = { kgi_daimyo_of = { LORD = ROOT } has_country_modifier = kgi_defiance }','1020 = { check_variable = { which = kgi_reforms value = 3 } } FROM = { treasury = 10 }','FROM = { remove_country_modifier = kgi_defiance add_treasury = -10 add_opinion = { who = ROOT modifier = kgi_resent } } add_treasury = 10')
+tr('kgi_censure_law_tt','幕府が「武家諸法度」を施行している。')
+action('kgi_censure','法度違反を譴責する','裁定や停戦命令への不服従を解き、10ダカットの過料を科す。','kgi_court = yes FROM = { kgi_daimyo_of = { LORD = ROOT } has_country_modifier = kgi_defiance }','custom_trigger_tooltip = { tooltip = kgi_censure_law_tt 1020 = { check_variable = { which = kgi_reforms value = 3 } } } FROM = { treasury = 10 }','FROM = { remove_country_modifier = kgi_defiance add_treasury = -10 add_opinion = { who = ROOT modifier = kgi_resent } } add_treasury = 10')
 for k,t in [('kgi_settlement','境目の係争記録'),('kgi_petition_timer','境目相論を提訴済み')]:
     tr(k,t)
 with (mod/'common/event_modifiers/kgi_court.txt').open('a') as f:

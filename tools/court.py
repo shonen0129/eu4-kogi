@@ -65,7 +65,10 @@ kgi_can_sign = {
     kgi_domestic = yes
     is_subject_of = ROOT
     kgi_willing_to_swear = { LORD = ROOT }
-    NOT = { has_country_flag = kgi_guaranteed_@ROOT }
+    custom_trigger_tooltip = {
+        tooltip = kgi_unsigned_tt
+        NOT = { has_country_flag = kgi_guaranteed_@ROOT }
+    }
 }
 kgi_sworn_house = {
     kgi_domestic = yes
@@ -163,6 +166,20 @@ tr('kgi_reach_tt','幕府と起請文を守る大名が、北海道エリアを�
 tr('kgi_ban_tt','天下惣無事令により、同じ将軍に仕える大名同士は宣戦や戦争の威嚇を行えません。')
 tr('kgi_corecost_tt','北海道エリアを除く日本地方に直轄の中核州を12州以上所有し、自ら支配している。')
 tr('kgi_authority_label','公儀の権威')
+# Fallback names for EU4-generated text. Save keys and GetValue expressions stay unchanged.
+for variable, label in {
+    'kgi_support': '起請文による支持家数',
+    'kgi_houses': '国内大名の家数',
+    'kgi_sworn_margin': '起請文の支持判定値',
+    'kgi_reach': '幕府と支持大名が支配する中核州数',
+    'kgi_votes': '次の改革への賛成家数',
+    'kgi_balance': '改革の賛成家数と反対家数の差',
+    'kgi_authority': '公儀の権威',
+    'kgi_projects': '完了した普請の件数',
+    'kgi_reforms': '施行済みの幕府改革の段階',
+    'kgi_annual_cases': '今年の裁定による権威加算件数',
+}.items():
+    tr(variable, label)
 write('common/scripted_effects/kgi_court.txt','''
 # Kyoto stores the institution so its authority and reforms survive a change of dynasty.
 kgi_change_authority = {
@@ -183,39 +200,41 @@ kgi_accept_ruling = {
     }
 }
 kgi_count_support = {
-    set_variable = { which = kgi_houses value = 0 }
-    set_variable = { which = kgi_support value = 0 }
-    set_variable = { which = kgi_sworn_margin value = 0 }
-    set_variable = { which = kgi_reach value = 0 }
-    set_variable = { which = kgi_votes value = 0 }
-    set_variable = { which = kgi_balance value = 0 }
-    every_subject_country = {
-        limit = { kgi_domestic = yes }
-        if = { limit = { kgi_votes_for_reform = { LORD = PREV } }
-            PREV = { change_variable = { which = kgi_votes value = 1 } change_variable = { which = kgi_balance value = 1 } }
+    hidden_effect = {
+        set_variable = { which = kgi_houses value = 0 }
+        set_variable = { which = kgi_support value = 0 }
+        set_variable = { which = kgi_sworn_margin value = 0 }
+        set_variable = { which = kgi_reach value = 0 }
+        set_variable = { which = kgi_votes value = 0 }
+        set_variable = { which = kgi_balance value = 0 }
+        every_subject_country = {
+            limit = { kgi_domestic = yes }
+            if = { limit = { kgi_votes_for_reform = { LORD = PREV } }
+                PREV = { change_variable = { which = kgi_votes value = 1 } change_variable = { which = kgi_balance value = 1 } }
+            }
+            else = { PREV = { change_variable = { which = kgi_balance value = -1 } } }
+            PREV = { change_variable = { which = kgi_houses value = 1 } }
+            if = {
+                limit = { kgi_sworn_house = { LORD = PREV } }
+                PREV = {
+                    change_variable = { which = kgi_support value = 1 }
+                    change_variable = { which = kgi_sworn_margin value = 1 }
+                }
+            }
+            # signed - 2 * unsigned >= 0 means at least two thirds have signed.
+            else = { PREV = { change_variable = { which = kgi_sworn_margin value = -2 } } }
         }
-        else = { PREV = { change_variable = { which = kgi_balance value = -1 } } }
-        PREV = { change_variable = { which = kgi_houses value = 1 } }
         if = {
-            limit = { kgi_sworn_house = { LORD = PREV } }
-            PREV = {
-                change_variable = { which = kgi_support value = 1 }
-                change_variable = { which = kgi_sworn_margin value = 1 }
+            limit = { kgi_preparing_edict = yes }
+            japan_region = {
+                limit = {
+                    NOT = { area = hokkaido_area }
+                    controlled_by = owner
+                    is_core = owner
+                    owner = { OR = { tag = ROOT kgi_sworn_house = { LORD = ROOT } } }
+                }
+                ROOT = { change_variable = { which = kgi_reach value = 1 } }
             }
-        }
-        # signed - 2 * unsigned >= 0 means at least two thirds have signed.
-        else = { PREV = { change_variable = { which = kgi_sworn_margin value = -2 } } }
-    }
-    if = {
-        limit = { kgi_preparing_edict = yes }
-        japan_region = {
-            limit = {
-                NOT = { area = hokkaido_area }
-                controlled_by = owner
-                is_core = owner
-                owner = { OR = { tag = ROOT kgi_sworn_house = { LORD = ROOT } } }
-            }
-            ROOT = { change_variable = { which = kgi_reach value = 1 } }
         }
     }
 }
@@ -243,9 +262,11 @@ kgi_enact = {
     country_event = { id = kogi.3 }
 }
 ''')
-tr('kgi_peace_notice','発布と同時に、海外の大名を含む全直属大名の間で宣戦と戦争の威嚇を禁じる。交戦中の両家には停戦を命じ、公儀評定と公儀の権威を解禁する。')
+tr('kgi_unsigned_tt','この家はまだ幕府に起請文を提出していない。')
+tr('kgi_oath_effect_tt','外交点を§R10§!消費し、この家の日本の所領を安堵して起請文を受け取る。')
+tr('kgi_peace_notice','威信を20、外交点を75消費し、公儀の権威50で始まる。発布と同時に、海外の大名を含む全直属大名の間で宣戦と戦争の威嚇を禁じる。交戦中の両家には停戦を命じ、公儀評定と公儀の権威を解禁する。')
 decision('kgi_issue_edict','天下惣無事令を発する','畿内を押さえ、全国に停戦を命じるだけの実力を得た将軍が発布できる。起請文による支持は [Root.kgi_support.GetValue]／[Root.kgi_houses.GetValue] 家。幕府と署名家が支配する中核州は [Root.kgi_reach.GetValue]／43 州。大名の外交画面で所領を安堵し、起請文を求められる。','kgi_preparing_edict = yes','kgi_proclamation_ready = yes','custom_tooltip = kgi_peace_notice hidden_effect = { kgi_count_support = yes if = { limit = { kgi_proclamation_ready = yes } kgi_enact = yes } }','1',True)
-action('kgi_guarantee','所領を安堵し、起請文を求める','外交点10でこの家の所領を安堵し、惣無事令への支持を取り付ける。幕府への意見が＋100以上、独立欲求が25%未満の間、その家と支配する国内中核州を発布条件に算入する。','kgi_preparing_edict = yes FROM = { kgi_domestic = yes is_subject_of = ROOT }','dip_power = 10 FROM = { kgi_can_sign = yes }','FROM = { kgi_record_oath = yes } kgi_count_support = yes')
+action('kgi_guarantee','所領を安堵し、起請文を求める','外交点10でこの家の所領を安堵し、惣無事令への支持を取り付ける。幕府への意見が＋100以上、独立欲求が25%未満の間、その家と支配する国内中核州を発布条件に算入する。','kgi_preparing_edict = yes FROM = { kgi_domestic = yes is_subject_of = ROOT }','dip_power = 10 FROM = { kgi_can_sign = yes }',described_effect('kgi_oath_effect_tt', 'FROM = { kgi_record_oath = yes } kgi_count_support = yes'))
 event(2,'幕府より天下惣無事の布令','以後、所領の場所を問わず、同じ将軍に仕える大名同士の私戦を禁じる。国内大名は日本の境目争いを将軍に訴えられる。いずれの家も公儀の普請に志願できる。',[('布令を領内に伝えよ。','','',1)])
 event(3,'天下惣無事令','将軍の名で天下惣無事令を布告した。これより国内外の直属大名同士の私戦を禁じる。公儀の権威は50。地図右下、ミニマップ左の金の軍配から公儀評定を開ける。評定では直属大名に国内外の普請を委ねられる。海外直轄領には幕府の直臣を派遣でき、国内大名がいなければ日本の直轄領も整えられる。',[('全国に布令を伝えよ。','','',1)])
 panel_action('kgi_accounts','公儀の帳面を開く','公儀の権威 [1020.kgi_authority.GetValue]／100。完了した事業 [1020.kgi_projects.GetValue] 件、公布済みの改革 [1020.kgi_reforms.GetValue] 段階。','OR = { kgi_court = yes AND = { kgi_domestic = yes overlord = { kgi_court = yes } } }','always = yes','country_event = { id = kogi.4 }')
